@@ -1,18 +1,56 @@
 # AI Course Studio
 
-Plumbing for an owner-gated AI course production pipeline. This first increment is the **foundation only**:
-validated contracts, an intake step, a live proof of what the supported Copilot SDK route can do, and a durable,
-resumable job ledger whose every result is held for the owner's approval.
+Plumbing for an owner-gated AI course production pipeline, with a course design, Lesson 1 and a Remotion edit-kit built on
+it (see [Integrated layout](#integrated-layout)). The foundation in `src/` is validated contracts, an intake step, a live
+proof of what the supported Copilot SDK route can do, and a durable, resumable job ledger whose every result is held for
+the owner's approval.
 
-**There is no media pipeline here.** Nothing generates video, audio, images, avatars or voices; nothing is uploaded or
-published; no paid media provider is called. The cloned presenter, Remotion components, graphics, editing-style
-extraction and rendering are later phases.
+**There is no media pipeline in `src/`.** The foundation generates no video, audio, images, avatars or voices; nothing is
+uploaded or published; no paid media provider is called. Local rendering lives in the separate `edit-kit/` package, which
+so far uses a labelled placeholder presenter and a local placeholder voice. The cloned presenter is a later phase.
+
+## Integrated layout
+
+The foundation, the course content and the edit-kit share one set of contracts. Nothing in the repository publishes or
+uploads anything; every output is for the owner to review.
+
+| Part | Where | What it is |
+| --- | --- | --- |
+| Plumbing and CLI | `src/` (except `src/curriculum` and `src/lesson`), `tests/`, `examples/` | The foundation described under [What exists](#what-exists): intake, Copilot probe, job ledger, owner review gate and the `course-studio` CLI. |
+| Contracts | `src/contracts`, `schemas/` | The 13 versioned Zod contracts in `registry.ts`, with generated JSON Schemas. Two came after the foundation: `curriculum.v1` (modules, lessons, outcomes, concepts, prerequisites, evidence needs) and `style-spec.v2` (an editing preset where every parameter records where its value came from). `style-spec.v1` is unchanged. |
+| Course design | `courses/applied-ai-for-business/`, `src/curriculum`, `scripts/check-curriculum.ts`, `scripts/evidence-index.ts` | A draft course, "Applied AI for Business Professionals", awaiting owner approval: `curriculum.json`, details, guidelines, evidence bundles with a generated `evidence-index.md`, and a trend-research plan (a plan only; no trend data has been collected). |
+| Lesson 1 | `courses/applied-ai-for-business/lessons/01-ai-ml-genai-in-plain-language/`, `src/lesson`, `scripts/build-lesson.ts`, `scripts/check-lesson.ts` | The first lesson package (`lesson-package.v1`): claims tied to evidence ids, script, transcript, handout, glossary and worked example. See `courses/applied-ai-for-business/lessons/README.md`. |
+| Edit-kit | `edit-kit/` | A self-contained Remotion package (own manifest, lockfile and checks) that imports `../src/contracts`. It plans, renders and checks a lesson video (captioned MP4, clean master, SRT/VTT) from beats, word-timed narration and a style preset: `edit-kit/presets/ref-agents-course/style-spec.json` (`style-spec.v2`). See `edit-kit/README.md`. |
+| Skills | `.github/skills/` | `gauntlet-loop`: an unmodified copy of the RoboNuggets skill, installed only. `studio-edit`: how an agent drives the edit-kit with the preset. |
+
+### Running the checks
+
+```powershell
+# repository root
+npm ci
+npm run check                          # type-check + tests (offline); does not cover edit-kit
+npm run schemas:check                  # generated schemas match the contracts (npm run schemas:export after changing one)
+npx tsx scripts/check-curriculum.ts    # course design: structure, coverage, prerequisites, evidence
+npx tsx scripts/check-lesson.ts        # Lesson 1: claims, spoken length, reading level (--stage script: script and research only)
+npx tsx scripts/build-lesson.ts        # after editing a lesson: re-derive timings, script.md, transcript.md and hashes
+
+# edit-kit (the root npm ci is also needed, for the contracts)
+cd edit-kit
+npm install
+npm run check                          # type-check + tests, including one real render (about a minute)
+```
+
+The kit's `node_modules` is about 1 GB once Remotion has downloaded its headless Chrome. In a OneDrive checkout, install
+first, then move it to a local folder whose own name is `node_modules` (for example
+`%LOCALAPPDATA%\ai-course-studio\<name>\node_modules`) and junction it back with `New-Item -ItemType Junction`. `npm install`
+and `npm ci` replace an existing junction with a real directory, and a target not named `node_modules` breaks type
+resolution. Keep renders and other media in a local folder (`STUDIO_LOOP1_SCRATCH`), not in the checkout.
 
 ## What exists
 
 | Area | Where | What it does |
 | --- | --- | --- |
-| Contracts | `src/contracts`, `schemas/` | Versioned Zod contracts (`course-brief.v1`, `evidence-bundle.v1`, `lesson-package.v1`, `presenter-profile.v1`, `style-spec.v1`, `scene-timeline.v1`, `artifact-record.v1`, `render-plan.v1`, `render-result.v1`, plus the tool's own `intake-assessment.v1` and `capability-report.v1`) and generated JSON Schemas. |
+| Contracts | `src/contracts`, `schemas/` | Versioned Zod contracts (`course-brief.v1`, `curriculum.v1`, `evidence-bundle.v1`, `lesson-package.v1`, `presenter-profile.v1`, `style-spec.v1`, `style-spec.v2`, `scene-timeline.v1`, `artifact-record.v1`, `render-plan.v1`, `render-result.v1`, plus the tool's own `intake-assessment.v1` and `capability-report.v1`) and generated JSON Schemas. |
 | Intake | `src/intake` | Classifies a brief as `invalid`, `incomplete` (owner values missing), `illustrative` or `ready`, and lists inputs the owner still has to supply. |
 | Copilot probe | `src/providers/copilot` | Asks the supported `@github/copilot-sdk` what this account can really do: auth, models and their policy, quota. Optionally makes one tiny tool-free call per named model. |
 | Ledger | `src/ledger` | SQLite job ledger plus content-addressed private artifact store, with leases, resume, reuse and an audit trail. |
@@ -128,7 +166,8 @@ exercised by running the CLI, not by `npm test`.
 ## Skills
 
 `.github/skills/gauntlet-loop/` holds an unmodified copy of the RoboNuggets `gauntlet-loop` skill with its attribution notice
-(CC BY 4.0). It is installed only; nothing here runs it.
+(CC BY 4.0). It is installed only; nothing here runs it. `.github/skills/studio-edit/` is this project's own skill for
+driving the edit-kit with its preset.
 
 ## Extending
 
