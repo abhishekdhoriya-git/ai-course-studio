@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "render-plan.v1",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "const": "render-plan.v1"
+    },
+    "renderId": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]{0,63}$"
+    },
+    "lessonId": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]{0,63}$"
+    },
+    "timelineArtifactId": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "styleArtifactId": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "presenterId": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]{0,63}$"
+    },
+    "composer": {
+      "type": "string",
+      "const": "remotion"
+    },
+    "finalizer": {
+      "type": "string",
+      "const": "ffmpeg"
+    },
+    "output": {
+      "type": "object",
+      "properties": {
+        "container": {
+          "type": "string",
+          "const": "mp4"
+        },
+        "videoCodec": {
+          "type": "string",
+          "const": "h264"
+        },
+        "audioCodec": {
+          "type": "string",
+          "const": "aac"
+        },
+        "width": {
+          "type": "integer",
+          "minimum": 16,
+          "maximum": 7680
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 16,
+          "maximum": 4320
+        },
+        "fps": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 120
+        },
+        "targetLoudnessLufs": {
+          "type": "number",
+          "minimum": -31,
+          "maximum": -9
+        }
+      },
+      "required": [
+        "container",
+        "videoCodec",
+        "audioCodec",
+        "width",
+        "height",
+        "fps",
+        "targetLoudnessLufs"
+      ],
+      "additionalProperties": false
+    },
+    "requiresOwnerReview": {
+      "type": "boolean",
+      "const": true
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "renderId",
+    "lessonId",
+    "timelineArtifactId",
+    "presenterId",
+    "composer",
+    "finalizer",
+    "output",
+    "requiresOwnerReview"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,259 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "style-spec.v1",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "const": "style-spec.v1"
+    },
+    "styleId": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]{0,63}$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "derivedFrom": {
+      "minItems": 1,
+      "maxItems": 20,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "referenceId": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9._-]{0,63}$"
+          },
+          "contentArtifactId": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "durationSeconds": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "observations": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000
+          }
+        },
+        "required": [
+          "referenceId",
+          "contentArtifactId",
+          "durationSeconds"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "originality": {
+      "type": "string",
+      "const": "parameters-only"
+    },
+    "pacing": {
+      "type": "object",
+      "properties": {
+        "averageShotSeconds": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "cutsPerMinute": {
+          "type": "number",
+          "minimum": 0
+        },
+        "speakingWordsPerMinute": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      },
+      "required": [
+        "averageShotSeconds",
+        "cutsPerMinute"
+      ],
+      "additionalProperties": false
+    },
+    "transitions": {
+      "minItems": 1,
+      "maxItems": 12,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "cut",
+              "crossfade",
+              "slide",
+              "zoom",
+              "wipe",
+              "whip-pan"
+            ]
+          },
+          "share": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "durationFrames": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 120
+          }
+        },
+        "required": [
+          "type",
+          "share",
+          "durationFrames"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "typography": {
+      "type": "object",
+      "properties": {
+        "headingFont": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "bodyFont": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "captionStyle": {
+          "type": "string",
+          "enum": [
+            "none",
+            "line",
+            "word-highlight",
+            "block"
+          ]
+        },
+        "baseSizePx": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      },
+      "required": [
+        "headingFont",
+        "bodyFont",
+        "captionStyle"
+      ],
+      "additionalProperties": false
+    },
+    "color": {
+      "type": "object",
+      "properties": {
+        "palette": {
+          "minItems": 2,
+          "maxItems": 12,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^#[0-9a-fA-F]{6}$"
+          }
+        },
+        "background": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "accent": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "grading": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        }
+      },
+      "required": [
+        "palette",
+        "background",
+        "accent"
+      ],
+      "additionalProperties": false
+    },
+    "music": {
+      "type": "object",
+      "properties": {
+        "present": {
+          "type": "boolean"
+        },
+        "bpmMin": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "bpmMax": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "mood": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "duckingDb": {
+          "type": "number",
+          "maximum": 0
+        },
+        "targetLufs": {
+          "type": "number",
+          "minimum": -40,
+          "maximum": -5
+        }
+      },
+      "required": [
+        "present"
+      ],
+      "additionalProperties": false
+    },
+    "layout": {
+      "type": "object",
+      "properties": {
+        "presenterPlacement": {
+          "type": "string",
+          "enum": [
+            "center",
+            "left",
+            "right",
+            "picture-in-picture"
+          ]
+        },
+        "safeMarginPct": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 30
+        },
+        "lowerThirds": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "presenterPlacement",
+        "safeMarginPct",
+        "lowerThirds"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "styleId",
+    "name",
+    "derivedFrom",
+    "originality",
+    "pacing",
+    "transitions",
+    "typography",
+    "color",
+    "music",
+    "layout"
+  ],
+  "additionalProperties": false
+}

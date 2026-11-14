@@ -1,0 +1,21 @@
+{
+  "schemaVersion": "course-brief.v1",
+  "briefId": "illustrative-sample-001",
+  "provenance": "illustrative-sample",
+  "title": "ILLUSTRATIVE SAMPLE - not an owner decision",
+  "niche": "Illustrative niche: personal budgeting",
+  "topic": "Illustrative topic: building a first monthly budget",
+  "audience": {
+    "description": "Illustrative audience: adults who are new to managing their own money.",
+    "level": "beginner"
+  },
+  "language": "en",
+  "format": "long-form",
+  "lessonRuntime": { "minMinutes": 8, "maxMinutes": 12 },
+  "lessonCount": { "min": 5, "max": 8 },
+  "learningOutcomes": ["Illustrative outcome: explain where money goes each month."],
+  "trendResearch": {
+    "platforms": ["youtube", "instagram", "facebook"]
+  },
+  "notes": "Every value in this file is a placeholder that demonstrates the schema. The owner has not chosen a pilot niche, audience, language or lesson runtime."
+}

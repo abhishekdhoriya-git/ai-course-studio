@@ -1,0 +1,28 @@
+{
+  "name": "ai-course-studio",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Local-first AI course production tooling: validated intake, capability proof, a durable job ledger and an owner review gate.",
+  "engines": {
+    "node": ">=24.0.0 <25"
+  },
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test \"tests/**/*.test.ts\"",
+    "check": "npm run typecheck && npm test",
+    "studio": "tsx src/cli/main.ts",
+    "schemas:export": "tsx src/cli/main.ts schema export --out schemas",
+    "schemas:check": "tsx src/cli/main.ts schema check --dir schemas"
+  },
+  "dependencies": {
+    "@github/copilot-sdk": "1.0.34",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.2",
+    "tsx": "4.23.15",
+    "typescript": "5.9.3"
+  }
+}
