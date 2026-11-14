@@ -54,7 +54,7 @@ A calm, practical peer: confident where evidence is strong, open where it is not
 - **5.2 One topic.** One outcome, ≤ 3 key points, ≤ 12 claims. An outcome needing "and" between two verbs is two lessons.
 - **5.3 Example before abstraction.** A synthetic business example (≥ 90 s) comes before the idea is named; define needed terms in passing (4.4).
 - **5.4 Retrieval and recap.** Two prompts: beat 5 (about 50% of runtime) asks a question of ≤ 15 words, holds 5–8 s of silence, then answers; the recap (beat 9) asks "Can you now [verb]…?"
-- **5.5 Load limits.** ≤ 1 main example plus ≤ 1 contrast case; ≤ 1 new term per 30 s; ≤ 5 numbers per lesson, ≤ 1 per sentence (the spoken date in an "as of Month YYYY" phrase does not count). One example may have several short scenes; the practice cases in the try-it handout are practice, not a further example.
+- **5.5 Load limits.** ≤ 1 main example plus ≤ 1 contrast case; ≤ 1 new term per 30 s on average over the lesson (beat 4 may name up to three key points close together); ≤ 5 numbers per lesson, ≤ 1 per sentence (the spoken date in an "as of Month YYYY" phrase does not count). One example may have several short scenes; the practice cases in the try-it handout are practice, not a further example.
 - **5.6 Try it at work.** One step: ≤ 10 minutes including setup, ≤ 5 steps, tools the learner already has, invented or non-confidential content, a "done when" check, a no-AI fallback; doable from the handout alone.
 - **5.7 Never:** teach a second topic or "bonus tip"; open with a definition; state a factual sentence without a claim (7.1); promise results; use real personal or confidential data; require paid tools or code; end on a new idea or a fear.
 

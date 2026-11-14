@@ -2,13 +2,13 @@
 
 ## Outcome
 
-By the end, you can explain what AI, machine learning and generative AI each mean, and how they fit together.
+Explain what AI, machine learning and generative AI each mean, and how they fit together.
 
 ## Key points
 
-- The rings nest: generative AI inside machine learning, inside AI. [c-03] [c-05]
+- The rings nest: generative AI typically sits inside machine learning, inside AI. [c-03] [c-05]
 - Tools that work out answers from expert rules and facts are AI, not machine learning. [c-03]
-- Software that only follows fixed rules sits outside every ring. [c-02]
+- On the European Commission's line, software that only follows fixed rules sits outside every ring. [c-02]
 
 ## Terms
 
@@ -26,18 +26,21 @@ Sample data. Write every label that fits each case: fixed rules, AI, machine lea
 4. A chat assistant that learned from documents writes a draft.
 5. A tool works out a tax code from expert rules.
 
-Done when each case has a label and a one-sentence reason. Ten minutes at most.
+Done when each case has a label and a reason. Ten minutes at most.
 
 No AI tool needed: a pen is enough.
 
 ## Use AI responsibly
 
-You stay responsible for what you send or decide with AI help. Check names, amounts and dates against a trusted record. Keep personal, customer and confidential data out of unapproved tools; if unsure, ask your policy owner.
+You stay responsible for what you send or decide with AI help: check names, amounts and dates against a trusted record, and keep confidential data out of unapproved tools.
 
 ## Sources
 
-- Commission Guidelines on the definition of an artificial intelligence system. European Commission. Retrieved 15 November 2026. [https://ec.europa.eu/newsroom/dae/redirection/document/112455](https://ec.europa.eu/newsroom/dae/redirection/document/112455)
-- Explanatory memorandum on the updated OECD definition of an AI system. OECD. Retrieved 15 November 2026. [https://www.oecd.org/content/dam/oecd/en/publications/reports/2024/03/explanatory-memorandum-on-the-updated-oecd-definition-of-an-ai-system_3c815e51/623da898-en.pdf](https://www.oecd.org/content/dam/oecd/en/publications/reports/2024/03/explanatory-memorandum-on-the-updated-oecd-definition-of-an-ai-system_3c815e51/623da898-en.pdf)
+- OECD: AI Recommendation. 14 Nov 2026. [https://legalinstruments.oecd.org/en/instruments/OECD-LEGAL-0449](https://legalinstruments.oecd.org/en/instruments/OECD-LEGAL-0449)
+- European Commission: guidelines on the AI system definition. 15 Nov 2026. [https://ec.europa.eu/newsroom/dae/redirection/document/112455](https://ec.europa.eu/newsroom/dae/redirection/document/112455)
+- OECD: explanatory memorandum on the AI definition. 15 Nov 2026. [https://www.oecd.org/content/dam/oecd/en/publications/reports/2024/03/explanatory-memorandum-on-the-updated-oecd-definition-of-an-ai-system_3c815e51/623da898-en.pdf](https://www.oecd.org/content/dam/oecd/en/publications/reports/2024/03/explanatory-memorandum-on-the-updated-oecd-definition-of-an-ai-system_3c815e51/623da898-en.pdf)
+- NIST: Generative AI Profile. 14 Nov 2026. [https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf](https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf)
+- Google: What is machine learning? 14 Nov 2026. [https://developers.google.com/machine-learning/intro-to-ml/what-is-ml](https://developers.google.com/machine-learning/intro-to-ml/what-is-ml)
 
 ## Answer key
 

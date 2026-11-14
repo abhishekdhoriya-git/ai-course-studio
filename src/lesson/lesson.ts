@@ -415,7 +415,7 @@ export function checkLesson(options: LessonCheckOptions): LessonCheckResult {
       longestSentenceWords: measures.longestSentenceWords,
       fleschKincaidGrade: measures.fleschKincaidGrade,
       fleschReadingEase: measures.fleschReadingEase,
-      spokenMinutes: round1(minutes * 100) / 100,
+      spokenMinutes: Math.round(minutes * 100) / 100,
       plannedSeconds,
       segments: pkg.script.segments.length,
       claims: pkg.research.claims.length,

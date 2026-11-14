@@ -5,7 +5,7 @@
   "order": 1,
   "title": "AI, Machine Learning & Generative AI, in plain language",
   "objective": "By the end, you can explain what AI, machine learning and generative AI each mean, and how they fit together.",
-  "targetRuntimeSeconds": 422.8,
+  "targetRuntimeSeconds": 428.5,
   "research": {
     "summary": "Outcome: o1-explain-ai; topic: ai-ml-genai-differences; trend inputs: none\nResearch: read the nine assigned evidence records (the OECD definition and explanatory memorandum, EU AI Act Article 3 and the Commission's guidelines on it, NIST AI RMF 1.0 and the NIST generative AI profile, two Google machine learning pages and one research survey on hallucination) and wrote seven claims that paraphrase them. Each claim stays inside the record's own description; no live page was fetched and no evidence was added.\nWhere sources differ: the OECD memorandum calls its definition inclusive, while the Commission's guidelines put systems that only follow rules written by people outside AI. The script draws the line the Commission's way and attributes it, and says once, without the OECD wording, that official sources differ on where AI ends (claim c-06).\nConfidence: vendor-only support (Google) never carries a high claim; definitions resting partly on Google are medium and narrated with typically. Claims resting on EU material carry a 180-day check-by date.",
     "evidenceIds": [
@@ -90,8 +90,8 @@
     "segments": [
       {
         "segmentId": "s01-hook-a",
-        "narration": "Imagine your manager asks which of your team's tools use AI, and you are not sure.",
-        "targetSeconds": 6.6
+        "narration": "Imagine your manager asks which of your team's tools use artificial intelligence, or AI. You are not sure.",
+        "targetSeconds": 7.4
       },
       {
         "segmentId": "s01-hook-b",
@@ -175,8 +175,8 @@
       },
       {
         "segmentId": "s04-idea-a",
-        "narration": "Priya draws rings, each inside the next. The widest ring is AI, short for artificial intelligence.",
-        "targetSeconds": 6.6
+        "narration": "Priya draws rings, each inside the next. The widest ring is AI.",
+        "targetSeconds": 5
       },
       {
         "segmentId": "s04-idea-b",
@@ -297,8 +297,8 @@
       },
       {
         "segmentId": "s06-limits-e",
-        "narration": "As of November twenty twenty-six, the Commission's guidelines put systems that only follow rules written by people outside AI.",
-        "targetSeconds": 8.3,
+        "narration": "As of November twenty twenty-six, the Commission's guidelines on the European Union's AI Act draw a line. They put systems that only follow fixed rules written by people outside AI.",
+        "targetSeconds": 12.8,
         "claimIds": [
           "c-02"
         ]
@@ -312,11 +312,6 @@
         "segmentId": "s06-limits-g",
         "narration": "When a vendor says AI, ask what the tool learns from, or whether it only follows fixed rules.",
         "targetSeconds": 7.4
-      },
-      {
-        "segmentId": "s06-limits-h",
-        "narration": "Generative AI has a limit of its own.",
-        "targetSeconds": 3.3
       },
       {
         "segmentId": "s06-limits-i",
@@ -402,8 +397,8 @@
       },
       {
         "segmentId": "s09-recap-d",
-        "narration": "Generative AI sits inside machine learning and typically creates new content.",
-        "targetSeconds": 4.6,
+        "narration": "Generative AI is typically a kind of machine learning, one that creates new content.",
+        "targetSeconds": 5.8,
         "claimIds": [
           "c-05"
         ]
@@ -418,8 +413,8 @@
       },
       {
         "segmentId": "s09-recap-f",
-        "narration": "But software that only follows fixed rules sits outside every ring.",
-        "targetSeconds": 4.6,
+        "narration": "But on the Commission's line, as of November twenty twenty-six, software that only follows fixed rules sits outside every ring.",
+        "targetSeconds": 8.7,
         "claimIds": [
           "c-02"
         ]
@@ -457,373 +452,367 @@
       {
         "segmentId": "s01-hook-a",
         "startSeconds": 0,
-        "endSeconds": 6.6,
-        "text": "Imagine your manager asks which of your team's tools use AI, and you are not sure."
+        "endSeconds": 7.4,
+        "text": "Imagine your manager asks which of your team's tools use artificial intelligence, or AI. You are not sure."
       },
       {
         "segmentId": "s01-hook-b",
-        "startSeconds": 6.6,
-        "endSeconds": 12.8,
+        "startSeconds": 7.4,
+        "endSeconds": 13.6,
         "text": "A spam filter, a fixed approval rule, a chat assistant: which of these are AI?"
       },
       {
         "segmentId": "s01-hook-c",
-        "startSeconds": 12.8,
-        "endSeconds": 18.6,
+        "startSeconds": 13.6,
+        "endSeconds": 19.4,
         "text": "So what does the word AI really cover, and what does it leave out?"
       },
       {
         "segmentId": "s02-outcome-a",
-        "startSeconds": 18.6,
-        "endSeconds": 26.9,
+        "startSeconds": 19.4,
+        "endSeconds": 27.7,
         "text": "By the end, you can explain what AI, machine learning and generative AI each mean, and how they fit together."
       },
       {
         "segmentId": "s02-outcome-b",
-        "startSeconds": 26.9,
-        "endSeconds": 33.5,
+        "startSeconds": 27.7,
+        "endSeconds": 34.3,
         "text": "We will not cover how a chat assistant builds its answers. That is the next lesson."
       },
       {
         "segmentId": "s02-outcome-c",
-        "startSeconds": 33.5,
-        "endSeconds": 39.7,
+        "startSeconds": 34.3,
+        "endSeconds": 40.5,
         "text": "You will also do a short exercise that needs no coding and no special tools."
       },
       {
         "segmentId": "s03-example-a",
-        "startSeconds": 39.7,
-        "endSeconds": 49.6,
+        "startSeconds": 40.5,
+        "endSeconds": 50.4,
         "text": "Here is a made-up example, with invented names, tools and rules. Priya leads the team that pays supplier invoices at a distribution company."
       },
       {
         "segmentId": "s03-example-b",
-        "startSeconds": 49.6,
-        "endSeconds": 64.1,
+        "startSeconds": 50.4,
+        "endSeconds": 64.9,
         "text": "On Monday, four things happen. First, the finance system sends every invoice above ten thousand US dollars to the director for approval. A person wrote that rule, and it treats every invoice the same way."
       },
       {
         "segmentId": "s03-example-c",
-        "startSeconds": 64.1,
-        "endSeconds": 72,
+        "startSeconds": 64.9,
+        "endSeconds": 72.8,
         "text": "Next, her email app moves a supplier's reminder into the spam folder. Nobody wrote a rule for that supplier."
       },
       {
         "segmentId": "s03-example-d",
-        "startSeconds": 72,
-        "endSeconds": 84,
+        "startSeconds": 72.8,
+        "endSeconds": 84.8,
         "text": "The filter was shown many messages that people had marked as spam, and it picked up the patterns. Priya opens the spam folder to check the move was right."
       },
       {
         "segmentId": "s03-example-e",
-        "startSeconds": 84,
-        "endSeconds": 93.5,
+        "startSeconds": 84.8,
+        "endSeconds": 94.3,
         "text": "Then a tax-check tool picks a tax code for a new supplier. Tax experts wrote it a library of rules and facts."
       },
       {
         "segmentId": "s03-example-f",
-        "startSeconds": 93.5,
-        "endSeconds": 101.8,
+        "startSeconds": 94.3,
+        "endSeconds": 102.6,
         "text": "The new supplier is based abroad and sells design services. A rule says a supplier based abroad counts as foreign."
       },
       {
         "segmentId": "s03-example-g",
-        "startSeconds": 101.8,
-        "endSeconds": 110.5,
+        "startSeconds": 102.6,
+        "endSeconds": 111.3,
         "text": "Another rule says services bought from a foreign supplier are imported services. A final rule says imported services take code B."
       },
       {
         "segmentId": "s03-example-h",
-        "startSeconds": 110.5,
-        "endSeconds": 116.7,
+        "startSeconds": 111.3,
+        "endSeconds": 117.5,
         "text": "Chained together, the rules give code B, even though nobody entered this supplier in advance."
       },
       {
         "segmentId": "s03-example-i",
-        "startSeconds": 116.7,
-        "endSeconds": 125,
+        "startSeconds": 117.5,
+        "endSeconds": 125.8,
         "text": "The tool learned nothing from data, because experts wrote every rule. Priya still confirms the code with her tax team."
       },
       {
         "segmentId": "s03-example-j",
-        "startSeconds": 125,
-        "endSeconds": 132.9,
+        "startSeconds": 125.8,
+        "endSeconds": 133.7,
         "text": "Finally, Priya asks a chat assistant for a polite late-payment email. It writes a new draft for her."
       },
       {
         "segmentId": "s03-example-k",
-        "startSeconds": 132.9,
-        "endSeconds": 142,
+        "startSeconds": 133.7,
+        "endSeconds": 142.8,
         "text": "She reads every line and checks the amounts and dates before sending. Later, her manager asks which of these tools is AI."
       },
       {
         "segmentId": "s04-idea-a",
-        "startSeconds": 142,
-        "endSeconds": 148.6,
-        "text": "Priya draws rings, each inside the next. The widest ring is AI, short for artificial intelligence."
+        "startSeconds": 142.8,
+        "endSeconds": 147.8,
+        "text": "Priya draws rings, each inside the next. The widest ring is AI."
       },
       {
         "segmentId": "s04-idea-b",
-        "startSeconds": 148.6,
-        "endSeconds": 156.9,
+        "startSeconds": 147.8,
+        "endSeconds": 156.1,
         "text": "AI is a computer system that works out, from what it receives, how to produce predictions, content, recommendations or decisions."
       },
       {
         "segmentId": "s04-idea-c",
-        "startSeconds": 156.9,
-        "endSeconds": 163.1,
+        "startSeconds": 156.1,
+        "endSeconds": 162.3,
         "text": "The Organisation for Economic Co-operation and Development, or OECD, defines AI in this way."
       },
       {
         "segmentId": "s04-idea-d",
-        "startSeconds": 163.1,
-        "endSeconds": 169.3,
+        "startSeconds": 162.3,
+        "endSeconds": 168.5,
         "text": "The filter predicts spam. The tax tool recommends a code. The assistant produces a draft."
       },
       {
         "segmentId": "s04-idea-e",
-        "startSeconds": 169.3,
-        "endSeconds": 175.9,
+        "startSeconds": 168.5,
+        "endSeconds": 175.1,
         "text": "The OECD lists machine learning as a technique within AI, so it gets the next ring."
       },
       {
         "segmentId": "s04-idea-f",
-        "startSeconds": 175.9,
-        "endSeconds": 183.8,
+        "startSeconds": 175.1,
+        "endSeconds": 183,
         "text": "Machine learning typically means software that learns patterns from many examples, instead of following only steps a person wrote."
       },
       {
         "segmentId": "s04-idea-g",
-        "startSeconds": 183.8,
-        "endSeconds": 189.2,
+        "startSeconds": 183,
+        "endSeconds": 188.4,
         "text": "The software that has learned from the examples is typically called a model."
       },
       {
         "segmentId": "s04-idea-h",
-        "startSeconds": 189.2,
-        "endSeconds": 195,
+        "startSeconds": 188.4,
+        "endSeconds": 194.2,
         "text": "Her spam filter learned from examples, so it belongs in the machine learning ring."
       },
       {
         "segmentId": "s04-idea-i",
-        "startSeconds": 195,
-        "endSeconds": 203.3,
+        "startSeconds": 194.2,
+        "endSeconds": 202.5,
         "text": "Generative AI is typically machine learning that creates new content, such as a draft, by imitating patterns in its examples."
       },
       {
         "segmentId": "s04-idea-j",
-        "startSeconds": 203.3,
-        "endSeconds": 207.4,
+        "startSeconds": 202.5,
+        "endSeconds": 206.6,
         "text": "Her chat assistant belongs in the smallest ring, generative AI."
       },
       {
         "segmentId": "s04-idea-k",
-        "startSeconds": 207.4,
-        "endSeconds": 213.2,
+        "startSeconds": 206.6,
+        "endSeconds": 212.4,
         "text": "Another technique within AI works out answers from rules and facts that experts wrote."
       },
       {
         "segmentId": "s04-idea-l",
-        "startSeconds": 213.2,
-        "endSeconds": 217.3,
+        "startSeconds": 212.4,
+        "endSeconds": 216.5,
         "text": "So her tax tool is AI, but not machine learning."
       },
       {
         "segmentId": "s04-idea-m",
-        "startSeconds": 217.3,
-        "endSeconds": 220.2,
+        "startSeconds": 216.5,
+        "endSeconds": 219.4,
         "text": "And where does the approval rule go?"
       },
       {
         "segmentId": "s05-recall-a",
-        "startSeconds": 220.2,
-        "endSeconds": 232.8,
+        "startSeconds": 219.4,
+        "endSeconds": 232,
         "text": "Pause and try this question. Why is the tax-check tool AI, but not machine learning?"
       },
       {
         "segmentId": "s05-recall-b",
-        "startSeconds": 232.8,
-        "endSeconds": 240.2,
+        "startSeconds": 232,
+        "endSeconds": 239.4,
         "text": "It works out answers from rules and facts that experts wrote, and it did not learn from data."
       },
       {
         "segmentId": "s06-limits-a",
-        "startSeconds": 240.2,
-        "endSeconds": 249.3,
+        "startSeconds": 239.4,
+        "endSeconds": 248.5,
         "text": "The approval rule and the tax tool both run on rules that people wrote. So why is only the tax tool AI?"
       },
       {
         "segmentId": "s06-limits-b",
-        "startSeconds": 249.3,
-        "endSeconds": 254.3,
+        "startSeconds": 248.5,
+        "endSeconds": 253.5,
         "text": "The approval rule only runs the same fixed check on every invoice."
       },
       {
         "segmentId": "s06-limits-c",
-        "startSeconds": 254.3,
-        "endSeconds": 262.2,
+        "startSeconds": 253.5,
+        "endSeconds": 261.4,
         "text": "The tax tool works out an answer for a new case, by combining facts and rules that experts wrote."
       },
       {
         "segmentId": "s06-limits-d",
-        "startSeconds": 262.2,
-        "endSeconds": 268.8,
+        "startSeconds": 261.4,
+        "endSeconds": 268,
         "text": "Where exactly does AI end? Official sources differ, so this lesson uses the European Commission's line."
       },
       {
         "segmentId": "s06-limits-e",
-        "startSeconds": 268.8,
-        "endSeconds": 277.1,
-        "text": "As of November twenty twenty-six, the Commission's guidelines put systems that only follow rules written by people outside AI."
+        "startSeconds": 268,
+        "endSeconds": 280.8,
+        "text": "As of November twenty twenty-six, the Commission's guidelines on the European Union's AI Act draw a line. They put systems that only follow fixed rules written by people outside AI."
       },
       {
         "segmentId": "s06-limits-f",
-        "startSeconds": 277.1,
-        "endSeconds": 280.4,
+        "startSeconds": 280.8,
+        "endSeconds": 284.1,
         "text": "So the approval rule stays outside every ring."
       },
       {
         "segmentId": "s06-limits-g",
-        "startSeconds": 280.4,
-        "endSeconds": 287.8,
+        "startSeconds": 284.1,
+        "endSeconds": 291.5,
         "text": "When a vendor says AI, ask what the tool learns from, or whether it only follows fixed rules."
       },
       {
-        "segmentId": "s06-limits-h",
-        "startSeconds": 287.8,
-        "endSeconds": 291.1,
-        "text": "Generative AI has a limit of its own."
-      },
-      {
         "segmentId": "s06-limits-i",
-        "startSeconds": 291.1,
-        "endSeconds": 297.3,
+        "startSeconds": 291.5,
+        "endSeconds": 297.7,
         "text": "United States guidance describes how generative AI can give output that is confident but false."
       },
       {
         "segmentId": "s07-responsible-a",
-        "startSeconds": 297.3,
-        "endSeconds": 302.3,
+        "startSeconds": 297.7,
+        "endSeconds": 302.7,
         "text": "You stay responsible for anything you send or decide with AI help."
       },
       {
         "segmentId": "s07-responsible-b",
-        "startSeconds": 302.3,
-        "endSeconds": 310.2,
+        "startSeconds": 302.7,
+        "endSeconds": 310.6,
         "text": "Before you use a draft, check its names, amounts and dates against a trusted record, such as the invoice."
       },
       {
         "segmentId": "s07-responsible-c",
-        "startSeconds": 310.2,
-        "endSeconds": 319.7,
+        "startSeconds": 310.6,
+        "endSeconds": 320.1,
         "text": "Do not paste personal, customer or confidential data into a tool your organisation has not approved, and ask your policy owner if unsure."
       },
       {
         "segmentId": "s08-tryit-a",
-        "startSeconds": 319.7,
-        "endSeconds": 324.7,
+        "startSeconds": 320.1,
+        "endSeconds": 325.1,
         "text": "Now try it at your desk. The handout lists five short cases."
       },
       {
         "segmentId": "s08-tryit-b",
-        "startSeconds": 324.7,
-        "endSeconds": 334.2,
+        "startSeconds": 325.1,
+        "endSeconds": 334.6,
         "text": "Label each case as fixed rules, AI, machine learning or generative AI. Some cases fit several labels, so write every label that fits."
       },
       {
         "segmentId": "s08-tryit-c",
-        "startSeconds": 334.2,
-        "endSeconds": 341.6,
+        "startSeconds": 334.6,
+        "endSeconds": 342,
         "text": "For each case, ask what it learned from, who wrote its rules, and whether it creates new content."
       },
       {
         "segmentId": "s08-tryit-d",
-        "startSeconds": 341.6,
-        "endSeconds": 348.2,
+        "startSeconds": 342,
+        "endSeconds": 348.6,
         "text": "The cases are invented, so no confidential data is involved. Give yourself ten minutes at most."
       },
       {
         "segmentId": "s08-tryit-e",
-        "startSeconds": 348.2,
-        "endSeconds": 355.2,
+        "startSeconds": 348.6,
+        "endSeconds": 355.6,
         "text": "You are done when every case has a label and you can say why in a sentence."
       },
       {
         "segmentId": "s08-tryit-f",
-        "startSeconds": 355.2,
-        "endSeconds": 361,
+        "startSeconds": 355.6,
+        "endSeconds": 361.4,
         "text": "Then compare your labels with the answer key at the end of the handout."
       },
       {
         "segmentId": "s08-tryit-g",
-        "startSeconds": 361,
-        "endSeconds": 366.8,
+        "startSeconds": 361.4,
+        "endSeconds": 367.2,
         "text": "You need no AI tool for this. A pen and the handout are enough."
       },
       {
         "segmentId": "s09-recap-a",
-        "startSeconds": 366.8,
-        "endSeconds": 373.4,
+        "startSeconds": 367.2,
+        "endSeconds": 373.8,
         "text": "AI is the widest ring: a system that works out its outputs from what it receives."
       },
       {
         "segmentId": "s09-recap-b",
-        "startSeconds": 373.4,
-        "endSeconds": 376.3,
+        "startSeconds": 373.8,
+        "endSeconds": 376.7,
         "text": "Machine learning is a technique inside it."
       },
       {
         "segmentId": "s09-recap-c",
-        "startSeconds": 376.3,
-        "endSeconds": 378.4,
+        "startSeconds": 376.7,
+        "endSeconds": 378.8,
         "text": "It typically learns from examples."
       },
       {
         "segmentId": "s09-recap-d",
-        "startSeconds": 378.4,
-        "endSeconds": 383,
-        "text": "Generative AI sits inside machine learning and typically creates new content."
+        "startSeconds": 378.8,
+        "endSeconds": 384.6,
+        "text": "Generative AI is typically a kind of machine learning, one that creates new content."
       },
       {
         "segmentId": "s09-recap-e",
-        "startSeconds": 383,
-        "endSeconds": 390,
+        "startSeconds": 384.6,
+        "endSeconds": 391.6,
         "text": "Tools that work out answers from expert rules and facts are AI too, without being machine learning."
       },
       {
         "segmentId": "s09-recap-f",
-        "startSeconds": 390,
-        "endSeconds": 394.6,
-        "text": "But software that only follows fixed rules sits outside every ring."
+        "startSeconds": 391.6,
+        "endSeconds": 400.3,
+        "text": "But on the Commission's line, as of November twenty twenty-six, software that only follows fixed rules sits outside every ring."
       },
       {
         "segmentId": "s09-recap-g",
-        "startSeconds": 394.6,
-        "endSeconds": 405,
+        "startSeconds": 400.3,
+        "endSeconds": 410.7,
         "text": "Can you now explain what AI, machine learning and generative AI each mean, and how they fit together?"
       },
       {
         "segmentId": "s10-close-a",
-        "startSeconds": 405,
-        "endSeconds": 410,
+        "startSeconds": 410.7,
+        "endSeconds": 415.7,
         "text": "Keep the rings in mind whenever someone says a tool uses AI."
       },
       {
         "segmentId": "s10-close-b",
-        "startSeconds": 410,
-        "endSeconds": 413.7,
+        "startSeconds": 415.7,
+        "endSeconds": 419.4,
         "text": "Try the handout exercise while the rings are fresh."
       },
       {
         "segmentId": "s10-close-c",
-        "startSeconds": 413.7,
-        "endSeconds": 419.5,
+        "startSeconds": 419.4,
+        "endSeconds": 425.2,
         "text": "In the next lesson, we look at how a chat assistant writes its answers."
       },
       {
         "segmentId": "s10-close-d",
-        "startSeconds": 419.5,
-        "endSeconds": 422.8,
+        "startSeconds": 425.2,
+        "endSeconds": 428.5,
         "text": "Thank you for watching, and see you there."
       }
     ]
@@ -833,19 +822,19 @@
       "materialId": "m-summary",
       "kind": "summary",
       "title": "Lesson 1 one-page summary",
-      "artifactId": "3d1bbcefb720ca590b754717eeddc5397a6784a8b83c2e2aca24a37aad7fc8ce"
+      "artifactId": "9cf7b74731ac7b0cdeb90166cdb5cef036c688f274cb13d17bc9aef260e8e473"
     },
     {
       "materialId": "m-glossary",
       "kind": "glossary",
       "title": "Lesson 1 glossary with spoken forms",
-      "artifactId": "f7dc8597ca58b3a14c2c78d01d2fbde904facec72f1486bae0bff23ad80883db"
+      "artifactId": "1a36dbf777eaab3b03e733d5b48dec17240728de8736f92feb4d4b000d98f595"
     },
     {
       "materialId": "m-worked-example",
       "kind": "worksheet",
       "title": "Lesson 1 worked example",
-      "artifactId": "3e520014aea84cce9fb17d9130ff7a2ce0794ed9be7b1a7dc4f54b6b53f79f19"
+      "artifactId": "dd3c55c4441f90a183d1f3c08559fbc49820f4090912a57e2cd524c808ead393"
     }
   ]
 }

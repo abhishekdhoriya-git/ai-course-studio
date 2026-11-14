@@ -1,4 +1,16 @@
-# Research notes: Lesson 1, round 2
+# Research notes: Lesson 1, round 3
+
+## Round 3 changes (independent review)
+A reviewer who was not the author read the package against the guidelines and the evidence records. The lead applied the six fixes it specified, in the script and in the three supporting files (rounds 1 and 2 were written by writers; this round is the lead's, to save spend). The script was re-judged blind afterwards.
+- Attribution (7.5, 7.7). c-02 (the Commission's non-binding line) and c-05 (generative AI as a kind of machine learning rests on Google alone) no longer appear as bare facts. `s09-recap-f` now reads "on the Commission's line, as of November twenty twenty-six, ...". `s09-recap-d` says "typically a kind of machine learning". The handout, glossary and worked example carry the same wording, and the worked example opens with one line saying its labels follow the Commission's line and that sources differ (c-06).
+- Qualifiers (c-02). `s06-limits-e` now names the Commission's guidelines on the European Union's AI Act and says "fixed rules written by people", so it cannot be read as excluding the tax tool, whose rules experts wrote but which works out an answer for a new case (c-03).
+- `s06-limits-h` ("Generative AI has a limit of its own.") is cut: it asserted a limit with no claim. `s06-limits-i` carries c-07 alone.
+- `s01-hook-a` expands AI on first use ("artificial intelligence, or AI"); `s04-idea-a` no longer repeats the expansion.
+- Handout sources (6.5): five records now (OECD Recommendation, OECD memorandum, Commission guidelines, NIST AI 600-1, Google "What is machine learning?"), which together support all seven claims, each with its retrieval date.
+- Terms per 30 seconds (5.5). The reviewer rated this blocking: AI, machine learning, model and generative AI are defined between about 149 and 195 seconds. The guidelines conflict with themselves here (beat 4 may hold three key points in 60 to 80 seconds, which is about one term per 25 seconds). The lead clarified 5.5 to "on average over the lesson" and left the script's order alone (guidelines 5.3 wants the idea after the example). This needs the owner's ruling.
+- Glossary: the machine learning entry now says it is a technique within AI, and the fixed-rules entry says "outside AI" instead of pointing at rings that the glossary does not show.
+
+# Research notes: Lesson 1, round 2 (history)
 
 Lesson `ai-ml-genai-in-plain-language`. Seven claims (limit 12), nine evidence records, every record read in `evidence-index.md`. No live page was fetched and no evidence was added: each claim stays inside the record's own "What it supports" text. Capture dates are those in the evidence bundles (OECD definition, EU Article 3, NIST AI RMF, NIST AI 600-1, both Google pages and the Ji survey: 2026-11-14; Commission guidelines and OECD memorandum: 2026-11-15). As-of is the earliest capture date among a claim's records; the check recomputes it.
 
