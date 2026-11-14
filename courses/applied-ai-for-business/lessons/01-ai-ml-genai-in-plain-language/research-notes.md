@@ -33,7 +33,7 @@ Scope: the boundary between fixed-rule software and AI, and the opening. No evid
 ### c-02: rules-only systems sit outside AI (high; as of 2026-11-14; check by 2027-05-13, rests on EU material)
 - Evidence: `ev-ec-ai-system-definition-guidelines-2025`, `ev-ec-ai-act-art3-ai-system-2026`.
 - Basis: the Commission's non-binding guidelines on Article 3(1) call the capability to infer the key condition and say that systems based only on rules defined by people to execute operations automatically fall outside the definition. Article 3 supplies the definition being interpreted.
-- Carried by: `s06-limits-e`, `s09-recap-f`. `s06-limits-e` says "As of November twenty twenty-six" because the claim rests on EU guidance (7.5) and names the Commission's guidelines; the sentence before it has already said that the lesson uses the Commission's line. `s09-recap-f` restates the lesson's rule without the date or the attribution, so that the recap carries no hedge (see "Needs the owner or lead").
+- Carried by: `s06-limits-e`, `s09-recap-f`. `s06-limits-e` says "As of November twenty twenty-six" because the claim rests on EU guidance (7.5) and names the Commission's guidelines; the sentence before it has already said that the lesson uses the Commission's line. `s09-recap-f` restates the line with its attribution and date (round 3: the independent review required both, 7.5 and 7.7).
 - Verified: the record states the line and adds that the Commission wants no mechanical application and a case-by-case assessment. Narrated as the Commission's line, never as a universal fact.
 
 ### c-03: machine learning is one technique within AI; expert-rule tools count (high; as of 2026-11-15; check by 2027-05-14, rests on the Commission's guidelines)
@@ -93,7 +93,7 @@ Every segment below asserts nothing about the real world: it is a hypothetical, 
 | s03-example-i | invented-example | A property of the invented tool and Priya's check. |
 | s03-example-j | invented-example | Invented assistant request and output. |
 | s03-example-k | invented-example | Priya's check and the manager's question. |
-| s04-idea-a | navigation | Introduces the rings; the abbreviation is not a world fact. |
+| s04-idea-a | navigation | Introduces the rings; no world fact. |
 | s04-idea-d | invented-example | What each invented tool outputs. |
 | s04-idea-h | invented-example | Places the invented filter, applying c-04. |
 | s04-idea-j | invented-example | Places the invented assistant, applying c-05. |
@@ -105,7 +105,7 @@ Every segment below asserts nothing about the real world: it is a hypothetical, 
 | s06-limits-c | invented-example | A property of the invented tool. |
 | s06-limits-f | invented-example | Places the invented rule, applying c-02 (carried by `s06-limits-e`). |
 | s06-limits-g | instruction | Tells the learner what to ask; makes no claim about vendors. |
-| s06-limits-h | navigation | Signposts the next limit. |
+| ~~s06-limits-h~~ | removed | Cut in round 3: it asserted a limit with no claim. |
 | s07-responsible-a | stance | Accountability (10.1). |
 | s07-responsible-b | instruction | Verification action: what to check and against what (10.2). |
 | s07-responsible-c | instruction | The data sentence (10.3). |
@@ -152,5 +152,5 @@ Entries or guidelines I did not edit, with the smallest fix.
 - A non-vendor source placing generative AI inside machine learning would lift c-05 to high. Optional; nothing is blocked.
 - The handout, glossary and worked example are out of scope for this round. The handout carries the five-case practice and key (s08 refers to both).
 - Confirm that "United States guidance" is acceptable in place of naming NIST.
-- Confirm that the spoken as-of date is wanted once, in `s06-limits-e`, and not again on the recap's restatement of the Commission's line (`s09-recap-f`). Adding "As of November twenty twenty-six" there costs about 1.7 seconds and brings a hedge back into the recap; leaving it out keeps the recap flat, as the round 2 notes asked.
+- Confirm that the spoken as-of date is wanted twice, in `s06-limits-e` and again in `s09-recap-f`. Round 3 added it to the recap because the independent review read 7.5 as requiring it each time the claim is spoken. A blind critic then named the recap's "on the Commission's line, as of November twenty twenty-six" as the weakest spot of the closing, so this is a clarity cost the owner may prefer to trade back.
 - c-06 was reworded rather than removed, because the new spoken statement that official sources differ on where AI ends is about the real world and needs a claim. If the lead prefers no such statement, remove c-06 and cut `s06-limits-d` to "This lesson uses the European Commission's line."

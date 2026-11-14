@@ -3,7 +3,7 @@
 | Written | Say | Notes |
 | --- | --- | --- |
 | AI | "A I": two letters, even stress | Spoken throughout. Never "ay" as a word. |
-| artificial intelligence | as written | Said once in `s04-idea-a`, straight after "AI, short for". |
+| artificial intelligence | as written | Said once in `s01-hook-a`, straight before "or AI". |
 | machine learning | as written | Always said in full. The abbreviation ML is not in this script; if a handout writes ML, say "M L". |
 | generative AI | "JEN-er-uh-tiv A I" | Always said in full. If a glossary writes GenAI, say "generative A I". |
 | model | as written | Defined in `s04-idea-g`. |
