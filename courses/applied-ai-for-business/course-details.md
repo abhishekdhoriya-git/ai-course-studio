@@ -137,7 +137,7 @@ Lesson 1 cites ids from the two bundles. For the other lessons, once their specs
 6. **Pace and extras:** suggested pace of 3 to 4 lessons a week (7 to 9 weeks), a one-page handout per lesson and self-check only, no certificate (12.6).
 7. **Course title and branding (12.4):** the title is a descriptive working title; lesson titles stay brand-free.
 8. **Trend inputs:** pending a YouTube Data API v3 key (environment variable `YOUTUBE_API_KEY`, never in chat) and optional owner-provided Instagram or Facebook links (limited samples).
-9. **Lesson 1 evidence gaps:** no record yet supports "machine learning is one approach within AI, and some systems follow fixed rules", and the hook still needs a dated example of everyday AI features (a trend input, not a source of fact).
+9. **Lesson 1 evidence:** the hook's dated example of everyday AI features is a pending trend input, not a source of fact; refreshing a fundamental lesson's hook stays blocked until the owner decides guidelines 12.12 (D7 in the trend plan).
 
 ```
 COURSE PAGE SUMMARY

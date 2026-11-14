@@ -15,11 +15,11 @@ Fixed by the owner; changed only by the owner, in writing. The one item labelled
 
 - **Niche:** applied AI for business professionals with minimal coding.
 - **Language:** English (`en`).
-- **Format:** long-form video lessons of about 6–8 minutes (hard limits 360–480 s), each on one dedicated topic. No multi-topic lessons.
+- **Format:** long-form video lessons of about 6–8 minutes (owner-fixed), each on one dedicated topic; the working limit of 360–480 s is our translation of "about 6 to 8 minutes", which the owner can relax (6.1). No multi-topic lessons.
 - **Lesson 1:** `order` 1, titled exactly `AI, Machine Learning & Generative AI, in plain language`; it explains what each of the three is, in simple terms.
 - **Approval:** nothing is published without the owner's approval.
 - **Phasing (project plan, not an owner decision):** a presenter (AI avatar or voice clone), Remotion graphics and rendering are planned for later phases; no media is generated now. Whether and how to clone a likeness or voice is open (12.2).
-- **Trend research:** YouTube, Instagram and Facebook research will revise the course design later; fundamentals are protected from trend-driven changes (7.9). Owner-supplied Instagram or Facebook links are limited samples; only official application programming interfaces (APIs) or permitted feeds may be labelled full coverage.
+- **Trend research:** YouTube, Instagram and Facebook research will revise the course design later; fundamentals are protected from trend-driven changes, with no exception until the owner decides 12.12 (7.9). Owner-supplied Instagram or Facebook links are limited samples; only official application programming interfaces (APIs) or permitted feeds may be labelled full coverage.
 
 ## 3. Audience
 
@@ -75,7 +75,48 @@ Ten beats, numbered as in their ids; each inside its range keeps a lesson at 360
 | `s09-recap` | 35–40–45 | Outcome plus ≤ 3 key points, nothing new; second retrieval prompt. |
 | `s10-close` | 15–20–25 | Next lesson; any presenter disclosure the owner approves (12.1). |
 
-- **6.1 Package mapping.** `title`: one topic. `targetRuntimeSeconds` equals the sum of segment `targetSeconds`, 360–480 (our translation of the owner's "about 6 to 8 minutes", not an owner-fixed limit; checked by gate G4, not the schema). Each beat has 1–3 segments of 10–45 s named `s<NN>-<slug>` (`-a`, `-b` if split). `claimIds` lists every claim spoken or shown. Segments are claim-granular: either each factual claim is its own segment, or a segment carries `claimIds` and contains only claims those ids fully cover (no factual sentence outside them), so sentence-level traceability fits `lesson-package.v1` as written; the map from sentence to claim is the segment's `narration` plus its `claimIds`. A handout line that repeats a claim ends with its claim id in brackets (for example `[c-12]`), and G3 checks that every bracketed id exists in `research.claims`. If this proves too limiting, loop 3 may propose `lesson-package.v2` with evidence. `supportingMaterials` holds one `summary` (the handout) and one `glossary` (pronunciations).
+- **6.1 Package mapping.** `title`: one topic. `targetRuntimeSeconds` equals the sum of segment `targetSeconds`, 360–480 (our translation of the owner's "about 6 to 8 minutes", not an owner-fixed limit; checked by gate G4, not the schema). Each beat is split into segments named `s<NN>-<slug>` (`-a`, `-b` if split). A segment is one sentence-sized unit (about 3–15 s, never more than 45 s). A segment that makes a factual claim carries exactly one claim id in `claimIds`, and that claim may cite several evidence ids in `research.claims`; a segment that makes no factual claim carries none; a sentence that makes two claims is split into two segments. So sentence-level traceability fits `lesson-package.v1` as written: the map from sentence to claim is the segment's `narration` plus its single claim id. A handout line that repeats a claim ends with its claim id in brackets (for example `[c-12]`), and G3 checks that every bracketed id exists in `research.claims`. If this proves too limiting, loop 3 may propose `lesson-package.v2` with evidence. `supportingMaterials` holds one `summary` (the handout) and one `glossary` (pronunciations); each `artifactId` is the SHA-256 of the stored file in the studio's content-addressed artifact store and is never invented by the author. The outcome mapping is the first line of `research.summary`: `Outcome: <outcomeId>; topic: <topicId>; trend inputs: none` (7.9 fills in trend inputs), and G2 checks it against `curriculum.json`.
+- **6.1a Example (abridged and schema-valid; a real package has about 40 to 60 segments summing to 360–480 s, so this fragment would fail G4; the all-zero `artifactId` is a placeholder).**
+
+```json
+{
+  "schemaVersion": "lesson-package.v1",
+  "lessonId": "ai-ml-genai-in-plain-language",
+  "briefId": "applied-ai-business-pilot",
+  "order": 1,
+  "title": "AI, Machine Learning & Generative AI, in plain language",
+  "objective": "Explain in plain language what AI, machine learning and generative AI each mean, and sort everyday cases into the right labels.",
+  "targetRuntimeSeconds": 420,
+  "research": {
+    "summary": "Outcome: o1-explain-ai; topic: ai-ml-genai-differences; trend inputs: none",
+    "evidenceIds": ["ev-oecd-ai-system-definition-2024"],
+    "claims": [
+      {
+        "claimId": "c-01",
+        "text": "[as of 2026-11-14; check by 2028-11-13] The OECD defines an AI system as a machine-based system that infers from its input how to generate outputs such as predictions, content, recommendations or decisions.",
+        "evidenceIds": ["ev-oecd-ai-system-definition-2024"],
+        "confidence": "high"
+      }
+    ]
+  },
+  "script": {
+    "segments": [
+      {
+        "segmentId": "s03-a",
+        "narration": "The OECD describes an AI system as software that works out, from what it is given, how to produce predictions, content, recommendations or decisions.",
+        "visualIntent": "Show: three nested rings | Job: show | Spoken: the widest ring is AI",
+        "targetSeconds": 9,
+        "claimIds": ["c-01"]
+      },
+      { "segmentId": "s03-b", "narration": "So when your manager asks what counts as AI, start with that widest ring.", "targetSeconds": 6 }
+    ]
+  },
+  "supportingMaterials": [
+    { "materialId": "m-summary", "kind": "summary", "title": "Lesson 1 handout", "artifactId": "0000000000000000000000000000000000000000000000000000000000000000" }
+  ]
+}
+```
+
 - **6.2 Pace.** 132–150 words per minute (2.2–2.5 per spoken second), planned at 140 (2.33 per second). A segment of T seconds with H seconds of silence carries 2.2–2.5 × (T − H) words; a 7-minute lesson (420 s) carries about 980 words at the planned pace before silences (924–1,050 across the allowed range), and each second of silence removes about 2.3 words. Narration is spoken words only.
 - **6.3 On-screen text** (`onScreenText`): ≤ 12 words and ≤ 3 lines per segment, shown ≥ 4 s; labels, terms, steps or numbers with units, not pasted narration.
 - **6.4 Visual intent** (`visualIntent`, required): "Show: … | Job: … | Spoken: …", ≤ 300 characters; Job is show, compare, sequence, highlight or label. One idea per segment; nothing decoration-only; every essential visual fact is also spoken; name no rendering tools or styles; show no real people, logos or screenshots; write silent holds here ("hold 6 s").
@@ -83,7 +124,7 @@ Ten beats, numbered as in their ids; each inside its range keeps a lesson at 360
 
 ## 7. Claims-and-evidence policy
 
-- **7.1 No evidence, no claim.** A factual statement is anything a learner could rely on as true: capabilities, limits, how things work, numbers, dates, prices, laws, comparisons, "most/many/often", definitions. Each one, spoken, shown or handed out, maps to a `research.claims` entry citing ≥ 1 `evidenceId` from an evidence bundle whose item records `capturedAt` (the retrieval date). Instructions and a clearly labelled invented example ("Sample data", 9.1) need no evidence id, but every sentence that asserts something about the real world, inside or around the example, is a factual statement and needs one. Traceability: each factual sentence in a script carries a `claimId`, and each handout line that repeats a claim cites the same `claimId`.
+- **7.1 No evidence, no claim.** A factual statement is anything a learner could rely on as true: capabilities, limits, how things work, numbers, dates, prices, laws, comparisons, "most/many/often", definitions. Each one, spoken, shown or handed out, maps to a `research.claims` entry citing ≥ 1 `evidenceId` from an evidence bundle whose item records `capturedAt` (the retrieval date). Instructions and a clearly labelled invented example ("Sample data", 9.1) need no evidence id, but every sentence that asserts something about the real world, inside or around the example, is a factual statement and needs one. Traceability: each factual segment in a script carries exactly one `claimId` (6.1), and each handout line that repeats a claim cites the same `claimId`.
 - **7.2 No model memory.** Memory may choose what to look up, never what is true. Open each source; paraphrase it (quotes ≤ 20 words).
 - **7.3 Sources, ranked.** A: standards bodies, regulators, official statistics, peer-reviewed research. B: textbooks, university or institute reports, professional-body research. C: vendor documentation, pricing, release notes, benchmarks, case studies. D: public posts, videos, forums (what people say, never proof). E: owner references (topic steers; capture the underlying A–C source as its own item). Higher rank wins; report conflicts. Never: unnamed "studies", unchecked AI summaries, unopenable sources.
 - **7.4 Vendor claims.** Word as "[Vendor] says, in its documentation (retrieved Month YYYY), …". Never state vendor performance, accuracy, security or savings as fact; confidence is at most `medium` unless an independent A or B source agrees.
@@ -92,10 +133,10 @@ Ten beats, numbered as in their ids; each inside its range keeps a lesson at 360
 - **7.7 Confidence and wording.** `high` (an A source, or B plus independent confirmation): plain verb plus source ("X (2025) reports…"). `medium` (one B or C source): "evidence suggests", "typically". `low` (D or E only): "one early report says; treat as uncertain", never in the hook, outcome, recap or handout key points. No evidence: "We found no reliable evidence on…". Banned: "studies show", always, never, proven.
 - **7.8 Never claim** return on investment, time saved, productivity or career results for the learner; that a tool is accurate, safe, private or compliant in general; a "best" tool; job or market predictions as fact. Never give legal, compliance, medical or financial advice; name a rule only with its regulator citation and date, plus "check with your legal or compliance team".
 - **7.9 Trend changes.** A trend is a reason to look at a topic, never a source for a fact. Log each trend input in `research.summary` ("Trend inputs: evidence ids, coverage, change made"). `full` coverage needs an official API or permitted feed; owner-provided Instagram or Facebook links or exports and public-web observations are `limited-sample`: say "N items we reviewed", never "trending" or "most". Claims of how common or popular something is need `full` evidence. A lesson is adaptive only if its `curriculum.json` entry has `lesson.trendPolicy` set to `adaptive`; every other lesson is fundamental. Attributes the owner fixed are listed in `lesson.ownerLocked`.
-  - *May change:* examples, hooks (first ≤ 25 s), search-friendly titles (keyword added, same topic), order or addition of adaptive lessons (prerequisites kept).
-  - *Never changes:* outcomes, accuracy or capability claims, fundamental lessons (content, claims, outcomes, order versus prerequisites), review gates, this policy, the attributes listed in `lesson.ownerLocked` (for Lesson 1, its title and position).
+  - *May change (adaptive lessons; for fundamental lessons only the exception below):* examples, hooks (first ≤ 25 s), search-friendly titles (keyword added, same topic), order or addition of adaptive lessons (prerequisites kept).
+  - *Never changes:* outcomes, accuracy or capability claims, fundamental lessons (content, claims, outcomes, order versus prerequisites; the only exception is the example or hook refresh under *Fundamental lessons* below, which is off until the owner decides 12.12), review gates, this policy, the attributes listed in `lesson.ownerLocked` (for Lesson 1, its title and position).
   - *Baseline comparison:* before any trend revision is applied, save the approved `curriculum.json` as the baseline; afterwards `npx tsx scripts/check-curriculum.ts --baseline <approved-baseline.json>` must report no errors.
-  - *Change control for fundamental lessons:* a lesson with `trendPolicy` fundamental may receive only an example or hook refresh, and only when the owner approves it in writing (open decision D7 stays with the owner). Every such change is diffed against the approved lesson package once one exists (its script segments, claims, evidence ids and outcome mapping) and, until then, against the curriculum baseline above. The diff must show that claims and evidence ids are unchanged and that only the example or the first 25 seconds changed; the owner approves the diff before the lesson is rebuilt.
+  - *Fundamental lessons (stricter default):* no trend-driven change of any kind, including example or hook refreshes, until the owner decides 12.12 (D7 in `trend-plan.md`). Even after D7 allows refreshes, none is allowed for a lesson until its first approved lesson package exists; each refresh is then diffed against that package (its script segments, claims, evidence ids and outcome mapping), must show claims and evidence ids unchanged and only the example or the first 25 seconds changed, and needs the owner's written approval. The baseline comparison above covers curriculum-level fields only (titles, order, outcomes, concepts, prerequisites, `trendPolicy`, `ownerLocked`); it cannot show that scripts, claims or evidence ids are unchanged.
 
 ## 8. Accessibility and inclusion
 
@@ -106,7 +147,7 @@ Target for every deliverable: Web Content Accessibility Guidelines (WCAG) 2.2 le
 - **8.3 Visual design.** Text contrast ≥ 4.5:1; large text and graphics ≥ 3:1. No flashing, strobing, shaking or spinning; motion is never essential. Colour is never the only cue: add a label, shape or pattern.
 - **8.4 Narration describes visuals.** Anything essential that is only visual is also spoken in the same segment; never a bare "as you can see".
 - **8.5 Handouts.** WCAG 2.2 AA: tagged headings, reading order, document language, alt text, table headers, meaningful link text; automated checker clean plus a screen-reader spot check.
-- **8.6 Pace and pronunciation.** Pace per 6.2; ≥ 0.5 s of silence between segments. The `glossary` lists each acronym or term with its spoken form; write units as words in narration ("percent").
+- **8.6 Pace and pronunciation.** Pace per 6.2; ≥ 0.5 s of silence between beats (consecutive segments inside a beat flow without added silence). The `glossary` lists each acronym or term with its spoken form; write units as words in narration ("percent").
 - **8.7 Inclusion.** Culture-neutral examples (invoices, rosters, meeting notes; no sport, holidays, slang or local law); varied names, no stereotyped roles; dates as "14 November 2026"; amounts with currency codes (USD, EUR, INR); metric units; no idioms ("move the needle") or ableist or violent metaphors ("blind spot").
 
 ## 9. Examples and data policy
@@ -131,8 +172,8 @@ Target for every deliverable: Web Content Accessibility Guidelines (WCAG) 2.2 le
 A reviewer other than the author runs every gate, records pass or fail per rule number, and re-runs all gates after any edit. Passing only makes a lesson eligible for owner review.
 
 - **G1 Topic purity:** `title` names one topic (Lesson 1: the locked title, whose one topic is the three terms and how they relate); `objective` has one verb; 5.2 and 5.5 hold; every beat 3–6 segment serves the outcome.
-- **G2 Outcome mapping:** `objective` uses an allowed verb and is stated by 50 s; each beat 3–6 segment names the outcome clause it serves; recall question, try-it step, recap and handout test or restate it.
-- **G3 Claim–evidence:** package validates against `lesson-package.v1`; every factual sentence has a `claimId`; each source was opened and supports the wording; each evidence item has `capturedAt`; 7.4–7.9 hold (after any trend revision, the baseline comparison in 7.9 reports no errors, and a fundamental lesson's diff against the approved package or baseline shows only owner-approved example or hook changes); no claim is past check-by.
+- **G2 Outcome mapping:** `objective` uses an allowed verb and is stated by 50 s; `research.summary` begins with the outcome-mapping line (6.1); each beat 3–6 segment names the outcome clause it serves; recall question, try-it step, recap and handout test or restate it.
+- **G3 Claim–evidence:** package validates against `lesson-package.v1`; every factual segment carries exactly one `claimId` (6.1); each source was opened and supports the wording; each evidence item has `capturedAt`; 7.4–7.9 hold (after any trend revision, the baseline comparison in 7.9 reports no errors, and a fundamental lesson is unchanged unless 12.12 allows it and its approved package exists); no claim is past check-by.
 - **G4 Runtime:** segments sum to `targetRuntimeSeconds`, 360–480; each beat within its range; 2.2–2.5 words per spoken second; once audio exists, measured length 360–480 s.
 - **G5 Accessibility:** section 8 and 6.3 pass; handout checker clean; captions and transcript exist once audio does.
 - **G6 Style, data, responsible use:** banned-word scan has 0 hits; 4.2–4.6 met; section 9 holds; beat 7 has the section 10 minimum.
@@ -152,3 +193,4 @@ A reviewer other than the author runs every gate, records pass or fail per rule 
 | 12.9 Trend-research data access | Full coverage needs APIs or feeds | Official APIs; permitted feeds; owner links | Owner links (limited samples); seek official access before any "full" label |
 | 12.10 Who signs off facts | G3 needs an accountable human | Owner; expert; external | One named non-author; the owner for the first 3 lessons |
 | 12.11 Retention of owner-provided samples | Third-party content; privacy | Link plus summary; copies for N days; delete | Link, own-words summary, metrics; delete copies after 90 days or on request |
+| 12.12 Trend-driven refresh of examples and hooks in fundamental lessons (D7 in `trend-plan.md`) | Protects the conceptual spine but may leave hooks stale | Never; per lesson with written approval once its lesson package is approved; always | Never until the owner decides |

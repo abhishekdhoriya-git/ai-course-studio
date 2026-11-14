@@ -37,7 +37,7 @@
     { "conceptId": "artificial-intelligence", "label": "Artificial intelligence (AI)" },
     { "conceptId": "machine-learning", "label": "Machine learning (ML)" },
     { "conceptId": "generative-ai", "label": "Generative AI" },
-    { "conceptId": "ai-model", "label": "Model (the trained piece of software)" },
+    { "conceptId": "ai-model", "label": "Model (software that turns input into output; in machine learning, the trained part)" },
     { "conceptId": "large-language-model", "label": "Large language model (LLM)" },
     { "conceptId": "training-data", "label": "Training data" },
     { "conceptId": "prompt", "label": "Prompt" },
@@ -126,7 +126,7 @@
       "specStatus": "ready-for-script",
       "spec": {
         "learnerQuestion": "Can you say what 'AI', 'machine learning' and 'generative AI' each mean, how they nest, and sort everyday cases into the right label? (How a chat assistant builds its answers is the next lesson.)",
-        "exampleScenario": "Sample data. Priya leads accounts payable at a distributor. On Monday four things happen. First, her email app moves a supplier reminder to spam; its filter was trained on messages people had marked as spam. Second, the finance system sends every invoice above 10,000 USD to the director, a rule a person wrote. Third, a tax-check tool applies a large library of expert-written rules and facts to work out which tax code fits a new supplier; it reasons to an answer but never learns from data. Fourth, Priya asks a chat assistant for a polite late-payment email; it composes a new one from learned patterns, not copied from a stored answer (some tools also search documents; a later lesson). Her manager asks which of these is AI. Priya draws nested rings. AI, the widest ring, covers systems that work out from their input how to produce predictions, recommendations, decisions or content: the filter, the tax-check tool and the draft. Machine learning learns how from examples: the filter and the assistant. Generative AI, inside it, creates new content: the draft. The 10,000 USD rule only follows steps a person wrote: ordinary software. She still reads the draft before sending.",
+        "exampleScenario": "Sample data. Priya leads accounts payable at a distributor. On Monday four things happen. First, her email app moves a supplier reminder to spam; its filter was trained on messages people had marked as spam. Second, the finance system sends every invoice above 10,000 USD to the director, a rule a person wrote. Third, a tax-check tool applies a large library of expert-written rules and facts to work out which tax code fits a new supplier; it reasons to an answer but never learns from data. Fourth, Priya asks a chat assistant for a polite late-payment email; it composes a new one from learned patterns, not copied from a stored answer. Her manager asks which of these is AI. Priya draws nested rings. AI, the widest ring, covers systems that work out from their input how to produce predictions, recommendations, decisions or content: the filter, the tax-check tool and the draft. Machine learning learns how from examples: the filter and the assistant. Generative AI, inside it, creates new content: the draft. The 10,000 USD rule only follows steps a person wrote: ordinary software. She still reads the draft before sending.",
         "commonMisconceptions": [
           "AI, machine learning and generative AI are three names for the same thing.",
           "A chat assistant works like a search engine or database: it looks up the right answer and quotes it.",
@@ -135,7 +135,7 @@
           "AI only means chatbots and image generators.",
       "All AI learns from data; a system that reasons over expert-written rules cannot be AI."
         ],
-        "practice": "Pause and label each: AI, machine learning, generative AI (all that fit) or ordinary software. 1) A rule a person wrote adds a fee. 2) A filter trained on spam examples. 3) Suggestions learned from buyers' habits. 4) A model trained on many documents writes a new draft. 5) A tool reasons over expert rules to pick a tax code. Key: 1 software; 2, 3 ML; 4 generative AI; 5 AI, not ML.",
+        "practice": "Pause and label each: AI, machine learning, generative AI (all that fit) or ordinary software. 1) A rule a person wrote adds a fee. 2) A filter trained on spam examples. 3) Suggestions learned from buyers' habits. 4) A model trained on many documents writes a draft. 5) A tool reasons over expert rules to pick a tax code. Key: 1 software; 2, 3 ML and AI; 4 generative AI, ML, AI; 5 AI, not ML.",
         "evidenceNeeds": [
           {
             "need": "A recognised definition of an AI system: a machine-based system that infers, from the input it receives, how to generate outputs such as predictions, content, recommendations or decisions, with varying levels of autonomy.",
@@ -148,7 +148,7 @@
             "evidenceIds": ["ev-nist-ai-rmf-1-0-2023"]
           },
           {
-            "need": "A definition of machine learning: training software on data so it finds patterns, then using it to predict on new data.",
+            "need": "A general definition of machine learning: software that learns patterns from data to do a task, rather than following only hand-written steps; learning from labelled examples (supervised learning) is one common kind.",
             "kind": "definition",
             "evidenceIds": ["ev-google-what-is-machine-learning-2026", "ev-google-supervised-learning-training-inference-2025"]
           },
@@ -158,7 +158,7 @@
             "evidenceIds": ["ev-nist-ai-600-1-genai-profile-2024", "ev-google-what-is-machine-learning-2026"]
           },
           {
-            "need": "What a model is, and that training and use are separate phases: a model is trained first, then used to predict on new cases.",
+            "need": "What a machine learning model is and that, in supervised learning, training and use are separate phases: trained first, then used on new cases.",
             "kind": "definition",
             "evidenceIds": ["ev-google-supervised-learning-training-inference-2025"]
           },
