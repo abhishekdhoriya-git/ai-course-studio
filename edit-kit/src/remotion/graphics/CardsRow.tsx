@@ -1,17 +1,26 @@
+import { useCurrentFrame } from "remotion";
 import type { CardsRowProps } from "../../catalog/props.js";
 import { AccentRuns, crispText, Icon, rise, useClearArea, useLayerFrames, useReveal } from "./common.js";
-import { bestPlan, fitStagger, planCardsRow, plainText, rgba } from "./layout.js";
+import { bestPlan, planCardsRow, plainText, rgba } from "./layout.js";
+import { cardLook, cardsTimeline, focusWeights, withExit } from "./pacing.js";
 
-/** Heading (+ pill) over a row of white cards: big accent index, icon chip + title, muted body; entrances staggered, then still. */
+/**
+ * Heading (+ pill) over a row of white cards: big accent index, icon chip + title, muted body. The heading settles, the cards enter spread
+ * over the layer, then a spotlight moves card by card (the focused card lifts and glows, its neighbours soften, its body text is revealed
+ * the first time it is focused) and releases to the neutral state about one preset hold before the layer ends.
+ */
 export function CardsRow({ heading, pill, avoidCorner, cards }: CardsRowProps) {
   const { tokens, regions, gap } = useClearArea(avoidCorner);
   const reveal = useReveal();
+  const frame = useCurrentFrame();
   const duration = useLayerFrames();
-  const { color, font, card, motion, headline } = tokens;
+  const { color, font, card, motion, headline, canvas } = tokens;
   const specs = cards.map((item) => ({ index: item.index, title: item.title, body: item.body, icon: item.icon !== undefined }));
   const plan = bestPlan(regions.map((region) => planCardsRow({ region, baseFont: headline.fontSize, gap, heading: heading === undefined ? undefined : plainText(heading), pill, cards: specs })));
   const first = motion.entranceFrames;
-  const stagger = fitStagger(cards.length, duration, motion, first);
+  const timeline = cardsTimeline(cards.length, duration, withExit(motion, tokens.transitions), heading !== undefined);
+  const weights = focusWeights(frame, timeline.focus, timeline.crossfade);
+  const spot = Math.min(1, weights.reduce((sum, weight) => sum + weight, 0));
   const headingRect = plan.headingRect;
 
   return (
@@ -46,6 +55,20 @@ export function CardsRow({ heading, pill, avoidCorner, cards }: CardsRowProps) {
         const item = cards[index];
         if (item === undefined) return null;
         const { rect } = layout;
+        const look = cardLook(weights[index] ?? 0, spot, canvas.width);
+        const enter = rise(reveal(timeline.cardStarts[index] ?? 0, timeline.enterFrames), headline.fontSize * 0.3, 0.97);
+        const lifted = look.scale === 1 ? undefined : `translateY(${(-look.lift).toFixed(2)}px) scale(${look.scale.toFixed(4)})`;
+        const transform = [enter.transform, lifted].filter((part): part is string => typeof part === "string").join(" ");
+        const opacity = (typeof enter.opacity === "number" ? enter.opacity : 1) * look.opacity;
+        const lit = look.glow;
+        const shadow =
+          lit === 0
+            ? card.boxShadow
+            : [
+                card.boxShadow,
+                `0 ${(18 * look.unit * lit).toFixed(1)}px ${(44 * look.unit * lit).toFixed(1)}px ${(-8 * look.unit * lit).toFixed(1)}px ${rgba(color.ink, 0.16 * lit)}`,
+                `0 0 ${(40 * look.unit * lit).toFixed(1)}px ${(2 * look.unit * lit).toFixed(1)}px ${rgba(color.accent, 0.24 * lit)}`,
+              ].join(", ");
         return (
           <div
             key={index}
@@ -59,8 +82,11 @@ export function CardsRow({ heading, pill, avoidCorner, cards }: CardsRowProps) {
               padding: layout.pad,
               background: "#ffffff",
               borderRadius: card.radius,
-              boxShadow: card.boxShadow,
-              ...rise(reveal(first + index * stagger), headline.fontSize * 0.3, 0.97),
+              boxShadow: shadow,
+              zIndex: lit > 0.5 ? 2 : 1,
+              ...(transform === "" ? {} : { transform }),
+              ...(opacity === 1 ? {} : { opacity }),
+              ...(look.blur > 0 ? { filter: `blur(${look.blur.toFixed(2)}px)` } : {}),
             }}
           >
             {item.index === undefined ? null : <div style={{ ...crispText, fontSize: layout.indexFont, lineHeight: 1, fontWeight: 700, letterSpacing: "-0.03em", color: color.accent, marginBottom: layout.indexGap }}>{item.index}</div>}
@@ -73,7 +99,7 @@ export function CardsRow({ heading, pill, avoidCorner, cards }: CardsRowProps) {
               <div style={{ ...crispText, flex: 1, minWidth: 0, paddingTop: layout.chip > 0 ? Math.max(0, (layout.chip - layout.titleFont * 1.22) / 2) : 0, fontSize: layout.titleFont, lineHeight: 1.22, fontWeight: 600, letterSpacing: "-0.01em", textWrap: "balance" }}>{item.title}</div>
             </div>
             {item.body === undefined ? null : (
-              <div style={{ ...crispText, marginTop: layout.bodyGap, fontFamily: font.body.cssFamily, fontSize: layout.bodyFont, lineHeight: 1.42, fontWeight: 500, color: rgba(color.ink, 0.58), textWrap: "pretty" }}>{item.body}</div>
+              <div style={{ ...crispText, marginTop: layout.bodyGap, fontFamily: font.body.cssFamily, fontSize: layout.bodyFont, lineHeight: 1.42, fontWeight: 500, color: rgba(color.ink, 0.58), textWrap: "pretty", ...rise(reveal(timeline.bodyStarts[index] ?? 0, timeline.crossfade), headline.fontSize * 0.12) }}>{item.body}</div>
             )}
           </div>
         );

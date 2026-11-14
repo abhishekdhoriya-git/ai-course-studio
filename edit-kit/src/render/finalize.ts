@@ -14,6 +14,8 @@ export const AUDIO_SAMPLE_RATE = 48000;
 export const LOUDNESS_TOLERANCE_LU = 1;
 /** AAC encoding can overshoot loudnorm's true-peak ceiling a little; more than this (dB) counts as a miss. */
 export const TRUE_PEAK_ALLOWANCE_DB = 0.5;
+/** loudnorm is aimed this far under the true-peak ceiling because the AAC encode that follows can overshoot it by a few tenths of a dB. */
+export const AAC_HEADROOM_DB = 0.5;
 
 export interface LoudnessTargets {
   targetLufs: number;
@@ -150,10 +152,11 @@ export function isWithinTolerance(after: LoudnessReading, targets: LoudnessTarge
  * untouched and encoding AAC 192 kbps / 48 kHz. The result is measured again with ebur128 and only then renamed into place.
  */
 export async function finalizeAudio(input: string, output: string, targets: LoudnessTargets): Promise<FinalizeResult> {
-  const [before, firstPass] = await Promise.all([measureLoudness(input), ffmpeg(["-nostats", "-i", input, "-vn", "-af", loudnormFilter(targets), "-f", "null", "-"])]);
+  const aimed: LoudnessTargets = { ...targets, truePeakDbtp: targets.truePeakDbtp - AAC_HEADROOM_DB };
+  const [before, firstPass] = await Promise.all([measureLoudness(input), ffmpeg(["-nostats", "-i", input, "-vn", "-af", loudnormFilter(aimed), "-f", "null", "-"])]);
   const measured = parseLoudnormJson(firstPass.stderr);
   if (!Number.isFinite(measured.inputI)) throw new FinalizeError("the rendered audio is silent; refusing to normalise it");
-  const feasibility = linearFeasibility(measured, targets);
+  const feasibility = linearFeasibility(measured, aimed);
 
   const partial = `${output}.partial`;
   rmSync(partial, { force: true });
@@ -172,7 +175,7 @@ export async function finalizeAudio(input: string, output: string, targets: Loud
       "-c:v",
       "copy",
       "-af",
-      `${loudnormFilter(targets, measured)},aresample=${AUDIO_SAMPLE_RATE}`,
+      `${loudnormFilter(aimed, measured)},aresample=${AUDIO_SAMPLE_RATE}`,
       "-c:a",
       "aac",
       "-b:a",

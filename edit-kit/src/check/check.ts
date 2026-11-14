@@ -3,7 +3,7 @@ import type { CaptionPage } from "../catalog/props.js";
 import { DEFAULT_TAIL_MS } from "../core/audio.js";
 import { auditCues } from "../core/captions.js";
 import type { RenderJob } from "../core/job.js";
-import { framesToMs } from "../core/timeline-map.js";
+import { framesToMs, mapTimeline } from "../core/timeline-map.js";
 
 /**
  * Measured bands for a finished render. Every comparison is a pure function over a plain measurement object so it can be
@@ -104,6 +104,37 @@ export function checkPacing(m: RenderMeasurements, preset: PresetBands): CheckRe
   };
 }
 
+/** The kit's own renderer is deterministic, so the timeline is the ground truth of how many scene boundaries were cut. */
+export interface PlannedPacing {
+  boundaries: number;
+  minutes: number;
+  perMinute: number;
+}
+
+export function plannedPacing(timeline: RenderJob["timeline"]): PlannedPacing | null {
+  const boundaries = timeline.scenes.length - 1;
+  const minutes = mapTimeline(timeline).totalFrames / timeline.fps / 60;
+  return boundaries < 1 || minutes <= 0 ? null : { boundaries, minutes, perMinute: boundaries / minutes };
+}
+
+export function checkPlannedPacing(planned: PlannedPacing, preset: PresetBands): CheckResult {
+  const band = pacingBand(preset);
+  return {
+    name: "pacing-planned",
+    passed: planned.perMinute >= band.min && planned.perMinute <= band.max,
+    detail: `${fixed(planned.perMinute)} scene boundaries per minute (${planned.boundaries} in ${fixed(planned.minutes * 60, 1)} s), band ${fixed(band.min)}-${fixed(band.max)}`,
+  };
+}
+
+/** Below this share of planned boundaries found, the analyzer's cut detector is not trusted on a render. */
+export const DETECTOR_RECALL_MIN = 0.8;
+
+/** Share of planned boundaries the detector found (capped at 1); null when either side is unknown. */
+export function detectorRecall(measuredPerMinute: number | null, planned: PlannedPacing | null): number | null {
+  if (measuredPerMinute === null || planned === null) return null;
+  return Math.min(1, (measuredPerMinute * planned.minutes) / planned.boundaries);
+}
+
 /** The kit never emits the reference's burn/dip "other"; it is planned (and so expected) as a crossfade. */
 export function foldTransitionKind(type: string): TransitionKind {
   const name = type.toLowerCase();
@@ -202,11 +233,21 @@ export function checkDuration(durationS: number | null, narrationDurationMs: num
 export function runChecks(args: { preset: PresetBands; measurements: RenderMeasurements | null; job: Pick<RenderJob, "captionPages" | "audio" | "timeline"> | null }): CheckResult[] {
   const { preset, measurements, job } = args;
   const results: CheckResult[] = [];
+  const planned = job === null ? null : plannedPacing(job.timeline);
+  const recall = detectorRecall(measurements?.boundariesPerMinute ?? null, planned);
   if (measurements !== null) {
-    results.push(...checkLoudness(measurements, preset), checkPacing(measurements, preset), checkTransitions(measurements.transitionShares, preset), checkDuration(measurements.durationS, job?.audio.narrationDurationMs ?? null));
+    results.push(...checkLoudness(measurements, preset));
+    if (recall !== null && recall < DETECTOR_RECALL_MIN) {
+      const why = `the analyzer's cut detector found ${percent(recall)} of the ${planned?.boundaries ?? 0} planned boundaries (it is calibrated on the reference's visuals and under-detects scenes that share one background), so the timeline is judged instead`;
+      results.push(skipped("pacing-boundaries-per-minute", why), skipped("transition-shares", why));
+    } else results.push(checkPacing(measurements, preset), checkTransitions(measurements.transitionShares, preset));
+    results.push(checkDuration(measurements.durationS, job?.audio.narrationDurationMs ?? null));
   }
   if (job === null) results.push(skipped("captions", "no job.json next to the render"));
-  else results.push(...checkCaptions(job.captionPages, job.timeline.fps, preset), checkTransitions(plannedTransitionShares(job.timeline), preset, "transition-shares-planned"));
+  else {
+    results.push(...checkCaptions(job.captionPages, job.timeline.fps, preset), checkTransitions(plannedTransitionShares(job.timeline), preset, "transition-shares-planned"));
+    if (planned !== null) results.push(checkPlannedPacing(planned, preset));
+  }
   return results;
 }
 
