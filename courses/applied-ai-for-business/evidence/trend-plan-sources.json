@@ -1,0 +1,85 @@
+{
+  "schemaVersion": "evidence-bundle.v1",
+  "bundleId": "trend-plan-sources",
+  "briefId": "applied-ai-business-pilot",
+  "createdAt": "2026-11-15T00:59:45.0485205+05:30",
+  "items": [
+    {
+      "evidenceId": "ev-youtube-quota-cost-page-2026",
+      "platform": "web",
+      "acquisition": "public-web",
+      "coverage": "limited-sample",
+      "url": "https://developers.google.com/youtube/data/determine_quota_cost",
+      "title": "YouTube Data API: quota cost per API method (determine_quota_cost)",
+      "author": "Google for Developers (YouTube Data API documentation)",
+      "capturedAt": "2026-11-15T00:47:19.266+05:30",
+      "summary": "Official quota table for the YouTube Data API. Every request, including an invalid one, costs at least one quota point. A project that enables the API starts with a default allocation of 100 search.list calls per day, 100 videos.insert calls per day and 10,000 units per day shared by all other methods; daily quotas reset at midnight Pacific Time. search.list and videos.insert have their own buckets: each call costs 1 against a limit of 100 per day, and every extra page of results costs again. In the per-method table, list calls such as videos.list, channels.list, commentThreads.list and videoCategories.list cost 1 unit, while writes cost more (for example captions.insert 400). Limits: these are the default allocations printed on the page on the capture date; a project's real quota is shown in the Google Cloud console, quotas can change, and the page says nothing about billing or about raising the quota (the Developer Policies page covers that). The page redirected from the /youtube/v3/ address to the /youtube/data/ address."
+    },
+    {
+      "evidenceId": "ev-youtube-search-list-reference-2026",
+      "platform": "web",
+      "acquisition": "public-web",
+      "coverage": "limited-sample",
+      "url": "https://developers.google.com/youtube/data/reference/rest/v3/search/list",
+      "title": "YouTube Data API: search.list reference",
+      "author": "Google for Developers (YouTube Data API documentation)",
+      "capturedAt": "2026-11-15T00:47:17.652+05:30",
+      "summary": "Official reference for search.list (GET https://www.googleapis.com/youtube/v3/search). The part parameter is required and must be snippet. Optional parameters read: q (the query; it supports | for OR and - for NOT), type (video, channel or playlist), maxResults (0 to 50, default 5, with a note that a page can hold fewer items than asked, so follow nextPageToken), order (relevance is the default; date, rating, title, videoCount and viewCount also exist), pageToken, publishedAfter and publishedBefore (RFC 3339), regionCode (ISO 3166-1 alpha-2), relevanceLanguage (ISO 639-1; other languages can still appear), safeSearch (moderate by default), videoDuration (any, short under 4 minutes, medium 4 to 20 minutes inclusive, long over 20 minutes; needs type=video) and videoCategoryId. It warns that any order other than relevance, especially combined with publishedAfter or publishedBefore, can return a smaller or incomplete result set, that date ordering can lag because of search-index delays, and that results for a channel filter are capped at 500 videos. A call counts as one of the 100 search calls per day. The response includes nextPageToken, regionCode (default US) and pageInfo, whose totalResults is only an approximation. Limits: documentation only, no live call was made; I read the page in three parts (the code samples at the end were not read), and the field list of the search result resource is on a different page that I did not fetch."
+    },
+    {
+      "evidenceId": "ev-youtube-videos-list-reference-2026",
+      "platform": "web",
+      "acquisition": "public-web",
+      "coverage": "limited-sample",
+      "url": "https://developers.google.com/youtube/data/reference/rest/v3/videos/list",
+      "title": "YouTube Data API: videos.list reference",
+      "author": "Google for Developers (YouTube Data API documentation)",
+      "capturedAt": "2026-11-15T00:47:19.816+05:30",
+      "summary": "Official reference for videos.list (GET https://www.googleapis.com/youtube/v3/videos), which costs 1 unit per call. The part parameter is required and may name snippet, contentDetails, statistics, topicDetails, paidProductPlacementDetails, player, status, localizations, liveStreamingDetails and others. Exactly one filter is required: chart (mostPopular, optionally with regionCode and videoCategoryId), id (a comma-separated list of video IDs) or myRating (needs authorisation). With id, maxResults and pageToken are not supported. Optional hl localises snippet text; maxHeight and maxWidth shape the embedded player. The response is a videoListResponse whose items are video resources. Limits: I read only the first part of the page (about 8,000 characters), so the response properties, error codes and any cap on the number of IDs per call were not read; a limit of 50 IDs per call is an assumption to verify. No live call was made."
+    },
+    {
+      "evidenceId": "ev-youtube-video-resource-fields-2026",
+      "platform": "web",
+      "acquisition": "public-web",
+      "coverage": "limited-sample",
+      "url": "https://developers.google.com/youtube/data/reference/rest/v3/videos",
+      "title": "YouTube Data API: video resource representation (videos)",
+      "author": "Google for Developers (YouTube Data API documentation)",
+      "capturedAt": "2026-11-15T00:50:34.7932067+05:30",
+      "summary": "Representation of the video resource, read through the page's plain-text rendering with a script that pulled out field names and types rather than reading the whole page. snippet carries publishedAt (datetime), channelId, title, description, thumbnails, channelTitle, tags, categoryId, liveBroadcastContent, defaultLanguage, localized and defaultAudioLanguage. contentDetails carries duration, dimension, definition, caption, licensedContent, regionRestriction and contentRating. statistics carries viewCount, likeCount, dislikeCount, favoriteCount and commentCount, all typed as strings. paidProductPlacementDetails carries hasPaidProductPlacement, and the resource also has player and topicDetails. There is no share-count field. Limits: field names and types only; their semantics (for example when a like or comment count is withheld, or the exact duration format) were not read and are to verify on the first live response."
+    },
+    {
+      "evidenceId": "ev-youtube-api-developer-policies-2026",
+      "platform": "web",
+      "acquisition": "public-web",
+      "coverage": "limited-sample",
+      "url": "https://developers.google.com/youtube/terms/developer-policies",
+      "title": "YouTube API Services Developer Policies",
+      "author": "Google / YouTube API Services",
+      "capturedAt": "2026-11-15T00:49:46.0791519+05:30",
+      "summary": "The binding rules for any app that calls YouTube API Services, read from the page's full plain-text rendering (about 94,000 characters; I read the section list, III.E.4, III.E.6, the attribution paragraphs, III.L and the definition of Non-Authorized Data). III.E.4: data an app can fetch without user credentials, such as with an API key, is Non-Authorized Data; an app may store only limited amounts of it, temporarily, for no more than 30 calendar days and must then delete or refresh it, and statistics from Non-Authorized access must not be kept beyond 30 days; stored data must be kept consistent with what the API currently returns, and displayed data must be the latest available (older data only if shown accurately in time). Longer storage of statistics is possible only for user-authorised data, with the authorisation re-checked every 30 days. III.E.6 forbids scraping YouTube or Google applications or using scraped YouTube data. The branding paragraphs require YouTube brand features and attribution wherever YouTube content is shown, kept separate from other sources and not obscured in embedded players. III.D.3 says a larger quota needs an API compliance audit. III.L (derived metrics and extra data storage) applies only to audited developers who applied for it, from 1 June 2026, with allowances on a separate page. Limits: legal text, not legal advice; I did not read III.G (commercial use), III.I (additional prohibitions) or the separate allowances page, and the policies can change."
+    },
+    {
+      "evidenceId": "ev-meta-instagram-hashtag-search-2026",
+      "platform": "web",
+      "acquisition": "public-web",
+      "coverage": "limited-sample",
+      "url": "https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-facebook-login/hashtag-search",
+      "title": "Hashtag Search (Instagram Platform)",
+      "author": "Meta for Developers",
+      "capturedAt": "2026-11-15T00:47:18.722+05:30",
+      "summary": "Meta's page for Hashtag Search, an official Instagram Platform API (available through Instagram API with Facebook Login and with Unified Login) that finds public Instagram media tagged with a hashtag. Stated limits: an Instagram Business or Creator account can query at most 30 unique hashtags in any rolling 7 days, and reading a hashtag's recent_media or top_media counts as querying it; emoji hashtags, Stories hashtags and hashtags Meta deems sensitive are not supported; media found this way cannot be commented on. Using it needs App Review approval for the Instagram Public Content Access feature and the instagram_basic permission. Endpoints named: ig_hashtag_search, the hashtag node, top_media, recent_media and recently_searched_hashtags; media_url is withheld for some videos and reels. Limits: overview page only; the per-endpoint field lists (for example whether like or comment counts come back), retention terms and whether a course publisher would pass App Review were not read and are to verify. The page redirected from the /docs/ address to the /documentation/ address."
+    },
+    {
+      "evidenceId": "ev-meta-content-library-api-2026",
+      "platform": "web",
+      "acquisition": "public-web",
+      "coverage": "limited-sample",
+      "url": "https://developers.facebook.com/docs/content-library-and-api/",
+      "title": "Meta Content Library and API",
+      "author": "Meta for Developers",
+      "capturedAt": "2026-11-15T00:47:18.193+05:30",
+      "summary": "Meta's overview of Meta Content Library (a web tool for exploring public Facebook and Instagram content, with search, filters and producer lists) and Content Library API (queries Meta's public content archive with Python or R inside Meta's Secure Research Environment or an approved third-party cleanroom; eight endpoints and over 100 data fields; Instagram accounts, posts and comments; Facebook Pages, posts, Marketplace listings, comments, profiles, groups and events; up to 100,000 results per query; asynchronous search). Both are controlled-access environments described for researchers. The public data subset can be downloaded only in the Content Library interface, and only after approval by ICPSR or CASD and acceptance of Meta's research-tools terms; research outputs such as code, figures, tables and statistics can be exported under agreed terms. Limits: overview only; who is eligible (a commercial course publisher may not be), the application steps and any cost are on the Get Access page, which I did not fetch, so eligibility is to verify."
+    }
+  ]
+}

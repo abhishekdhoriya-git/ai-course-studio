@@ -1,0 +1,140 @@
+{
+  "schemaVersion": "evidence-bundle.v1",
+  "bundleId": "subject-sources-1",
+  "briefId": "applied-ai-business-pilot",
+  "createdAt": "2026-11-14T23:48:41.5532050+05:30",
+  "items": [
+    {
+      "evidenceId": "ev-oecd-ai-system-definition-2024",
+      "platform": "web",
+      "acquisition": "public-web",
+      "coverage": "limited-sample",
+      "url": "https://legalinstruments.oecd.org/en/instruments/OECD-LEGAL-0449",
+      "title": "Recommendation of the Council on Artificial Intelligence (OECD/LEGAL/0449)",
+      "author": "Organisation for Economic Co-operation and Development (OECD)",
+      "publishedAt": "2024-05-03T00:00:00Z",
+      "capturedAt": "2026-11-14T23:44:12.2954845+05:30",
+      "summary": "Official text of the OECD Council Recommendation on AI (adopted 22 May 2019, definition revised 8 Nov 2023, further revised 3 May 2024), described as the first intergovernmental standard on AI. Section I defines an AI system as a machine-based system that pursues explicit or implicit objectives and infers, from the input it receives, how to generate outputs (predictions, content, recommendations or decisions) able to influence physical or virtual environments; systems differ in their autonomy and in how far they adapt after deployment. The background notes explain the 2023 edits: objectives may be implicit, inputs may come from humans or machines, 'content' was added so generative AI is clearly in scope, and 'real' became 'physical'; the 2024 revision added attention to misinformation, information integrity and misuse in the generative AI context. The Recommendation also sets five values-based principles (inclusive growth and well-being; human rights, democratic values, fairness and privacy; transparency and explainability; robustness, security and safety; accountability) and five policy recommendations for governments. Limits: a high-level policy definition, not a technical one; I read it via the instrument's PDF print (legalinstruments.oecd.org/api/print?ids=648&lang=en) because the interactive page would not load for my fetch tool."
+    },
+    {
+      "evidenceId": "ev-nist-ai-rmf-1-0-2023",
+      "platform": "web",
+      "acquisition": "public-web",
+      "coverage": "limited-sample",
+      "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf",
+      "title": "Artificial Intelligence Risk Management Framework (AI RMF 1.0), NIST AI 100-1",
+      "author": "National Institute of Standards and Technology (NIST); cited by NIST as Tabassi, E. (2023)",
+      "publishedAt": "2023-01-26T00:00:00Z",
+      "capturedAt": "2026-11-14T23:43:23.9718121+05:30",
+      "summary": "NIST's AI Risk Management Framework 1.0 (released 26 Jan 2023) says in its Executive Summary that it treats an AI system as an engineered or machine-based system that, for a given set of objectives, produces outputs such as predictions, recommendations or decisions influencing real or virtual environments, designed to run with varying levels of autonomy; it notes the wording is adapted from the 2019 OECD Recommendation and ISO/IEC 22989:2022. It argues AI risk differs from traditional software risk because systems may be trained on data that shifts over time, complex deployments make failures hard to detect, and AI is socio-technical, shaped by how people use it. The framework is voluntary, non-sector-specific and use-case agnostic; it lists seven characteristics of trustworthy AI (valid and reliable; safe; secure and resilient; accountable and transparent; explainable and interpretable; privacy-enhanced; fair with harmful bias managed) and a Core of four functions (Govern, Map, Measure, Manage). Limits: voluntary US guidance rather than regulation, and NIST's AI RMF web page states that version 1.0 is being revised, so check for a newer edition before presenting it as current."
+    },
+    {
+      "evidenceId": "ev-nist-ai-600-1-genai-profile-2024",
+      "platform": "web",
+      "acquisition": "public-web",
+      "coverage": "limited-sample",
+      "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf",
+      "title": "Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile, NIST AI 600-1",
+      "author": "National Institute of Standards and Technology (NIST); Autio, Schwartz, Dunietz, Jain, Stanley, Tabassi, Hall and Roberts",
+      "publishedAt": "2024-07-26T00:00:00Z",
+      "capturedAt": "2026-11-14T23:47:09.8073489+05:30",
+      "summary": "The Generative AI Profile (released 26 Jul 2024) is a cross-sectoral companion to the AI RMF, prepared under US Executive Order 14110. A footnote adopts the order's definition of generative AI: models that imitate the structure and characteristics of their input data to produce derived synthetic content such as images, video, audio, text and other digital content, with the profile mainly meaning generative foundation models. Section 2 names twelve risks that are new or made worse by generative AI: CBRN information or capabilities; confabulation (confident but false output, colloquially called hallucination); dangerous, violent or hateful content; data privacy; environmental impacts; harmful bias or homogenization; human-AI configuration (for example over-reliance or anthropomorphizing); information integrity; information security; intellectual property; obscene, degrading and/or abusive content; and value chain and component integration. Section 3 lists suggested actions tied to the AI RMF functions (govern, map, measure, manage), centred on governance, content provenance, pre-deployment testing and incident disclosure. Limits: voluntary US guidance limited to risks with an existing evidence base in 2024; the profile itself says later revisions will add risks and actions."
+    },
+    {
+      "evidenceId": "ev-google-what-is-machine-learning-2026",
+      "platform": "web",
+      "acquisition": "public-web",
+      "coverage": "limited-sample",
+      "url": "https://developers.google.com/machine-learning/intro-to-ml/what-is-ml",
+      "title": "What is Machine Learning? (Introduction to Machine Learning)",
+      "author": "Google for Developers - Machine Learning",
+      "publishedAt": "2026-01-27T00:00:00Z",
+      "capturedAt": "2026-11-14T23:47:09.8073489+05:30",
+      "summary": "Google's introductory ML course (page footer: last updated 27 Jan 2026) defines machine learning as training a piece of software, called a model, to make useful predictions or generate content (text, images, audio, video) from data. Its rainfall example contrasts a traditional approach, where engineers build a physics-based simulation of the atmosphere, with an ML approach, where a model is fed large amounts of weather data until it learns the relationship between weather patterns and rain and then predicts from current data. It groups ML systems into supervised, unsupervised, reinforcement learning and generative AI, and separates regression (predicts a number) from classification (predicts a category). Generative AI is described as models that create new content from user input, first trained to mimic their training data without labelled answers and sometimes tuned further with supervised or reinforcement learning. Limits: vendor educational material, deliberately simplified, with several examples drawn from Google's own models."
+    },
+    {
+      "evidenceId": "ev-google-supervised-learning-training-inference-2025",
+      "platform": "web",
+      "acquisition": "public-web",
+      "coverage": "limited-sample",
+      "url": "https://developers.google.com/machine-learning/intro-to-ml/supervised",
+      "title": "Supervised Learning (Introduction to Machine Learning)",
+      "author": "Google for Developers - Machine Learning",
+      "publishedAt": "2025-08-25T00:00:00Z",
+      "capturedAt": "2026-11-14T23:47:09.8073489+05:30",
+      "summary": "This page of Google's introductory ML course (footer: last updated 25 Aug 2025) describes the supervised-learning workflow as data, model, training, evaluating and inference. A model is a set of numbers capturing the relationship between input features and an output label. Training means repeatedly comparing the model's predictions with known labels, measuring the gap (the loss) and adjusting the model until it predicts well on data it has not seen; evaluation checks how well it learned by comparing predictions on labelled data with the true values; inference is the later step of using the trained model to predict on new, unlabelled examples, so training and inference are separate phases. It also stresses that dataset size and diversity both matter: a century of July-only data would predict January rainfall poorly. Limits: vendor educational material on classic supervised learning; it does not itself explain how generative models are built."
+    },
+    {
+      "evidenceId": "ev-arxiv-vaswani-attention-2017",
+      "platform": "web",
+      "acquisition": "public-web",
+      "coverage": "limited-sample",
+      "url": "https://arxiv.org/abs/1706.03762",
+      "title": "Attention Is All You Need",
+      "author": "Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N. Gomez, Lukasz Kaiser, Illia Polosukhin",
+      "publishedAt": "2017-06-12T17:57:34Z",
+      "capturedAt": "2026-11-14T23:39:40.5713239+05:30",
+      "summary": "Introduces the Transformer, a network design for sequence-to-sequence tasks that relies only on attention mechanisms and drops the recurrent and convolutional layers used by the leading models of the time. The abstract reports 28.4 BLEU (a translation-quality score) on WMT 2014 English-to-German, more than 2 BLEU above the best earlier results including ensembles, and a single-model record of 41.8 BLEU on English-to-French after 3.5 days of training on eight GPUs, a small fraction of earlier training costs. It also reports that the design is more parallelizable and so faster to train, and that it carries over to English constituency parsing. Limits: preprint; I read only the abstract page (v7, revised 2 Aug 2023; v1 12 Jun 2017), which covers 2017 machine-translation benchmarks and does not mention large language models or chat assistants."
+    },
+    {
+      "evidenceId": "ev-arxiv-brown-gpt3-few-shot-2020",
+      "platform": "web",
+      "acquisition": "public-web",
+      "coverage": "limited-sample",
+      "url": "https://arxiv.org/abs/2005.14165",
+      "title": "Language Models are Few-Shot Learners",
+      "author": "Tom B. Brown, Benjamin Mann, Nick Ryder, Melanie Subbiah et al. (31 authors)",
+      "publishedAt": "2020-05-28T17:29:03Z",
+      "capturedAt": "2026-11-14T23:40:40.3841985+05:30",
+      "summary": "Presents GPT-3, an autoregressive language model with 175 billion parameters (stated to be ten times larger than any earlier non-sparse language model) and evaluates it with no gradient updates or fine-tuning: the task and a few demonstrations are supplied purely as text in the prompt, the few-shot setting. It reports strong results on many NLP datasets, including translation, question answering and cloze tasks, and on tasks needing on-the-fly reasoning or adaptation such as unscrambling words, using a new word in a sentence and 3-digit arithmetic, sometimes competitive with fine-tuned systems. It also reports datasets where few-shot learning still struggles, methodological problems from training on large web corpora, and news articles that human evaluators found hard to tell from human-written ones, with societal impacts discussed. Limits: preprint; I read only the abstract page (v4, revised 22 Jul 2020), a single study on 2020 benchmarks that does not describe current models."
+    },
+    {
+      "evidenceId": "ev-arxiv-ouyang-instructgpt-rlhf-2022",
+      "platform": "web",
+      "acquisition": "public-web",
+      "coverage": "limited-sample",
+      "url": "https://arxiv.org/abs/2203.02155",
+      "title": "Training language models to follow instructions with human feedback",
+      "author": "Long Ouyang, Jeff Wu, Xu Jiang et al. (20 authors)",
+      "publishedAt": "2022-03-04T07:04:42Z",
+      "capturedAt": "2026-11-14T23:39:40.5713239+05:30",
+      "summary": "Argues that making language models bigger does not by itself make them do what users want, since large models can be untruthful, toxic or simply unhelpful. The authors collect prompts written by labelers and submitted through an API, gather human demonstrations of the desired behaviour and fine-tune GPT-3 on them with supervised learning, then collect human rankings of model outputs and fine-tune further with reinforcement learning from human feedback, calling the result InstructGPT. In human evaluations on their prompt distribution, outputs of the 1.3-billion-parameter InstructGPT were preferred to those of the 175-billion-parameter GPT-3 despite being about 100 times smaller, with better truthfulness, less toxic output and minimal regressions on public NLP benchmarks, although simple mistakes remain. Limits: single-study preprint; I read only the abstract page (v1, 4 Mar 2022), and the results are human preference ratings on the authors' own prompt distribution."
+    },
+    {
+      "evidenceId": "ev-arxiv-ji-hallucination-nlg-survey-2022",
+      "platform": "web",
+      "acquisition": "public-web",
+      "coverage": "limited-sample",
+      "url": "https://arxiv.org/abs/2202.03629",
+      "title": "Survey of Hallucination in Natural Language Generation",
+      "author": "Ziwei Ji, Nayeon Lee, Rita Frieske et al. (13 authors)",
+      "publishedAt": "2022-02-08T03:55:01Z",
+      "capturedAt": "2026-11-14T23:47:09.8073489+05:30",
+      "summary": "Reviews research on hallucination in natural language generation: deep-learning text generators, including Transformer-based language models, can produce fluent text containing unintended content, which degrades system performance and falls short of user expectations in real-world use. The survey covers metrics, mitigation methods and future directions; task-specific work on summarization, dialogue, generative question answering, data-to-text, machine translation and vision-language generation; and hallucination in large language models. The v7 introduction describes the problem as output that is nonsensical or unfaithful to the source input, and says it hinders performance and raises safety concerns, for example in medical summaries and machine translation of medicine instructions, plus privacy risk when models reproduce sensitive training data. It was published in ACM Computing Surveys (Crossref lists it online 3 Mar 2023, volume 55 issue 12), so cite the journal version as 2023, whereas the arXiv page dates v1 to 8 Feb 2022 and v7 to 14 Jul 2024. Limits: academic literature review; I read the abstract page and the opening of the v7 HTML, not the whole survey."
+    },
+    {
+      "evidenceId": "ev-arxiv-kalai-why-lms-hallucinate-2025",
+      "platform": "web",
+      "acquisition": "public-web",
+      "coverage": "limited-sample",
+      "url": "https://arxiv.org/abs/2509.04664",
+      "title": "Why Language Models Hallucinate",
+      "author": "Adam Tauman Kalai, Ofir Nachum, Santosh S. Vempala, Edwin Zhang",
+      "publishedAt": "2025-09-04T21:26:31Z",
+      "capturedAt": "2026-11-14T23:39:40.5713239+05:30",
+      "summary": "Argues that language models hallucinate, meaning they give plausible but wrong statements instead of admitting uncertainty, because training and evaluation procedures reward guessing over acknowledging uncertainty, like a student guessing on a hard exam; the authors say this persists even in state-of-the-art systems and undermines trust. They frame hallucination as ordinary classification error: if false statements cannot be told apart from facts, pretrained models will produce some under natural statistical pressure. It then persists, they say, because most benchmarks penalise uncertain answers, so guessing improves test scores; their proposed remedy is socio-technical, changing the scoring of existing influential benchmarks rather than adding new hallucination tests. Limits: recent single-paper preprint; I read only the abstract page (v1, 4 Sep 2025), which presents an argument and statistical analysis and reports no measured hallucination rates."
+    },
+    {
+      "evidenceId": "ev-arxiv-lewis-rag-2020",
+      "platform": "web",
+      "acquisition": "public-web",
+      "coverage": "limited-sample",
+      "url": "https://arxiv.org/abs/2005.11401",
+      "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+      "author": "Patrick Lewis, Ethan Perez, Aleksandra Piktus et al. (12 authors)",
+      "publishedAt": "2020-05-22T21:34:34Z",
+      "capturedAt": "2026-11-14T23:39:40.5713239+05:30",
+      "summary": "Introduces retrieval-augmented generation (RAG): text-generation models that pair a pretrained sequence-to-sequence model (the parametric memory) with an external searchable store (the non-parametric memory), here a dense vector index of Wikipedia reached through a pretrained neural retriever. The motivation is that pretrained models hold facts in their parameters but access and manipulate them imperfectly, and giving sources for their outputs and updating their knowledge remain open problems. Two variants are compared, one conditioning on the same retrieved passages for the whole output and one allowing different passages per token; the models set state of the art on three open-domain question-answering tasks and, for generation, produced more specific, diverse and factual language than a parametric-only baseline. Limits: academic study evaluated on 2020 knowledge-intensive benchmarks with Wikipedia as the retrieval source; I read only the abstract page (v4, 12 Apr 2021, accepted at NeurIPS 2020), which does not address company documents or current chat assistants."
+    }
+  ]
+}

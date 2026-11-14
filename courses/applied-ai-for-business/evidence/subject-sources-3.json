@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "evidence-bundle.v1",
+  "bundleId": "subject-sources-3",
+  "briefId": "applied-ai-business-pilot",
+  "createdAt": "2026-11-15T01:16:00+05:30",
+  "items": [
+    {
+      "evidenceId": "ev-oecd-ai-system-explanatory-memorandum-2024",
+      "platform": "web",
+      "acquisition": "public-web",
+      "coverage": "limited-sample",
+      "url": "https://www.oecd.org/content/dam/oecd/en/publications/reports/2024/03/explanatory-memorandum-on-the-updated-oecd-definition-of-an-ai-system_3c815e51/623da898-en.pdf",
+      "title": "Explanatory memorandum on the updated OECD definition of an AI system (OECD Artificial Intelligence Papers, No. 8)",
+      "author": "Organisation for Economic Co-operation and Development (OECD); prepared by Karine Perset with Lucia Russo, Luis Aranda, Yuki Yokomori and Gallia Daor",
+      "publishedAt": "2024-03-01T00:00:00Z",
+      "capturedAt": "2026-11-15T01:05:59.5030315+05:30",
+      "summary": "OECD Artificial Intelligence Papers No. 8 (March 2024; approved by the OECD Committee on Digital Economy Policy on 15 December 2023): an explanatory note that accompanies, but is not part of, the revised AI-system definition in the OECD AI Principles. It restates the definition (a machine-based system that, for explicit or implicit objectives, infers from the input it receives how to generate outputs such as predictions, content, recommendations or decisions that can influence physical or virtual environments, with systems varying in autonomy and adaptiveness after deployment) and says the topics typically covered by the term 'AI' include techniques such as machine learning and knowledge-based approaches. Machine learning is described as techniques that let machines improve and usually build models automatically from training data rather than from explicit human instructions; symbolic or knowledge-based systems instead infer from logical or probabilistic representations written by people or machines, and models can also be built by hand. Objectives can be explicit, implicit in human-specified rules, or implicit in training data. Content generation became its own output category because generative AI had grown so important. The memo calls the definition inclusive, covering simple to complex systems, and says extra criteria may be needed to narrow it for a given use. Limits: an explanatory policy paper, not a technical taxonomy; it draws the edge between AI and ordinary software less sharply than the EU guidelines do (rule-driven systems can fall inside it); the OECD web page refused my fetch tool, so I read the official PDF."
+    },
+    {
+      "evidenceId": "ev-ec-ai-system-definition-guidelines-2025",
+      "platform": "web",
+      "acquisition": "public-web",
+      "coverage": "limited-sample",
+      "url": "https://ec.europa.eu/newsroom/dae/redirection/document/112455",
+      "title": "Commission Guidelines on the definition of an artificial intelligence system established by Regulation (EU) 2024/1689 (AI Act)",
+      "author": "European Commission",
+      "publishedAt": "2025-07-29T00:00:00Z",
+      "capturedAt": "2026-11-15T01:05:58.5039956+05:30",
+      "summary": "Non-binding European Commission guidelines (headed C(2025) 5053 final and dated 29 July 2025; the Commission's page shows first publication on 6 February 2025) on how to read the AI Act's Article 3(1) definition of an AI system, which has applied since 2 February 2025. They split the definition into seven elements (machine-based; varying autonomy; possible adaptiveness after deployment; explicit or implicit objectives; inferring from input how to generate outputs; outputs such as predictions, content, recommendations or decisions; influence on physical or virtual environments) and call the capability to infer the key condition that separates AI systems from simpler traditional software: recital 12 excludes systems based on rules defined solely by people to execute operations automatically. The techniques that enable inference are machine learning approaches that learn from data (supervised, unsupervised, self-supervised, reinforcement and deep learning) and logic- and knowledge-based approaches that reason over knowledge experts encode, such as early expert systems for medical diagnosis. Examples that fall outside include basic data processing that follows predefined explicit instructions (sorting or filtering a database, spreadsheets without AI features), classical heuristics, very simple prediction systems and long-established optimisation methods. A growing number of content generators use machine learning models. Limits: guidance on a legal definition, not a technical taxonomy; the Commission says the definition must not be applied mechanically, each system needs its own assessment, the exclusions are examples rather than a full list, and only the EU Court of Justice can interpret the Act authoritatively."
+    }
+  ]
+}

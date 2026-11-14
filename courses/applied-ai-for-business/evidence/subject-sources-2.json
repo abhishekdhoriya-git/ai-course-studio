@@ -1,0 +1,177 @@
+{
+  "schemaVersion": "evidence-bundle.v1",
+  "bundleId": "subject-sources-2",
+  "briefId": "applied-ai-business-pilot",
+  "createdAt": "2026-11-14T23:56:00+05:30",
+  "items": [
+    {
+      "evidenceId": "ev-ec-ai-act-art3-ai-system-2026",
+      "platform": "web",
+      "acquisition": "public-web",
+      "coverage": "limited-sample",
+      "url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-3",
+      "title": "Article 3: Definitions (AI Act, Regulation (EU) 2024/1689) - AI Act Service Desk",
+      "author": "European Commission - AI Act Service Desk (text of Regulation (EU) 2024/1689)",
+      "capturedAt": "2026-11-14T23:43:37+05:30",
+      "summary": "Read on the European Commission's AI Act Service Desk, whose text is based on the EUR-Lex consolidated version as at 27 July 2026 (EUR-Lex itself could not be fetched). Article 3(1) defines an 'AI system' as a machine-based system built to run with differing degrees of autonomy, possibly adapting once deployed, that works out from its inputs how to generate outputs - predictions, content, recommendations or decisions - that can affect physical or virtual environments, in pursuit of explicit or implicit objectives. The same article defines a 'provider' (develops a system, or has it developed, and places it on the market under its own name) and a 'deployer' (any body using an AI system under its authority, except for personal non-professional use), so an organisation using an AI tool at work sits on the deployer side. Article 3 is in Chapter I, which applies from 2 February 2025 under Article 113(a). Limits: this is legal text, not interpretive guidance, and the page's own summaries are labelled non-binding; point (1) is not marked as amended, whereas other definitions on the page are flagged as amended or new."
+    },
+    {
+      "evidenceId": "ev-ec-ai-act-art4-ai-literacy-2026",
+      "platform": "web",
+      "acquisition": "public-web",
+      "coverage": "limited-sample",
+      "url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-4",
+      "title": "Article 4: AI literacy (AI Act, Regulation (EU) 2024/1689) - AI Act Service Desk",
+      "author": "European Commission - AI Act Service Desk (text of Regulation (EU) 2024/1689)",
+      "capturedAt": "2026-11-14T23:43:37+05:30",
+      "summary": "Read on the European Commission's AI Act Service Desk, whose text is based on the EUR-Lex consolidated version as at 27 July 2026 (EUR-Lex itself could not be fetched); all three paragraphs of Article 4 are marked there as amended by the Digital Omnibus on AI. Providers and deployers must take measures to support the development of AI literacy among their staff and other people who operate or use AI systems on their behalf, scaled to those people's technical knowledge, experience, education and training, the context of use and the people the systems are used on, and the article states that no specific level of literacy has to be guaranteed for any individual. The Commission and Member States must support providers and deployers, especially SMEs, and the Commission is to publish practical compliance examples, while the AI Board adopts recommendations. Article 4 sits in Chapter I, which has applied since 2 February 2025 (Article 113(a)). Limits: this is the amended wording, so it differs from the 2024 original, and the Service Desk's own summaries are labelled non-binding."
+    },
+    {
+      "evidenceId": "ev-ec-ai-act-art50-transparency-2026",
+      "platform": "web",
+      "acquisition": "public-web",
+      "coverage": "limited-sample",
+      "url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-50",
+      "title": "Article 50: Transparency obligations for providers and deployers of certain AI systems (AI Act) - AI Act Service Desk",
+      "author": "European Commission - AI Act Service Desk (text of Regulation (EU) 2024/1689)",
+      "capturedAt": "2026-11-14T23:43:37+05:30",
+      "summary": "Read on the European Commission's AI Act Service Desk (text based on the EUR-Lex consolidated version as at 27 July 2026; EUR-Lex itself could not be fetched). Article 50 requires providers to ensure people are told when they are interacting with an AI system unless that is obvious, and providers of systems that generate synthetic audio, image, video or text to mark outputs in a machine-readable, detectable form (not required where the AI only assists standard editing or does not materially change the input). Deployers of systems that create or manipulate image, audio or video content constituting a deep fake must disclose that it is artificially generated or manipulated, with lighter disclosure for evidently artistic, satirical or fictional works, and must also disclose AI-generated text published to inform the public on matters of public interest unless it has human review or editorial control with someone holding editorial responsibility; the information must be clear and given no later than first interaction or exposure. Under Article 113 the Regulation applies from 2 August 2026 and none of its carve-outs covers Chapter IV, so Article 50 has applied since that date, except that Article 111(4), new in the consolidated text, gives providers of generative systems already on the market before 2 August 2026 until 2 December 2026 to meet the marking duty. Limits: legal text rather than guidance, and paragraph 7 (codes of practice) is flagged as amended."
+    },
+    {
+      "evidenceId": "ev-owasp-llm01-prompt-injection-2025",
+      "platform": "web",
+      "acquisition": "public-web",
+      "coverage": "limited-sample",
+      "url": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+      "title": "LLM01:2025 Prompt Injection - OWASP Top 10 for LLM Applications",
+      "author": "OWASP GenAI Security Project",
+      "capturedAt": "2026-11-14T23:39:34+05:30",
+      "summary": "This entry in the 2025 edition of the OWASP Top 10 for LLM Applications (the edition the OWASP GenAI site lists as current) defines prompt injection as input that changes an LLM's behaviour or output in unintended ways, including content a human cannot see so long as the model parses it. It distinguishes direct injection (the user's own prompt) from indirect injection (instructions hidden in external content such as websites or files) and lists consequences such as disclosure of sensitive information or system prompts, manipulated outputs or decisions, unauthorised use of connected functions and command execution in linked systems. OWASP says retrieval-augmented generation and fine-tuning do not fully prevent it and that fool-proof prevention is unclear, so it recommends layered mitigations: constrain the model's role, validate output formats, filter inputs and outputs, apply least privilege, require human approval for high-risk actions, segregate untrusted content and run adversarial testing. Its example scenarios include a summarised web page carrying hidden instructions and a CV containing split prompts that sway an AI screening result. Limits: a security-community risk catalogue for builders of LLM applications rather than empirical incident data, and the page shows no publication date."
+    },
+    {
+      "evidenceId": "ev-owasp-llm02-sensitive-info-2025",
+      "platform": "web",
+      "acquisition": "public-web",
+      "coverage": "limited-sample",
+      "url": "https://genai.owasp.org/llmrisk/llm022025-sensitive-information-disclosure/",
+      "title": "LLM02:2025 Sensitive Information Disclosure - OWASP Top 10 for LLM Applications",
+      "author": "OWASP GenAI Security Project",
+      "capturedAt": "2026-11-14T23:53:35+05:30",
+      "summary": "This entry in the 2025 OWASP Top 10 for LLM Applications warns that LLMs embedded in applications can expose personal data, financial and health details, confidential business data, credentials, legal documents and proprietary model information through their outputs. It lists PII leakage, exposure of proprietary algorithms (citing the 'Proof Pudding' case, CVE-2019-20634) and disclosure of sensitive business data as typical failures, and gives scenarios such as one user receiving another user's personal data because of weak sanitisation, an attacker bypassing input filters, and sensitive data negligently included in training. Recommended controls span data sanitisation and input validation, least-privilege access and restricted data sources, privacy techniques (federated learning, differential privacy, tokenisation and redaction), clear retention and opt-out policies, and user education not to enter sensitive information. OWASP cautions that prompt-level restrictions on what a model may reveal can be bypassed, for example by prompt injection. Limits: a risk catalogue rather than empirical incident data, and the page shows no publication date."
+    },
+    {
+      "evidenceId": "ev-ico-genai-accuracy-2024",
+      "platform": "web",
+      "acquisition": "public-web",
+      "coverage": "limited-sample",
+      "url": "https://ico.org.uk/about-the-ico/what-we-do/our-work-on-artificial-intelligence/response-to-the-consultation-series-on-generative-ai/accuracy-of-training-data-and-model-outputs/",
+      "title": "ICO response to the consultation series on generative AI: Accuracy of training data and model outputs",
+      "author": "UK Information Commissioner's Office (ICO)",
+      "capturedAt": "2026-11-14T23:51:37+05:30",
+      "summary": "This chapter of the UK Information Commissioner's Office response to its 2024 generative-AI consultation series says its position on the accuracy principle is largely unchanged. The ICO ties the accuracy a generative-AI system needs to its purpose: producing non-factual output as inspiration carries different requirements from relying on outputs as facts. It expects developers to assess and communicate the risk of incorrect or unexpected outputs and to give clear information about a tool's statistical accuracy and intended use, for example by labelling outputs as AI-generated or not necessarily accurate, or by showing reliability indicators such as confidence scores. The ICO accepts that accurate training data will not stop hallucination but says it narrows the margin of error, and notes that respondents agreed accuracy matters but split on whether developers or deployers should carry the main responsibility for securing and explaining it. Limits: a regulator's policy position summarising a consultation, not binding rules, and the page shows no publication date."
+    },
+    {
+      "evidenceId": "ev-ico-ai-data-protection-guidance-2023",
+      "platform": "web",
+      "acquisition": "public-web",
+      "coverage": "limited-sample",
+      "url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/artificial-intelligence/guidance-on-ai-and-data-protection/",
+      "title": "Guidance on AI and data protection (ICO)",
+      "author": "UK Information Commissioner's Office (ICO)",
+      "capturedAt": "2026-11-14T23:43:37+05:30",
+      "summary": "The ICO's 'Guidance on AI and data protection' page says the guidance was updated on 15 March 2023, after industry requests to clarify what fairness requires of AI, and that it is organised around data protection principles. The update summary points to chapters on accountability and governance (including new content on what to consider in a data protection impact assessment), transparency, lawfulness (covering inferences, affinity groups and special category data), accuracy and statistical accuracy, and fairness, plus an annex on fairness across the AI lifecycle. The fairness chapter covers bias mitigation and key questions on solely automated decision-making under Article 22 of the UK GDPR. A banner states that, because of changes made by the Data (Use and Access) Act, the guidance is under review and may change. Limits: the fetched page summarises the 2023 changes rather than reproducing the full chapters, so it shows which topics the ICO expects organisations to address, not the detailed requirements, and it predates the ICO's 2024 generative-AI consultation."
+    },
+    {
+      "evidenceId": "ev-science-noy-zhang-chatgpt-writing-2023",
+      "platform": "web",
+      "acquisition": "public-web",
+      "coverage": "limited-sample",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37440646/",
+      "title": "Experimental evidence on the productivity effects of generative artificial intelligence",
+      "author": "Shakked Noy and Whitney Zhang (MIT Department of Economics)",
+      "publishedAt": "2023-07-14T00:00:00Z",
+      "capturedAt": "2026-11-14T23:43:37+05:30",
+      "summary": "This is the PubMed record (US National Library of Medicine) for Noy and Zhang's paper in Science, volume 381, issue 6654, pages 187-192, dated 14 July 2023; it was read through NCBI's E-utilities because science.org returned HTTP 403. In a preregistered online experiment, 453 college-educated professionals completed occupation-specific, incentivised mid-level writing tasks, and half were randomly exposed to ChatGPT. ChatGPT cut average task time by 40% and lifted output quality by 18%, narrowed the gap between workers, and left exposed workers twice as likely to report using it in their real job two weeks later (1.6 times as likely after two months). Limits: a single online experiment on short writing tasks rather than a workplace rollout, only the abstract was read, and an earlier MIT working-paper version (March 2023) reported 444 participants and effects in standard deviations, so cite the published figures."
+    },
+    {
+      "evidenceId": "ev-nber-brynjolfsson-genai-at-work-2023",
+      "platform": "web",
+      "acquisition": "public-web",
+      "coverage": "limited-sample",
+      "url": "https://www.nber.org/papers/w31161",
+      "title": "Generative AI at Work (NBER Working Paper 31161)",
+      "author": "Erik Brynjolfsson, Danielle Li and Lindsey R. Raymond (NBER)",
+      "capturedAt": "2026-11-14T23:43:37+05:30",
+      "summary": "The NBER abstract page for Working Paper 31161 (issue date April 2023, revised November 2023) studies the staggered introduction of a generative-AI conversational assistant using data on 5,179 customer-support agents. Agents given the tool resolved 14% more issues per hour on average; the gain was 34% for novice and low-skilled agents but minimal for experienced, highly skilled ones. The authors give suggestive evidence that the tool transmits the working practices of stronger agents to newer ones and shortens their learning curve, and they report improved customer sentiment, higher employee retention and possible worker learning. The page also lists the published version in The Quarterly Journal of Economics, volume 140, issue 2, pages 889-942 (2025). Limits: only the abstract page was read, and the evidence comes from one customer-support setting with a single AI assistant, so effects may not transfer to other tasks."
+    },
+    {
+      "evidenceId": "ev-hbs-dellacqua-jagged-frontier-2023",
+      "platform": "web",
+      "acquisition": "public-web",
+      "coverage": "limited-sample",
+      "url": "https://mitsloan.mit.edu/sites/default/files/2023-10/SSRN-id4573321.pdf",
+      "title": "Navigating the Jagged Technological Frontier: Field Experimental Evidence of the Effects of AI on Knowledge Worker Productivity and Quality (HBS Working Paper 24-013)",
+      "author": "Fabrizio Dell'Acqua, Edward McFowland III, Ethan Mollick, Hila Lifshitz-Assaf, Katherine C. Kellogg, Saran Rajendran, Lisa Krayer, François Candelon, Karim R. Lakhani",
+      "publishedAt": "2023-09-22T00:00:00Z",
+      "capturedAt": "2026-11-14T23:46:35+05:30",
+      "summary": "Read from an MIT Sloan-hosted PDF of Harvard Business School Working Paper 24-013 (version dated 22 September 2023), because the HBS and SSRN pages returned HTTP 403. The preregistered experiment with Boston Consulting Group involved 758 consultants (about 7% of its individual-contributor consultants), who after a baseline task were randomly assigned to no AI, GPT-4, or GPT-4 plus a prompt-engineering overview. On 18 realistic tasks inside the AI frontier, AI users completed 12.2% more tasks, 25.1% faster, with over 40% higher quality, and below-average performers gained 43% against 17% for above-average ones; on one task deliberately designed to sit outside the frontier, AI users were 19 percentage points less likely to be correct (about 84.5% of the control group against 60% and 70% in the two AI arms). The authors also describe two usage patterns, 'Centaurs' who divide work with the AI and 'Cyborgs' who interleave with it continuously. Limits: a working-paper version, a single study at one firm with BCG staff among the authors, and the outside-the-frontier result rests on one task."
+    },
+    {
+      "evidenceId": "ev-sdny-mata-v-avianca-sanctions-2023",
+      "platform": "web",
+      "acquisition": "public-web",
+      "coverage": "limited-sample",
+      "url": "https://storage.courtlistener.com/recap/gov.uscourts.nysd.575368/gov.uscourts.nysd.575368.54.0_3.pdf",
+      "title": "Mata v. Avianca, Inc., No. 22-cv-1461 (PKC) (S.D.N.Y. June 22, 2023) - Opinion and Order on Sanctions",
+      "author": "United States District Court, Southern District of New York (Judge P. Kevin Castel)",
+      "publishedAt": "2023-06-22T00:00:00-04:00",
+      "capturedAt": "2026-11-14T23:44:30+05:30",
+      "summary": "Read from the CourtListener (RECAP) copy of Document 54 in the court record. Judge Castel found that two lawyers and their firm filed non-existent judicial opinions, with fake quotes and citations generated by ChatGPT, and stood by them after the court questioned them; he said using a reliable AI tool is not inherently improper but that Rule 11 makes lawyers gatekeepers for the accuracy of their filings. He found subjective bad faith by both individual lawyers (one signed without reading any cited case; the researching lawyer consciously avoided confirming the cases were fake, had asked ChatGPT whether one was real and was told it was, and did not disclose the ChatGPT use in the 25 April affidavit) and held the firm jointly responsible. Sanctions were a US$5,000 penalty imposed jointly and severally plus letters to the client and to each judge falsely named as an opinion's author; the court declined to compel an apology, and no fee award was made because opposing counsel had not asked for one. Limits: a single first-instance sanctions ruling on one set of facts, and the account of events is the court's own findings."
+    },
+    {
+      "evidenceId": "ev-bccrt-moffatt-air-canada-2024",
+      "platform": "web",
+      "acquisition": "public-web",
+      "coverage": "limited-sample",
+      "url": "https://decisions.civilresolutionbc.ca/crt/crtd/en/item/525448/index.do",
+      "title": "Moffatt v. Air Canada, 2024 BCCRT 149",
+      "author": "Civil Resolution Tribunal of British Columbia (Tribunal Member Christopher C. Rivers)",
+      "publishedAt": "2024-02-14T00:00:00-08:00",
+      "capturedAt": "2026-11-14T23:50:38+05:30",
+      "summary": "Read on the tribunal's own decisions site (Small Claims file SC-2023-005609, issued 14 February 2024). A passenger who booked flights after Air Canada's website chatbot said a bereavement fare could be claimed retroactively within 90 days (a linked page on the same site said the opposite) applied to the tribunal for a partial refund after the airline refused; the member found negligent misrepresentation. The tribunal rejected Air Canada's argument that it was not liable for what its chatbot said, treating the chatbot as part of the airline's website for which the company is responsible, and saw no reason a customer should have to cross-check one part of the site against another. Air Canada also failed to prove a contractual defence because it did not supply the tariff text, and was ordered to pay C$812.02 (C$650.88 damages, C$36.14 interest, C$125 tribunal fees). Limits: a single-member small-claims decision with a modest award, and the decision notes Air Canada gave no information about the chatbot's nature, so it does not examine the underlying technology."
+    },
+    {
+      "evidenceId": "ev-openai-prompt-engineering-2026",
+      "platform": "web",
+      "acquisition": "public-web",
+      "coverage": "limited-sample",
+      "url": "https://developers.openai.com/api/docs/guides/prompt-engineering",
+      "title": "Prompt engineering (OpenAI API guide)",
+      "author": "OpenAI",
+      "capturedAt": "2026-11-14T23:48:03+05:30",
+      "summary": "OpenAI's API prompt-engineering guide (the platform.openai.com address redirects to developers.openai.com) defines prompt engineering as writing instructions so a model consistently produces content that meets requirements, and stresses that output is non-deterministic and that different model types, and even different snapshots of one model family, can respond differently. It therefore advises pinning production applications to a specific model snapshot and building tests and evaluation suites that measure prompt behaviour, and storing production prompts in code with tests and staged rollout. Its techniques include giving instructions at different authority levels through developer versus user messages, structuring prompts with Markdown headings and XML tags into identity, instructions, examples and context sections, few-shot examples that show a diverse range of inputs and desired outputs, and adding relevant context (retrieval) while planning for context-window limits. Limits: vendor documentation aimed at API developers, tied to OpenAI models and updated frequently, so it is guidance from the model maker rather than independent evidence that the techniques work."
+    },
+    {
+      "evidenceId": "ev-anthropic-prompt-engineering-overview-2026",
+      "platform": "web",
+      "acquisition": "public-web",
+      "coverage": "limited-sample",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview",
+      "title": "Prompt engineering overview (Anthropic)",
+      "author": "Anthropic",
+      "capturedAt": "2026-11-14T23:43:37+05:30",
+      "summary": "Anthropic's prompt-engineering overview (the docs.anthropic.com address redirects to platform.claude.com) is a short orientation page. It assumes the reader already has a clear definition of success criteria, some way to test against them empirically and a first-draft prompt, and otherwise points to a separate guide on defining success criteria and building evaluations. It notes that not every failing criterion is best solved by prompt engineering - latency and cost, for example, may be easier to improve by choosing a different model - and hands all technique advice (clarity, examples, XML structuring, role prompting, thinking, prompt chaining) to a separate 'Prompting best practices' reference, alongside interactive tutorials. Limits: vendor documentation specific to Claude models; this overview lists techniques only by name and defers detail to other pages, and its linked GitHub tutorial was written for Claude 3 models, with the page telling readers to follow the best-practices guide where the two differ."
+    },
+    {
+      "evidenceId": "ev-google-gemini-prompting-strategies-2026",
+      "platform": "web",
+      "acquisition": "public-web",
+      "coverage": "limited-sample",
+      "url": "https://aistudio.google.com/docs/prompting-strategies",
+      "title": "Prompt design strategies (Gemini API, Google)",
+      "author": "Google",
+      "capturedAt": "2026-11-14T23:48:03+05:30",
+      "summary": "Google's 'Prompt design strategies' guide for Gemini (the ai.google.dev address redirects to aistudio.google.com) treats prompting as iterative and recommends clear, specific instructions with explicit constraints and response-format requirements. It recommends always including few-shot examples in a consistent format, while warning that too many examples can lead the model to overfit to them, and advises supplying context instead of assuming the model has it, splitting complex tasks into chained or aggregated prompts, and iterating by rephrasing, switching to an analogous task or reordering prompt content. For Gemini 3 it advises direct, precisely worded prompts with consistent XML or Markdown structure and long context first with the question at the end, and it recommends Google Search grounding for obscure or recent facts and code execution for arithmetic or counting. Limits: vendor documentation specific to Gemini models and subject to change, so it is guidance from the model maker rather than independent evidence of effectiveness."
+    }
+  ]
+}

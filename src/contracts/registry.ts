@@ -3,6 +3,7 @@ import { ContractValidationError, type ContractIssue } from "../core/errors.js";
 import { ARTIFACT_RECORD_VERSION, ArtifactRecordSchema } from "./asset.js";
 import { CAPABILITY_REPORT_VERSION, CapabilityReportSchema } from "./capability.js";
 import { COURSE_BRIEF_VERSION, CourseBriefSchema } from "./course-brief.js";
+import { CURRICULUM_VERSION, CurriculumSchema } from "./curriculum.js";
 import { EVIDENCE_BUNDLE_VERSION, EvidenceBundleSchema } from "./evidence.js";
 import { INTAKE_ASSESSMENT_VERSION, IntakeAssessmentSchema } from "./intake.js";
 import { LESSON_PACKAGE_VERSION, LessonPackageSchema } from "./lesson.js";
@@ -17,6 +18,7 @@ import { STYLE_SPEC_VERSION, StyleSpecSchema } from "./style.js";
  */
 export const CONTRACTS = {
   "course-brief": { version: COURSE_BRIEF_VERSION, schema: CourseBriefSchema },
+  "curriculum": { version: CURRICULUM_VERSION, schema: CurriculumSchema },
   "intake-assessment": { version: INTAKE_ASSESSMENT_VERSION, schema: IntakeAssessmentSchema },
   "capability-report": { version: CAPABILITY_REPORT_VERSION, schema: CapabilityReportSchema },
   "evidence-bundle": { version: EVIDENCE_BUNDLE_VERSION, schema: EvidenceBundleSchema },

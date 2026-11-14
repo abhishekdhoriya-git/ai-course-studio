@@ -1,0 +1,539 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "curriculum.v1",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "const": "curriculum.v1"
+    },
+    "curriculumId": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]{0,63}$"
+    },
+    "briefId": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]{0,63}$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "promise": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300
+    },
+    "language": {
+      "type": "string",
+      "pattern": "^[A-Za-z]{2,3}(-[A-Za-z0-9]{2,8})*$"
+    },
+    "audience": {
+      "type": "object",
+      "properties": {
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 600
+        },
+        "level": {
+          "type": "string",
+          "enum": [
+            "beginner",
+            "intermediate",
+            "advanced",
+            "mixed"
+          ]
+        },
+        "priorKnowledge": {
+          "maxItems": 20,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          }
+        }
+      },
+      "required": [
+        "description",
+        "level"
+      ],
+      "additionalProperties": false
+    },
+    "runtime": {
+      "type": "object",
+      "properties": {
+        "lessonMinMinutes": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 180
+        },
+        "lessonMaxMinutes": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 180
+        },
+        "totalMinutes": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      },
+      "required": [
+        "lessonMinMinutes",
+        "lessonMaxMinutes",
+        "totalMinutes"
+      ],
+      "additionalProperties": false
+    },
+    "outcomes": {
+      "minItems": 1,
+      "maxItems": 20,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "outcomeId": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9._-]{0,63}$"
+          },
+          "statement": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300
+          }
+        },
+        "required": [
+          "outcomeId",
+          "statement"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "modules": {
+      "minItems": 1,
+      "maxItems": 30,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "moduleId": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9._-]{0,63}$"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "purpose": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300
+          }
+        },
+        "required": [
+          "moduleId",
+          "title",
+          "purpose"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "concepts": {
+      "minItems": 1,
+      "maxItems": 400,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "conceptId": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9._-]{0,63}$"
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          }
+        },
+        "required": [
+          "conceptId",
+          "label"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "lessons": {
+      "minItems": 1,
+      "maxItems": 200,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "lessonId": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9._-]{0,63}$"
+          },
+          "order": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "moduleId": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9._-]{0,63}$"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "topic": {
+            "type": "object",
+            "properties": {
+              "topicId": {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9._-]{0,63}$"
+              },
+              "statement": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 300
+              }
+            },
+            "required": [
+              "topicId",
+              "statement"
+            ],
+            "additionalProperties": false
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "concept",
+              "hands-on",
+              "judgement",
+              "wrap-up"
+            ]
+          },
+          "trendPolicy": {
+            "type": "string",
+            "enum": [
+              "fundamental",
+              "adaptive"
+            ]
+          },
+          "ownerLocked": {
+            "maxItems": 2,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "title",
+                "position"
+              ]
+            }
+          },
+          "outcomeIds": {
+            "minItems": 1,
+            "maxItems": 3,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9._-]{0,63}$"
+            }
+          },
+          "targetMinutes": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 180
+          },
+          "prerequisites": {
+            "maxItems": 10,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9._-]{0,63}$"
+            }
+          },
+          "teaches": {
+            "minItems": 1,
+            "maxItems": 6,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9._-]{0,63}$"
+            }
+          },
+          "assumes": {
+            "maxItems": 10,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9._-]{0,63}$"
+            }
+          },
+          "boundaries": {
+            "minItems": 1,
+            "maxItems": 6,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "excluded": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200
+                },
+                "handledIn": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9][a-z0-9._-]{0,63}$"
+                },
+                "notCoveredBecause": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200
+                }
+              },
+              "required": [
+                "excluded"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "specStatus": {
+            "type": "string",
+            "enum": [
+              "outline",
+              "ready-for-script"
+            ]
+          },
+          "spec": {
+            "type": "object",
+            "properties": {
+              "learnerQuestion": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 300
+              },
+              "exampleScenario": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 1200
+              },
+              "commonMisconceptions": {
+                "maxItems": 6,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 300
+                }
+              },
+              "practice": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 400
+              },
+              "evidenceNeeds": {
+                "minItems": 1,
+                "maxItems": 20,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "need": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 300
+                    },
+                    "kind": {
+                      "type": "string",
+                      "enum": [
+                        "definition",
+                        "statistic",
+                        "research-finding",
+                        "case",
+                        "vendor-capability",
+                        "regulation",
+                        "trend"
+                      ]
+                    },
+                    "evidenceIds": {
+                      "maxItems": 20,
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "pattern": "^[a-z0-9][a-z0-9._-]{0,63}$"
+                      }
+                    }
+                  },
+                  "required": [
+                    "need",
+                    "kind",
+                    "evidenceIds"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "learnerQuestion",
+              "exampleScenario",
+              "commonMisconceptions",
+              "practice",
+              "evidenceNeeds"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "lessonId",
+          "order",
+          "moduleId",
+          "title",
+          "topic",
+          "kind",
+          "trendPolicy",
+          "outcomeIds",
+          "targetMinutes",
+          "prerequisites",
+          "teaches",
+          "assumes",
+          "boundaries",
+          "specStatus"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "trend": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "pending-inputs",
+            "applied"
+          ]
+        },
+        "pendingInputs": {
+          "maxItems": 10,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300
+          }
+        },
+        "reviewedEvidenceIds": {
+          "maxItems": 200,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9._-]{0,63}$"
+          }
+        },
+        "revisions": {
+          "maxItems": 100,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "revisionId": {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9._-]{0,63}$"
+              },
+              "change": {
+                "type": "string",
+                "enum": [
+                  "refresh-example",
+                  "refresh-hook",
+                  "retitle-for-search",
+                  "reorder-lessons",
+                  "add-lesson",
+                  "retire-lesson"
+                ]
+              },
+              "lessonIds": {
+                "minItems": 1,
+                "maxItems": 200,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9][a-z0-9._-]{0,63}$"
+                }
+              },
+              "summary": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 500
+              },
+              "platforms": {
+                "minItems": 1,
+                "maxItems": 3,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "youtube",
+                    "instagram",
+                    "facebook"
+                  ]
+                }
+              },
+              "evidenceIds": {
+                "minItems": 1,
+                "maxItems": 50,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9][a-z0-9._-]{0,63}$"
+                }
+              },
+              "coverage": {
+                "type": "string",
+                "enum": [
+                  "full",
+                  "limited-sample"
+                ]
+              }
+            },
+            "required": [
+              "revisionId",
+              "change",
+              "lessonIds",
+              "summary",
+              "platforms",
+              "evidenceIds",
+              "coverage"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "status",
+        "revisions"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "curriculumId",
+    "briefId",
+    "title",
+    "promise",
+    "language",
+    "audience",
+    "runtime",
+    "outcomes",
+    "modules",
+    "concepts",
+    "lessons",
+    "trend"
+  ],
+  "additionalProperties": false
+}

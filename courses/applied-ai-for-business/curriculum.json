@@ -1,0 +1,719 @@
+{
+  "schemaVersion": "curriculum.v1",
+  "curriculumId": "applied-ai-business-v1",
+  "briefId": "applied-ai-business-pilot",
+  "title": "Applied AI for Business Professionals: Practical Skills Without Code",
+  "promise": "In short video lessons you learn to get useful, checked results from an AI chat assistant on everyday work tasks, protect your data, choose good use cases and lead a small team pilot, without writing code.",
+  "language": "en",
+  "audience": {
+    "description": "Business professionals and managers, such as team leads in operations, sales, finance, HR and marketing, analysts, consultants and small-business owners, who want to use a general AI chat assistant well and safely at work and to lead its adoption in a team. No coding is needed at any point.",
+    "level": "beginner",
+    "priorKnowledge": [
+      "Daily use of email and spreadsheets",
+      "Upper-intermediate business English",
+      "No programming, and no statistics beyond percentages and averages",
+      "No paid AI tool, permission to use AI at work or access to company data is assumed"
+    ]
+  },
+  "runtime": { "lessonMinMinutes": 6, "lessonMaxMinutes": 8, "totalMinutes": 177 },
+  "outcomes": [
+    { "outcomeId": "o1-explain-ai", "statement": "Explain in plain language what AI, machine learning and generative AI are, how they differ, and how a chat assistant produces its answers." },
+    { "outcomeId": "o2-prompt-results", "statement": "Produce a usable result from a general chat assistant on everyday work tasks (writing, summaries, meeting notes, spreadsheets, plans) by writing a clear prompt and refining it with follow-ups." },
+    { "outcomeId": "o3-check-output", "statement": "Check AI output with a repeatable routine, and correct or reject made-up facts, out-of-date information, invented sources and unfair patterns before you use it." },
+    { "outcomeId": "o4-protect-data", "statement": "Decide what data may go into an AI tool, and follow your organisation's policy and basic privacy, copyright and disclosure expectations for AI-assisted work." },
+    { "outcomeId": "o5-pick-use-cases", "statement": "Identify the tasks in your own role that suit AI, estimate their value and effort, and rank them into a shortlist of first use cases." },
+    { "outcomeId": "o6-go-beyond-prompts", "statement": "Set up reusable prompts, a custom assistant and document-based answers, design a no-code workflow, and say where an AI agent needs a person in the loop and when a task needs a developer." },
+    { "outcomeId": "o7-lead-pilot", "statement": "Run a small team pilot with written ground rules and agreed success measures, then measure the results and compare tools against neutral criteria." },
+    { "outcomeId": "o8-action-plan", "statement": "Write a 30-day personal action plan with your first use cases, safeguards, habits and a review date." }
+  ],
+  "modules": [
+    { "moduleId": "m1-foundations", "title": "Foundations: what AI is and your first useful results", "purpose": "Learn what AI, machine learning and generative AI are, how a chat assistant produces text, and how to write and refine a request, using invented content." },
+    { "moduleId": "m2-trust-and-protect", "title": "Trust: check output and protect data", "purpose": "See why fluent answers can be wrong, build a repeatable check, keep sensitive data safe, handle rights and disclosure, and spot unfair patterns." },
+    { "moduleId": "m3-apply-to-work", "title": "Apply AI to your own work", "purpose": "Use an assistant for writing, summaries, spreadsheets and plans, then find and rank the use cases that matter in your own role." },
+    { "moduleId": "m4-beyond-prompts", "title": "Go beyond one-off prompts, without code", "purpose": "Reuse prompts and custom assistants, answer from your own documents, automate with no-code tools, understand agents and know when to call a developer." },
+    { "moduleId": "m5-lead-and-plan", "title": "Lead adoption and plan your next steps", "purpose": "Run a small team pilot with ground rules, measure results, compare tools with neutral criteria, keep up without hype and write your 30-day plan." }
+  ],
+  "concepts": [
+    { "conceptId": "artificial-intelligence", "label": "Artificial intelligence (AI)" },
+    { "conceptId": "machine-learning", "label": "Machine learning (ML)" },
+    { "conceptId": "generative-ai", "label": "Generative AI" },
+    { "conceptId": "ai-model", "label": "Model (the trained piece of software)" },
+    { "conceptId": "large-language-model", "label": "Large language model (LLM)" },
+    { "conceptId": "training-data", "label": "Training data" },
+    { "conceptId": "prompt", "label": "Prompt" },
+    { "conceptId": "context-window", "label": "Context window (what the assistant can see in a chat)" },
+    { "conceptId": "three-part-request", "label": "Three-part request: task, context, format" },
+    { "conceptId": "example-in-prompt", "label": "Example in the prompt" },
+    { "conceptId": "follow-up-prompt", "label": "Follow-up prompt" },
+    { "conceptId": "variable-output", "label": "Variable output (answers differ between runs)" },
+    { "conceptId": "hallucination", "label": "Hallucination (confident but false output)" },
+    { "conceptId": "knowledge-cutoff", "label": "Knowledge cutoff (out-of-date facts)" },
+    { "conceptId": "invented-source", "label": "Invented source or quote" },
+    { "conceptId": "verification-routine", "label": "Verification routine" },
+    { "conceptId": "trusted-source", "label": "Trusted source" },
+    { "conceptId": "human-accountability", "label": "Accountability for what you send or decide" },
+    { "conceptId": "data-sensitivity-levels", "label": "Data sensitivity levels" },
+    { "conceptId": "approved-tool", "label": "Approved tool" },
+    { "conceptId": "placeholders", "label": "Placeholders for identifying details" },
+    { "conceptId": "output-rights", "label": "Rights in AI-assisted content" },
+    { "conceptId": "ai-disclosure", "label": "Disclosure of AI help" },
+    { "conceptId": "ai-bias", "label": "Bias in AI output" },
+    { "conceptId": "swap-test", "label": "Swap test" },
+    { "conceptId": "human-review", "label": "Human review of decisions about people" },
+    { "conceptId": "audience-brief", "label": "Audience, purpose and tone brief" },
+    { "conceptId": "draft-then-edit", "label": "Draft with AI, then edit in your own voice" },
+    { "conceptId": "structured-summary", "label": "Structured summary for a named reader" },
+    { "conceptId": "source-pointers", "label": "Source pointers (where each point came from)" },
+    { "conceptId": "plain-language-formula", "label": "Formula from a plain-language request" },
+    { "conceptId": "number-spot-check", "label": "Number spot-check" },
+    { "conceptId": "option-comparison", "label": "Option comparison against your criteria" },
+    { "conceptId": "pre-mortem", "label": "Pre-mortem (what could go wrong)" },
+    { "conceptId": "task-inventory", "label": "Task inventory" },
+    { "conceptId": "ai-fit-check", "label": "AI fit check" },
+    { "conceptId": "baseline", "label": "Baseline (what a task costs today)" },
+    { "conceptId": "value-effort-risk-score", "label": "Value, effort and risk score" },
+    { "conceptId": "prompt-template", "label": "Prompt template" },
+    { "conceptId": "prompt-library", "label": "Prompt library" },
+    { "conceptId": "custom-assistant", "label": "Custom assistant (standing instructions)" },
+    { "conceptId": "assistant-test-cases", "label": "Test cases for an assistant" },
+    { "conceptId": "document-grounding", "label": "Answering from your own documents (retrieval-augmented generation, RAG)" },
+    { "conceptId": "document-set-hygiene", "label": "Document set hygiene (current, labelled, cleared)" },
+    { "conceptId": "document-permissions", "label": "Document permissions (who can see what the assistant can reach)" },
+    { "conceptId": "prompt-injection", "label": "Prompt injection (hidden instructions in text the assistant reads)" },
+    { "conceptId": "no-code-automation", "label": "No-code automation (trigger, AI step, action)" },
+    { "conceptId": "automation-test-run", "label": "Test run with sample data before going live" },
+    { "conceptId": "least-access", "label": "Least access (connect only what the task needs)" },
+    { "conceptId": "human-approval-step", "label": "Human approval step" },
+    { "conceptId": "ai-agent", "label": "AI agent" },
+    { "conceptId": "agent-permissions", "label": "Agent permissions (what it may access and do)" },
+    { "conceptId": "agent-approval-points", "label": "Agent approval points (actions that wait for a person)" },
+    { "conceptId": "developer-trigger-signs", "label": "Signs a task needs a developer" },
+    { "conceptId": "developer-brief", "label": "Developer brief" },
+    { "conceptId": "pilot", "label": "Pilot (small, time-boxed trial)" },
+    { "conceptId": "success-criteria", "label": "Success criteria" },
+    { "conceptId": "team-ground-rules", "label": "Team ground rules" },
+    { "conceptId": "ai-literacy", "label": "AI literacy" },
+    { "conceptId": "pilot-metrics", "label": "Pilot metrics" },
+    { "conceptId": "scale-adjust-stop", "label": "Scale, adjust or stop decision" },
+    { "conceptId": "tool-selection-criteria", "label": "Tool selection criteria" },
+    { "conceptId": "vendor-claim", "label": "Vendor claim" },
+    { "conceptId": "claim-test", "label": "Three-question claim test" },
+    { "conceptId": "learning-routine", "label": "Weekly learning routine" },
+    { "conceptId": "action-plan", "label": "30-day action plan" }
+  ],
+  "lessons": [
+    {
+      "lessonId": "ai-ml-genai-in-plain-language",
+      "order": 1,
+      "moduleId": "m1-foundations",
+      "title": "AI, Machine Learning & Generative AI, in plain language",
+      "topic": { "topicId": "ai-ml-genai-differences", "statement": "What artificial intelligence, machine learning and generative AI each are, in plain words, how the three nest inside one another, and how they differ from fixed rules." },
+      "kind": "concept",
+      "trendPolicy": "fundamental",
+      "ownerLocked": ["title", "position"],
+      "outcomeIds": ["o1-explain-ai"],
+      "targetMinutes": 7,
+      "prerequisites": [],
+      "teaches": ["artificial-intelligence", "machine-learning", "generative-ai", "ai-model"],
+      "assumes": [],
+      "boundaries": [
+        { "excluded": "How a chat assistant builds its answers: language models, prompts and the context window", "handledIn": "how-chat-assistants-work" },
+        { "excluded": "Why generative AI can state false things with confidence", "handledIn": "why-fluent-answers-go-wrong" },
+        { "excluded": "How to write a prompt", "handledIn": "write-a-clear-request" },
+        { "excluded": "Which data you may enter into an AI tool", "handledIn": "keep-sensitive-data-out" },
+        { "excluded": "Image, audio and video generators, and technical detail such as neural networks", "notCoveredBecause": "The course teaches text-based chat assistants for everyday work; the technical detail is for developers." }
+      ],
+      "specStatus": "ready-for-script",
+      "spec": {
+        "learnerQuestion": "Can you say what 'AI', 'machine learning' and 'generative AI' each mean, how they nest, and sort everyday cases into the right label? (How a chat assistant builds its answers is the next lesson.)",
+        "exampleScenario": "Sample data. Priya leads accounts payable at a distributor. On Monday four things happen. First, her email app moves a supplier reminder to spam; its filter was trained on messages people had marked as spam. Second, the finance system sends every invoice above 10,000 USD to the director, a rule a person wrote. Third, a tax-check tool applies a large library of expert-written rules and facts to work out which tax code fits a new supplier; it reasons to an answer but never learns from data. Fourth, Priya asks a chat assistant for a polite late-payment email; it composes a new one from learned patterns, not copied from a stored answer (some tools also search documents; a later lesson). Her manager asks which of these is AI. Priya draws nested rings. AI, the widest ring, covers systems that work out from their input how to produce predictions, recommendations, decisions or content: the filter, the tax-check tool and the draft. Machine learning learns how from examples: the filter and the assistant. Generative AI, inside it, creates new content: the draft. The 10,000 USD rule only follows steps a person wrote: ordinary software. She still reads the draft before sending.",
+        "commonMisconceptions": [
+          "AI, machine learning and generative AI are three names for the same thing.",
+          "A chat assistant works like a search engine or database: it looks up the right answer and quotes it.",
+          "AI reasons about your business the way a colleague does.",
+          "Any software that automates a step, such as a fixed approval rule, is machine learning.",
+          "AI only means chatbots and image generators.",
+      "All AI learns from data; a system that reasons over expert-written rules cannot be AI."
+        ],
+        "practice": "Pause and label each: AI, machine learning, generative AI (all that fit) or ordinary software. 1) A rule a person wrote adds a fee. 2) A filter trained on spam examples. 3) Suggestions learned from buyers' habits. 4) A model trained on many documents writes a new draft. 5) A tool reasons over expert rules to pick a tax code. Key: 1 software; 2, 3 ML; 4 generative AI; 5 AI, not ML.",
+        "evidenceNeeds": [
+          {
+            "need": "A recognised definition of an AI system: a machine-based system that infers, from the input it receives, how to generate outputs such as predictions, content, recommendations or decisions, with varying levels of autonomy.",
+            "kind": "definition",
+            "evidenceIds": ["ev-oecd-ai-system-definition-2024", "ev-ec-ai-act-art3-ai-system-2026", "ev-oecd-ai-system-explanatory-memorandum-2024", "ev-ec-ai-system-definition-guidelines-2025"]
+          },
+          {
+            "need": "The same idea in US guidance: an engineered or machine-based system that, for a given set of objectives, produces outputs such as predictions, recommendations or decisions that influence real or virtual environments, with varying levels of autonomy.",
+            "kind": "definition",
+            "evidenceIds": ["ev-nist-ai-rmf-1-0-2023"]
+          },
+          {
+            "need": "A definition of machine learning: training software on data so it finds patterns, then using it to predict on new data.",
+            "kind": "definition",
+            "evidenceIds": ["ev-google-what-is-machine-learning-2026", "ev-google-supervised-learning-training-inference-2025"]
+          },
+          {
+            "need": "A definition of generative AI: models that create new content such as text, images, audio and video by imitating patterns in their training data.",
+            "kind": "definition",
+            "evidenceIds": ["ev-nist-ai-600-1-genai-profile-2024", "ev-google-what-is-machine-learning-2026"]
+          },
+          {
+            "need": "What a model is, and that training and use are separate phases: a model is trained first, then used to predict on new cases.",
+            "kind": "definition",
+            "evidenceIds": ["ev-google-supervised-learning-training-inference-2025"]
+          },
+          {
+            "need": "How the terms nest: generative AI is one kind of machine learning (Google's grouping), and the 2023 OECD revision added 'content' so generative AI is clearly in scope.",
+            "kind": "definition",
+            "evidenceIds": ["ev-google-what-is-machine-learning-2026", "ev-oecd-ai-system-definition-2024"]
+          },
+          {
+            "need": "Machine learning is one technique within AI, alongside knowledge-based approaches. The EU guidelines add that early expert systems are AI systems, while systems based only on rules defined by people to execute operations automatically are not.",
+            "kind": "definition",
+            "evidenceIds": ["ev-oecd-ai-system-explanatory-memorandum-2024", "ev-ec-ai-system-definition-guidelines-2025"]
+          },
+          {
+            "need": "Foreshadow only: generative AI can give confident but false output, which NIST calls confabulation (colloquially hallucination).",
+            "kind": "definition",
+            "evidenceIds": ["ev-nist-ai-600-1-genai-profile-2024"]
+          },
+          {
+            "need": "Foreshadow only: text generators can produce fluent text that is nonsensical or unfaithful to the source input, a problem the research literature calls hallucination.",
+            "kind": "research-finding",
+            "evidenceIds": ["ev-arxiv-ji-hallucination-nlg-survey-2022"]
+          },
+          {
+            "need": "A current, dated example of AI features built into everyday work software, to keep the hook example fresh (a trend input, not a source of fact).",
+            "kind": "trend",
+            "evidenceIds": []
+          }
+        ]
+      }
+    },
+    {
+      "lessonId": "how-chat-assistants-work",
+      "order": 2,
+      "moduleId": "m1-foundations",
+      "title": "How a chat assistant writes its answers",
+      "topic": { "topicId": "chat-assistant-mechanics", "statement": "How a chat assistant builds an answer: a large language model predicts likely text from patterns in its training data, using only your prompt and the conversation so far." },
+      "kind": "concept",
+      "trendPolicy": "fundamental",
+      "outcomeIds": ["o1-explain-ai"],
+      "targetMinutes": 7,
+      "prerequisites": ["ai-ml-genai-in-plain-language"],
+      "teaches": ["large-language-model", "training-data", "prompt", "context-window"],
+      "assumes": ["generative-ai", "ai-model"],
+      "boundaries": [
+        { "excluded": "How to write a good prompt", "handledIn": "write-a-clear-request" },
+        { "excluded": "Why predicted text can be false, out of date or invented", "handledIn": "why-fluent-answers-go-wrong" },
+        { "excluded": "How training data can lead to unfair patterns", "handledIn": "spot-unfair-patterns" },
+        { "excluded": "How models are built, trained and tuned", "notCoveredBecause": "Not needed to use an assistant well; it is engineering detail for developers and vendors." }
+      ],
+      "specStatus": "outline"
+    },
+    {
+      "lessonId": "write-a-clear-request",
+      "order": 3,
+      "moduleId": "m1-foundations",
+      "title": "Write a clear request: task, context and format",
+      "topic": { "topicId": "clear-request-structure", "statement": "Write a request that gives the assistant what it needs: the task, the context and the format you want, plus a short example of good output when it helps." },
+      "kind": "hands-on",
+      "trendPolicy": "adaptive",
+      "outcomeIds": ["o2-prompt-results"],
+      "targetMinutes": 7,
+      "prerequisites": ["how-chat-assistants-work"],
+      "teaches": ["three-part-request", "example-in-prompt"],
+      "assumes": ["prompt", "context-window"],
+      "boundaries": [
+        { "excluded": "Improving a first answer with follow-ups", "handledIn": "improve-with-follow-ups" },
+        { "excluded": "Checking an answer for errors", "handledIn": "repeatable-output-check" },
+        { "excluded": "Saving a prompt to reuse", "handledIn": "reusable-prompt-templates" },
+        { "excluded": "Using real work data in a request; this lesson uses invented content only", "handledIn": "keep-sensitive-data-out" }
+      ],
+      "specStatus": "outline"
+    },
+    {
+      "lessonId": "improve-with-follow-ups",
+      "order": 4,
+      "moduleId": "m1-foundations",
+      "title": "Improve a result with follow-up requests",
+      "topic": { "topicId": "follow-up-iteration", "statement": "Turn a first answer into a usable one by reading it critically and sending short follow-up requests, one change at a time, and know when to start a fresh chat." },
+      "kind": "hands-on",
+      "trendPolicy": "adaptive",
+      "outcomeIds": ["o2-prompt-results"],
+      "targetMinutes": 6.5,
+      "prerequisites": ["write-a-clear-request"],
+      "teaches": ["follow-up-prompt", "variable-output"],
+      "assumes": ["three-part-request", "context-window"],
+      "boundaries": [
+        { "excluded": "Checking the improved answer for errors", "handledIn": "repeatable-output-check" },
+        { "excluded": "Saving the final prompt for reuse", "handledIn": "reusable-prompt-templates" },
+        { "excluded": "Task-specific techniques for writing, summaries and spreadsheets", "handledIn": "draft-and-edit-writing" }
+      ],
+      "specStatus": "outline"
+    },
+    {
+      "lessonId": "why-fluent-answers-go-wrong",
+      "order": 5,
+      "moduleId": "m2-trust-and-protect",
+      "title": "Why a fluent answer can still be wrong",
+      "topic": { "topicId": "fluent-but-wrong-answers", "statement": "Why a fluent, confident answer can be false, out of date or backed by invented sources, and the warning signs that call for a closer look." },
+      "kind": "concept",
+      "trendPolicy": "fundamental",
+      "outcomeIds": ["o3-check-output"],
+      "targetMinutes": 7,
+      "prerequisites": ["how-chat-assistants-work"],
+      "teaches": ["hallucination", "knowledge-cutoff", "invented-source"],
+      "assumes": ["large-language-model", "training-data", "prompt"],
+      "boundaries": [
+        { "excluded": "A step-by-step routine for checking an answer", "handledIn": "repeatable-output-check" },
+        { "excluded": "Bias and unfair patterns in output", "handledIn": "spot-unfair-patterns" },
+        { "excluded": "How often an assistant is wrong", "notCoveredBecause": "Error rates differ by tool, task and date; the course teaches a checking habit instead of a number." }
+      ],
+      "specStatus": "outline"
+    },
+    {
+      "lessonId": "repeatable-output-check",
+      "order": 6,
+      "moduleId": "m2-trust-and-protect",
+      "title": "A repeatable check for any AI output",
+      "topic": { "topicId": "output-verification-routine", "statement": "A repeatable routine for checking any AI output before you use it: flag the checkable claims, find a trusted source, compare, then fix or discard, with more effort as the stakes rise." },
+      "kind": "hands-on",
+      "trendPolicy": "fundamental",
+      "outcomeIds": ["o3-check-output"],
+      "targetMinutes": 7,
+      "prerequisites": ["why-fluent-answers-go-wrong"],
+      "teaches": ["verification-routine", "trusted-source", "human-accountability"],
+      "assumes": ["hallucination", "knowledge-cutoff", "invented-source"],
+      "boundaries": [
+        { "excluded": "Spotting bias and unfair patterns", "handledIn": "spot-unfair-patterns" },
+        { "excluded": "Checking spreadsheet calculations", "handledIn": "analyse-spreadsheet-data" },
+        { "excluded": "Ownership, copyright and disclosure questions", "handledIn": "rights-and-disclosure" }
+      ],
+      "specStatus": "outline"
+    },
+    {
+      "lessonId": "keep-sensitive-data-out",
+      "order": 7,
+      "moduleId": "m2-trust-and-protect",
+      "title": "Keep confidential and personal data out of AI tools",
+      "topic": { "topicId": "sensitive-data-in-ai-tools", "statement": "Sort what you might enter into an AI tool by sensitivity, use only tools your organisation has approved for that data, and replace identifying details before you paste anything." },
+      "kind": "judgement",
+      "trendPolicy": "fundamental",
+      "outcomeIds": ["o4-protect-data"],
+      "targetMinutes": 7,
+      "prerequisites": ["how-chat-assistants-work"],
+      "teaches": ["data-sensitivity-levels", "approved-tool", "placeholders"],
+      "assumes": ["training-data", "prompt"],
+      "boundaries": [
+        { "excluded": "Rights in the content AI produces", "handledIn": "rights-and-disclosure" },
+        { "excluded": "Writing your team's data rules", "handledIn": "team-ground-rules" },
+        { "excluded": "Security of AI applications that connect to company systems", "handledIn": "when-a-developer-is-needed" },
+        { "excluded": "Legal advice on privacy law for a specific case", "notCoveredBecause": "The course teaches a safe-use habit, not legal advice; ask your legal or compliance team." }
+      ],
+      "specStatus": "outline"
+    },
+    {
+      "lessonId": "rights-and-disclosure",
+      "order": 8,
+      "moduleId": "m2-trust-and-protect",
+      "title": "Rights and disclosure for AI-assisted work",
+      "topic": { "topicId": "ai-content-rights-disclosure", "statement": "Before you share AI-assisted content outside your team: who owns and may reuse it, whether you should say that AI helped, and where to find the tool terms, policy and rules that decide both." },
+      "kind": "judgement",
+      "trendPolicy": "fundamental",
+      "outcomeIds": ["o4-protect-data"],
+      "targetMinutes": 6,
+      "prerequisites": ["repeatable-output-check", "keep-sensitive-data-out"],
+      "teaches": ["output-rights", "ai-disclosure"],
+      "assumes": ["human-accountability", "approved-tool", "data-sensitivity-levels"],
+      "boundaries": [
+        { "excluded": "Deciding which data may go into a tool", "handledIn": "keep-sensitive-data-out" },
+        { "excluded": "Writing a team rule on disclosure and ownership", "handledIn": "team-ground-rules" },
+        { "excluded": "Legal advice on a specific case or country", "notCoveredBecause": "The course points to where rules come from, not legal advice; ask your legal or compliance team." }
+      ],
+      "specStatus": "outline"
+    },
+    {
+      "lessonId": "spot-unfair-patterns",
+      "order": 9,
+      "moduleId": "m2-trust-and-protect",
+      "title": "Spot unfair patterns when AI touches decisions about people",
+      "topic": { "topicId": "bias-in-decisions-about-people", "statement": "How AI output can carry unfair patterns, how to run a simple swap test on invented examples, and why a person stays responsible for any decision about people." },
+      "kind": "judgement",
+      "trendPolicy": "fundamental",
+      "outcomeIds": ["o3-check-output"],
+      "targetMinutes": 6.5,
+      "prerequisites": ["repeatable-output-check"],
+      "teaches": ["ai-bias", "swap-test", "human-review"],
+      "assumes": ["training-data", "human-accountability", "verification-routine"],
+      "boundaries": [
+        { "excluded": "Checking facts and numbers", "handledIn": "repeatable-output-check" },
+        { "excluded": "Writing team rules for decisions about people", "handledIn": "team-ground-rules" },
+        { "excluded": "Using AI in hiring or performance decisions", "notCoveredBecause": "Rules depend on local law and organisation policy; the course covers the swap test and a person-decides rule only." }
+      ],
+      "specStatus": "outline"
+    },
+    {
+      "lessonId": "draft-and-edit-writing",
+      "order": 10,
+      "moduleId": "m3-apply-to-work",
+      "title": "Draft and edit everyday business writing in your own voice",
+      "topic": { "topicId": "everyday-business-writing", "statement": "Use an assistant to draft, rewrite and shorten emails and short documents for a named reader and tone, then edit the result into your own voice." },
+      "kind": "hands-on",
+      "trendPolicy": "adaptive",
+      "outcomeIds": ["o2-prompt-results"],
+      "targetMinutes": 6.5,
+      "prerequisites": ["improve-with-follow-ups", "repeatable-output-check", "keep-sensitive-data-out"],
+      "teaches": ["audience-brief", "draft-then-edit"],
+      "assumes": ["three-part-request", "follow-up-prompt", "verification-routine", "data-sensitivity-levels"],
+      "boundaries": [
+        { "excluded": "Summarising long text", "handledIn": "summarise-long-text" },
+        { "excluded": "Rights and disclosure for published content", "handledIn": "rights-and-disclosure" },
+        { "excluded": "Saving a good writing prompt for reuse", "handledIn": "reusable-prompt-templates" }
+      ],
+      "specStatus": "outline"
+    },
+    {
+      "lessonId": "summarise-long-text",
+      "order": 11,
+      "moduleId": "m3-apply-to-work",
+      "title": "Turn long text and meeting notes into a short, checkable summary",
+      "topic": { "topicId": "summaries-and-meeting-notes", "statement": "Ask for a short, structured summary of a long document, email thread or set of meeting notes for a named reader, with decisions, next steps and pointers back to the source." },
+      "kind": "hands-on",
+      "trendPolicy": "adaptive",
+      "outcomeIds": ["o2-prompt-results"],
+      "targetMinutes": 6.5,
+      "prerequisites": ["improve-with-follow-ups", "repeatable-output-check", "keep-sensitive-data-out"],
+      "teaches": ["structured-summary", "source-pointers"],
+      "assumes": ["three-part-request", "verification-routine", "data-sensitivity-levels", "placeholders"],
+      "boundaries": [
+        { "excluded": "Answering questions from your document collection over time", "handledIn": "answer-from-your-documents" },
+        { "excluded": "Writing the follow-up email", "handledIn": "draft-and-edit-writing" },
+        { "excluded": "Producing meeting summaries automatically", "handledIn": "no-code-automation" }
+      ],
+      "specStatus": "outline"
+    },
+    {
+      "lessonId": "analyse-spreadsheet-data",
+      "order": 12,
+      "moduleId": "m3-apply-to-work",
+      "title": "Analyse spreadsheet data in plain language, then test the numbers",
+      "topic": { "topicId": "spreadsheet-analysis-no-code", "statement": "Describe a spreadsheet task in plain words, get a ready-to-paste formula or a short analysis of a small table, and test the result on rows whose answers you already know." },
+      "kind": "hands-on",
+      "trendPolicy": "adaptive",
+      "outcomeIds": ["o2-prompt-results"],
+      "targetMinutes": 7,
+      "prerequisites": ["improve-with-follow-ups", "repeatable-output-check", "keep-sensitive-data-out"],
+      "teaches": ["plain-language-formula", "number-spot-check"],
+      "assumes": ["verification-routine", "data-sensitivity-levels", "placeholders"],
+      "boundaries": [
+        { "excluded": "Reports that update on their own", "handledIn": "no-code-automation" },
+        { "excluded": "Macros, scripts and complex models", "handledIn": "when-a-developer-is-needed" }
+      ],
+      "specStatus": "outline"
+    },
+    {
+      "lessonId": "plan-and-compare-options",
+      "order": 13,
+      "moduleId": "m3-apply-to-work",
+      "title": "Plan and compare options with an AI assistant",
+      "topic": { "topicId": "planning-and-option-comparison", "statement": "Use an assistant to generate options, outline a plan, compare choices against your own criteria and list what could go wrong, while you make and own the decision." },
+      "kind": "hands-on",
+      "trendPolicy": "adaptive",
+      "outcomeIds": ["o2-prompt-results"],
+      "targetMinutes": 6,
+      "prerequisites": ["improve-with-follow-ups", "repeatable-output-check", "spot-unfair-patterns"],
+      "teaches": ["option-comparison", "pre-mortem"],
+      "assumes": ["follow-up-prompt", "verification-routine", "human-review"],
+      "boundaries": [
+        { "excluded": "Choosing which AI use cases to pursue", "handledIn": "rank-your-use-cases" },
+        { "excluded": "Decisions that affect people", "handledIn": "spot-unfair-patterns" }
+      ],
+      "specStatus": "outline"
+    },
+    {
+      "lessonId": "find-tasks-that-suit-ai",
+      "order": 14,
+      "moduleId": "m3-apply-to-work",
+      "title": "Find the tasks in your role that suit AI",
+      "topic": { "topicId": "ai-task-fit", "statement": "List the tasks in your own week and test each with a simple fit check (repeatable, text-based, checkable, low stakes) to see which are worth trying with AI." },
+      "kind": "judgement",
+      "trendPolicy": "adaptive",
+      "outcomeIds": ["o5-pick-use-cases"],
+      "targetMinutes": 6,
+      "prerequisites": ["why-fluent-answers-go-wrong", "keep-sensitive-data-out"],
+      "teaches": ["task-inventory", "ai-fit-check"],
+      "assumes": ["hallucination", "data-sensitivity-levels"],
+      "boundaries": [
+        { "excluded": "Estimating value and effort and ranking tasks", "handledIn": "rank-your-use-cases" },
+        { "excluded": "Running a trial of a chosen task", "handledIn": "plan-a-team-pilot" }
+      ],
+      "specStatus": "outline"
+    },
+    {
+      "lessonId": "rank-your-use-cases",
+      "order": 15,
+      "moduleId": "m3-apply-to-work",
+      "title": "Rank your use cases by value, effort and risk",
+      "topic": { "topicId": "use-case-ranking", "statement": "Estimate what a task costs today, what AI could change and what it takes to set up and check, then rank candidate use cases by value, effort and risk." },
+      "kind": "judgement",
+      "trendPolicy": "adaptive",
+      "outcomeIds": ["o5-pick-use-cases"],
+      "targetMinutes": 7,
+      "prerequisites": ["find-tasks-that-suit-ai"],
+      "teaches": ["baseline", "value-effort-risk-score"],
+      "assumes": ["task-inventory", "ai-fit-check"],
+      "boundaries": [
+        { "excluded": "Measuring real results after a trial", "handledIn": "measure-pilot-results" },
+        { "excluded": "Building a budget case for finance", "notCoveredBecause": "Finance rules differ by organisation; the course stops at a ranked shortlist and a measured pilot." }
+      ],
+      "specStatus": "outline"
+    },
+    {
+      "lessonId": "reusable-prompt-templates",
+      "order": 16,
+      "moduleId": "m4-beyond-prompts",
+      "title": "Save a good prompt as a reusable template",
+      "topic": { "topicId": "prompt-templates", "statement": "Turn a prompt that worked into a fill-in-the-blank template, test it on a few cases and keep it in a small shared library." },
+      "kind": "hands-on",
+      "trendPolicy": "adaptive",
+      "outcomeIds": ["o6-go-beyond-prompts"],
+      "targetMinutes": 6,
+      "prerequisites": ["improve-with-follow-ups"],
+      "teaches": ["prompt-template", "prompt-library"],
+      "assumes": ["three-part-request", "example-in-prompt", "follow-up-prompt", "variable-output"],
+      "boundaries": [
+        { "excluded": "Standing instructions and files inside a custom assistant", "handledIn": "custom-assistants" },
+        { "excluded": "Running a template automatically on a schedule", "handledIn": "no-code-automation" }
+      ],
+      "specStatus": "outline"
+    },
+    {
+      "lessonId": "custom-assistants",
+      "order": 17,
+      "moduleId": "m4-beyond-prompts",
+      "title": "Set up a custom assistant with standing instructions",
+      "topic": { "topicId": "custom-assistant-setup", "statement": "Write standing instructions once so an assistant behaves the same way for a recurring job, and test it on realistic cases before you share it." },
+      "kind": "hands-on",
+      "trendPolicy": "adaptive",
+      "outcomeIds": ["o6-go-beyond-prompts"],
+      "targetMinutes": 6.5,
+      "prerequisites": ["reusable-prompt-templates", "keep-sensitive-data-out"],
+      "teaches": ["custom-assistant", "assistant-test-cases"],
+      "assumes": ["prompt-template", "approved-tool", "variable-output"],
+      "boundaries": [
+        { "excluded": "Giving the assistant your own documents", "handledIn": "answer-from-your-documents" },
+        { "excluded": "Letting an assistant act in other apps", "handledIn": "ai-agents" },
+        { "excluded": "Rules for sharing assistants across a team", "handledIn": "team-ground-rules" }
+      ],
+      "specStatus": "outline"
+    },
+    {
+      "lessonId": "answer-from-your-documents",
+      "order": 18,
+      "moduleId": "m4-beyond-prompts",
+      "title": "Answer from your own documents, with sources you can check",
+      "topic": { "topicId": "document-based-answers", "statement": "Have an assistant answer from your own documents instead of its general memory: how document-based answering works, how to set it up, who may see which documents through it, hidden instructions inside documents that it may obey, and how to check each answer against the source." },
+      "kind": "hands-on",
+      "trendPolicy": "adaptive",
+      "outcomeIds": ["o6-go-beyond-prompts"],
+      "targetMinutes": 7,
+      "prerequisites": ["summarise-long-text", "custom-assistants"],
+      "teaches": ["document-grounding", "document-set-hygiene", "document-permissions", "prompt-injection"],
+      "assumes": ["source-pointers", "custom-assistant", "context-window", "data-sensitivity-levels", "large-language-model"],
+      "boundaries": [
+        { "excluded": "Connecting assistants to company databases and systems", "handledIn": "when-a-developer-is-needed" },
+        { "excluded": "Summarising a single long document", "handledIn": "summarise-long-text" },
+        { "excluded": "Choosing a vendor for document tools", "handledIn": "compare-tools-and-vendors" },
+        { "excluded": "What an agent may do after reading text with hidden instructions", "handledIn": "ai-agents" },
+        { "excluded": "Setting access rules inside a particular document platform", "notCoveredBecause": "Settings differ by tool and organisation; learners ask the document owner or IT who can open each folder." }
+      ],
+      "specStatus": "outline"
+    },
+    {
+      "lessonId": "no-code-automation",
+      "order": 19,
+      "moduleId": "m4-beyond-prompts",
+      "title": "Automate a repeat task with no-code tools",
+      "topic": { "topicId": "workflow-automation-no-code", "statement": "Design a repeat task as a trigger, an AI step and an action using no-code tools; before it goes live, test it with sample data, give it only the access it needs and add a person's approval for anything that leaves the team." },
+      "kind": "hands-on",
+      "trendPolicy": "adaptive",
+      "outcomeIds": ["o6-go-beyond-prompts"],
+      "targetMinutes": 7,
+      "prerequisites": ["reusable-prompt-templates", "keep-sensitive-data-out", "repeatable-output-check"],
+      "teaches": ["no-code-automation", "automation-test-run", "least-access", "human-approval-step"],
+      "assumes": ["prompt-template", "approved-tool", "human-accountability", "data-sensitivity-levels", "placeholders", "variable-output"],
+      "boundaries": [
+        { "excluded": "AI that chooses its own steps, including what it may do on its own and where a person approves", "handledIn": "ai-agents" },
+        { "excluded": "Connections that need code or an IT security review", "handledIn": "when-a-developer-is-needed" },
+        { "excluded": "Hidden instructions inside the documents or messages an AI step reads", "handledIn": "answer-from-your-documents" },
+        { "excluded": "Testing a custom assistant's standing instructions on realistic cases", "handledIn": "custom-assistants" }
+      ],
+      "specStatus": "outline"
+    },
+    {
+      "lessonId": "ai-agents",
+      "order": 20,
+      "moduleId": "m4-beyond-prompts",
+      "title": "AI agents: what they do and where to keep a person in the loop",
+      "topic": { "topicId": "agent-concept-and-risks", "statement": "What an AI agent is (a system that plans and takes several steps with tools to reach a goal), how it differs from an assistant and a fixed workflow, what it is allowed to do on its own and which actions wait for a person's approval." },
+      "kind": "concept",
+      "trendPolicy": "adaptive",
+      "outcomeIds": ["o6-go-beyond-prompts"],
+      "targetMinutes": 6.5,
+      "prerequisites": ["no-code-automation", "answer-from-your-documents"],
+      "teaches": ["ai-agent", "agent-permissions", "agent-approval-points"],
+      "assumes": ["no-code-automation", "human-approval-step", "large-language-model", "least-access", "prompt-injection"],
+      "boundaries": [
+        { "excluded": "Building or configuring an agent", "handledIn": "when-a-developer-is-needed" },
+        { "excluded": "Fixed no-code workflows, including their test run, least access and approval step", "handledIn": "no-code-automation" },
+        { "excluded": "How hidden instructions inside documents work and how to spot them", "handledIn": "answer-from-your-documents" }
+      ],
+      "specStatus": "outline"
+    },
+    {
+      "lessonId": "when-a-developer-is-needed",
+      "order": 21,
+      "moduleId": "m4-beyond-prompts",
+      "title": "When a task needs a developer",
+      "topic": { "topicId": "developer-handoff", "statement": "Recognise the signs that a task is beyond no-code tools, and brief a developer or IT colleague so they can build it safely." },
+      "kind": "judgement",
+      "trendPolicy": "adaptive",
+      "outcomeIds": ["o6-go-beyond-prompts"],
+      "targetMinutes": 6,
+      "prerequisites": ["no-code-automation", "ai-agents"],
+      "teaches": ["developer-trigger-signs", "developer-brief"],
+      "assumes": ["no-code-automation", "ai-agent", "data-sensitivity-levels"],
+      "boundaries": [
+        { "excluded": "Writing or reviewing code", "notCoveredBecause": "The course does not ask learners to write or read code; a developer does this." },
+        { "excluded": "Choosing a vendor or platform", "handledIn": "compare-tools-and-vendors" }
+      ],
+      "specStatus": "outline"
+    },
+    {
+      "lessonId": "plan-a-team-pilot",
+      "order": 22,
+      "moduleId": "m5-lead-and-plan",
+      "title": "Plan a small team pilot",
+      "topic": { "topicId": "team-pilot-design", "statement": "Plan a small, time-boxed team trial of one use case: scope, people, duration, success criteria set in advance and a stop-or-go rule." },
+      "kind": "hands-on",
+      "trendPolicy": "adaptive",
+      "outcomeIds": ["o7-lead-pilot"],
+      "targetMinutes": 7,
+      "prerequisites": ["rank-your-use-cases", "when-a-developer-is-needed"],
+      "teaches": ["pilot", "success-criteria"],
+      "assumes": ["value-effort-risk-score", "developer-trigger-signs"],
+      "boundaries": [
+        { "excluded": "Measuring pilot results", "handledIn": "measure-pilot-results" },
+        { "excluded": "Agreeing team rules", "handledIn": "team-ground-rules" },
+        { "excluded": "Choosing the use case", "handledIn": "rank-your-use-cases" }
+      ],
+      "specStatus": "outline"
+    },
+    {
+      "lessonId": "team-ground-rules",
+      "order": 23,
+      "moduleId": "m5-lead-and-plan",
+      "title": "Agree team ground rules and build skills",
+      "topic": { "topicId": "team-ground-rules-and-skills", "statement": "Run the first team conversation about AI: share why, agree one page of ground rules, answer worries openly and plan how people build skills." },
+      "kind": "hands-on",
+      "trendPolicy": "adaptive",
+      "outcomeIds": ["o7-lead-pilot", "o4-protect-data"],
+      "targetMinutes": 6.5,
+      "prerequisites": ["rights-and-disclosure", "spot-unfair-patterns", "plan-a-team-pilot"],
+      "teaches": ["team-ground-rules", "ai-literacy"],
+      "assumes": ["data-sensitivity-levels", "output-rights", "ai-disclosure", "human-review", "pilot"],
+      "boundaries": [
+        { "excluded": "Measuring results", "handledIn": "measure-pilot-results" },
+        { "excluded": "Legal advice on regulations", "notCoveredBecause": "The course names where rules come from, not legal advice; ask your legal or compliance team." },
+        { "excluded": "Formal training programmes for large organisations", "notCoveredBecause": "Programme design is an HR and learning topic; this lesson covers a team-level plan only." }
+      ],
+      "specStatus": "outline"
+    },
+    {
+      "lessonId": "measure-pilot-results",
+      "order": 24,
+      "moduleId": "m5-lead-and-plan",
+      "title": "Measure pilot results and decide what happens next",
+      "topic": { "topicId": "pilot-measurement-decision", "statement": "Collect simple before-and-after measures from a pilot, compare them with the baseline and success criteria, and decide whether to scale, adjust or stop." },
+      "kind": "judgement",
+      "trendPolicy": "adaptive",
+      "outcomeIds": ["o7-lead-pilot"],
+      "targetMinutes": 6,
+      "prerequisites": ["plan-a-team-pilot"],
+      "teaches": ["pilot-metrics", "scale-adjust-stop"],
+      "assumes": ["baseline", "success-criteria", "pilot"],
+      "boundaries": [
+        { "excluded": "Choosing tools", "handledIn": "compare-tools-and-vendors" },
+        { "excluded": "Business case and finance sign-off", "notCoveredBecause": "Finance rules differ by organisation; the course covers measured pilot evidence only." }
+      ],
+      "specStatus": "outline"
+    },
+    {
+      "lessonId": "compare-tools-and-vendors",
+      "order": 25,
+      "moduleId": "m5-lead-and-plan",
+      "title": "Compare AI tools and vendors with neutral criteria",
+      "topic": { "topicId": "tool-vendor-criteria", "statement": "Compare AI tools and vendors with a neutral checklist: data handling, terms, security, cost, fit with your tasks, support and how you would leave." },
+      "kind": "judgement",
+      "trendPolicy": "adaptive",
+      "outcomeIds": ["o7-lead-pilot"],
+      "targetMinutes": 6.5,
+      "prerequisites": ["keep-sensitive-data-out", "rights-and-disclosure", "plan-a-team-pilot"],
+      "teaches": ["tool-selection-criteria", "vendor-claim"],
+      "assumes": ["approved-tool", "pilot", "success-criteria", "output-rights"],
+      "boundaries": [
+        { "excluded": "Running a pilot with the chosen tool", "handledIn": "plan-a-team-pilot" },
+        { "excluded": "Procurement, legal and security review", "notCoveredBecause": "Specialists in your organisation run these reviews; the course gives questions to bring to them." },
+        { "excluded": "Naming a best tool", "notCoveredBecause": "The course stays tool-neutral; tools change quickly and fit depends on your tasks and rules." }
+      ],
+      "specStatus": "outline"
+    },
+    {
+      "lessonId": "keep-up-without-hype",
+      "order": 26,
+      "moduleId": "m5-lead-and-plan",
+      "title": "Keep up with AI change without the hype",
+      "topic": { "topicId": "keeping-current", "statement": "A light weekly routine and a three-question test for judging new AI claims, features and tools without chasing hype." },
+      "kind": "judgement",
+      "trendPolicy": "adaptive",
+      "outcomeIds": ["o8-action-plan"],
+      "targetMinutes": 6,
+      "prerequisites": ["compare-tools-and-vendors", "reusable-prompt-templates"],
+      "teaches": ["claim-test", "learning-routine"],
+      "assumes": ["vendor-claim", "prompt-library", "trusted-source"],
+      "boundaries": [
+        { "excluded": "Choosing a tool", "handledIn": "compare-tools-and-vendors" },
+        { "excluded": "Following news about AI breakthroughs", "notCoveredBecause": "The course teaches a filter for claims, not a news feed." }
+      ],
+      "specStatus": "outline"
+    },
+    {
+      "lessonId": "thirty-day-action-plan",
+      "order": 27,
+      "moduleId": "m5-lead-and-plan",
+      "title": "Write your 30-day action plan",
+      "topic": { "topicId": "personal-action-plan", "statement": "Pull your use cases, safeguards and habits into a one-page 30-day plan with a first step, a review date and a way to know it worked." },
+      "kind": "wrap-up",
+      "trendPolicy": "adaptive",
+      "outcomeIds": ["o8-action-plan"],
+      "targetMinutes": 6,
+      "prerequisites": ["rank-your-use-cases", "team-ground-rules", "keep-up-without-hype"],
+      "teaches": ["action-plan"],
+      "assumes": ["value-effort-risk-score", "team-ground-rules", "learning-routine", "verification-routine", "data-sensitivity-levels"],
+      "boundaries": [
+        { "excluded": "Planning a team rollout", "handledIn": "plan-a-team-pilot" },
+        { "excluded": "Further study paths and certificates", "notCoveredBecause": "The plan includes one learning habit; choosing courses or certificates is outside the scope." }
+      ],
+      "specStatus": "outline"
+    }
+  ],
+  "trend": {
+    "status": "pending-inputs",
+    "pendingInputs": [
+      "A YouTube Data API v3 key supplied as the YOUTUBE_API_KEY environment variable (never in chat)",
+      "Optional: owner-provided Instagram or Facebook post links or exports (limited samples)"
+    ],
+    "revisions": []
+  }
+}
