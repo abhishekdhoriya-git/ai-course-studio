@@ -1,0 +1,15 @@
+{
+  "schema": "edit-input.v1",
+  "inputId": "sample-agents-intro",
+  "title": "Agents intro (illustrative sample)",
+  "language": "en",
+  "origin": "illustrative-sample",
+  "presenter": { "mode": "placeholder", "label": "Placeholder presenter - not a real person" },
+  "narration": { "wavPath": "sample-agents-intro.narration.wav", "wordsPath": "sample-agents-intro.words.json" },
+  "music": { "wavPath": "sample-agents-intro.music.wav" },
+  "beats": [
+    { "beatId": "hook", "role": "hook", "lowerThird": { "title": "Sample presenter", "subtitle": "Illustrative sample" } },
+    { "beatId": "what-is-an-agent", "role": "statement", "headline": "What is an **agent**?", "lines": ["A model", "that can call tools"] },
+    { "beatId": "outro", "role": "outro", "headline": "Let's **get started**", "subtitle": "Course 1 - Agents" }
+  ]
+}

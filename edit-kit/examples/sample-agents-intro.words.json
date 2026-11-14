@@ -1,0 +1,36 @@
+{
+  "schema": "caption-words.v1",
+  "language": "en",
+  "durationMs": 9200,
+  "words": [
+    { "text": "Welcome", "startMs": 200, "endMs": 560 },
+    { "text": "to", "startMs": 600, "endMs": 740 },
+    { "text": "the", "startMs": 780, "endMs": 900 },
+    { "text": "agents", "startMs": 940, "endMs": 1360 },
+    { "text": "course.", "startMs": 1400, "endMs": 1900 },
+    { "text": "Today", "startMs": 2300, "endMs": 2620 },
+    { "text": "we", "startMs": 2660, "endMs": 2800 },
+    { "text": "build", "startMs": 2840, "endMs": 3160 },
+    { "text": "one", "startMs": 3200, "endMs": 3380 },
+    { "text": "from", "startMs": 3420, "endMs": 3640 },
+    { "text": "scratch.", "startMs": 3680, "endMs": 4200 },
+    { "text": "An", "startMs": 4700, "endMs": 4860 },
+    { "text": "agent", "startMs": 4900, "endMs": 5300 },
+    { "text": "is", "startMs": 5340, "endMs": 5460 },
+    { "text": "a", "startMs": 5500, "endMs": 5580 },
+    { "text": "model", "startMs": 5620, "endMs": 5980 },
+    { "text": "that", "startMs": 6020, "endMs": 6240 },
+    { "text": "can", "startMs": 6280, "endMs": 6440 },
+    { "text": "call", "startMs": 6480, "endMs": 6760 },
+    { "text": "tools.", "startMs": 6800, "endMs": 7300 },
+    { "text": "Let", "startMs": 7800, "endMs": 8000 },
+    { "text": "us", "startMs": 8040, "endMs": 8160 },
+    { "text": "get", "startMs": 8200, "endMs": 8400 },
+    { "text": "started.", "startMs": 8440, "endMs": 9000 }
+  ],
+  "beats": [
+    { "beatId": "hook", "startMs": 200, "endMs": 4200, "text": "Welcome to the agents course. Today we build one from scratch." },
+    { "beatId": "what-is-an-agent", "startMs": 4700, "endMs": 7300, "text": "An agent is a model that can call tools." },
+    { "beatId": "outro", "startMs": 7800, "endMs": 9000, "text": "Let us get started." }
+  ]
+}

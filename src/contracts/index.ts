@@ -10,3 +10,4 @@ export * from "./registry.js";
 export * from "./render.js";
 export * from "./scene.js";
 export * from "./style.js";
+export * from "./style-v2.js";

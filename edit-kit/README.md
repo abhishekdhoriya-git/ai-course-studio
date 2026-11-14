@@ -1,0 +1,34 @@
+# edit-kit
+
+Reusable Remotion editing kit for the AI Course Studio. It turns a presenter clip (or a clearly labelled placeholder), word-timed narration, a list of beats, optional music and a **style preset** into a polished long-form lesson: a captioned MP4, a clean master without burned-in captions, and SRT/VTT. The same preset (`presets/ref-agents-course/style-spec.json`, contract `style-spec.v2`) applies unchanged to any new lesson. Nothing here publishes or uploads anything; every render waits for the owner's approval.
+
+Self-contained: its own `package.json` and lockfile keep the heavy media dependencies (Remotion 4.0.539, React 19.2, ffmpeg-static, a headless Chrome that Remotion downloads on first render) out of the root manifest. It imports the plumbing contracts from `../src/contracts`.
+
+```powershell
+cd edit-kit
+npm install                  # the root also needs `npm ci` (contracts, zod)
+npm run check                # typecheck + all tests, including one real render smoke test (about 1 minute)
+npm run kit -- --help        # list commands
+```
+Disk note: `node_modules` is about 650 MB. On a machine where the repository lives in OneDrive, keep it outside the synced tree (for example a directory junction to a local folder) and keep all media under a local folder such as `%LOCALAPPDATA%\ai-course-studio\` (`STUDIO_LOOP1_SCRATCH` overrides it).
+
+## Commands
+| Command | What it does |
+| --- | --- |
+| `plan --input <edit-input.json> --preset <style-spec.json> --out <dir>` | Beats + word timings + preset -> deterministic `job.json` (scene timeline, caption pages, music gain envelope), `captions.srt/.vtt`, `plan-report.json`. |
+| `render --job <job.json> --out <dir> [--range a-b] [--scale n] [--no-clean]` | Remotion render (captions on and clean master), two-pass loudnorm, `render-report.json` and a valid `render-result.v1`. |
+| `check --render <dir> --preset <style-spec.json>` | Measured bands from the preset: loudness, true peak, loudness range, cadence, transitions, caption rules, duration. |
+| `still --job <job.json> --frame n --out png` / `still --sample` | One frame for quick visual checks. |
+| `analyze <video> --out <dir> [--start s --end e]` | Reference/render measurements (shots, transitions, classes, loudness, speech, music, palette, layout, motion, captions). |
+| `preset check <file>` / `preset tokens <file> --canvas WxH@fps` | Validate a preset and its traceability; show resolved pixel/frame tokens. |
+| `tts`, `music` | Placeholder narration (local Windows SAPI voice, with word timings) and a procedural music bed. |
+| `pair make|reveal` | Blind A/B contact sheets of a reference moment against our render, key kept apart (gauntlet tooling). |
+| `demo` | Demo job exercising every graphic component. |
+
+The editing skill that tells an agent how to use all of this is `../.github/skills/studio-edit/SKILL.md`. Build notes per component are in `docs/notes/`, the reference measurements in `docs/reference-measurements.md`, licences in `ASSETS.md`.
+
+## Layout
+`src/analyze` (measurement), `src/preset` (load/resolve tokens), `src/catalog` (component props), `src/core` (timeline mapping, captions, ducking, job schema), `src/plan` (planner), `src/remotion` (composition, components, registry), `src/render` (bundle, render, loudnorm finalize), `src/check`, `src/pairs`, `src/tools`, `tests`.
+
+## Status and limits
+Built: explainer scenes (title, statement lines, numbered cards, lower third), placeholder presenter and picture-in-picture bubble, captions, music ducking, planner, checks. Not built: node diagram (renders a fallback card), screen-demo and chart/stat scenes, real presenter footage (the clip path exists but has only been exercised with synthetic input), short-form (the contracts still reject portrait canvases on purpose).
