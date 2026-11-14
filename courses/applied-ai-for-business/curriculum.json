@@ -183,7 +183,7 @@
             "evidenceIds": ["ev-arxiv-ji-hallucination-nlg-survey-2022"]
           },
           {
-            "need": "A current, dated example of AI features built into everyday work software, to keep the hook example fresh (a trend input, not a source of fact).",
+            "need": "Optional and pending: a current, dated example of AI features in everyday work software to refresh the hook after trend research runs; a trend input, not a source of fact. The scenario as written is enough to script the lesson without it.",
             "kind": "trend",
             "evidenceIds": []
           }
