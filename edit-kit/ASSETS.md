@@ -11,5 +11,9 @@ row when something new is added. Media never goes into the repository (scratch l
 | Remotion 4.0.539 (`remotion`, `@remotion/*`) | Rendering the lesson video | npm | Remotion License: Free License for individuals and companies up to 3 people, otherwise a company license. Eligibility is for the owner to decide | Dependency, not redistributed |
 | ffmpeg-static 5.3.0 | Local ffmpeg 6.1.1 binary (gyan.dev essentials build) for probing, transcoding, analysis | npm | GPL-licensed ffmpeg build (v3) | Used only as a local tool, not redistributed |
 | ffprobe-static 3.1.0 | Local ffprobe 4.0.2 binary | npm | Package MIT; the bundled binary is an FFmpeg build under FFmpeg's own licence | Used only as a local tool, not redistributed |
+| Inter (`@fontsource/inter` 5.3.0) | Headline and body type, weights 400-700, bundled into the render | npm | SIL Open Font License 1.1 | Usable; no network at render time |
+| Caveat (`@fontsource/caveat` 5.3.0) | Script accents, weights 500 and 700 | npm | SIL Open Font License 1.1 | Usable; no network at render time |
+| JetBrains Mono (`@fontsource/jetbrains-mono` 5.3.0) | Labels and code, weights 400 and 500 | npm | SIL Open Font License 1.1 | Usable; no network at render time |
+| lucide-react 1.70.0 | Icons inside the Remotion components | npm | ISC | Usable |
 
 The owner's reference video is a local file analysed in place; it and its frames are never copied into the repository.
