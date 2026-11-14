@@ -5,7 +5,7 @@ import path from "node:path";
 import { describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
 import { BEATS, buildLesson, checkLesson, type LessonFinding, type SegmentClasses } from "../src/lesson/lesson.js";
-import { countSyllables, findBannedWords, findHygieneProblems, measureText, splitSentences, tokenizeWords, BANNED_WORDS } from "../src/lesson/spoken.js";
+import { countSyllables, findBannedWords, findHygieneProblems, measureText, splitSentences, tokenizeWords, BANNED_WORDS, MENTAL_VERB_WORDS } from "../src/lesson/spoken.js";
 
 const courseDir = fileURLToPath(new URL("../courses/applied-ai-for-business/", import.meta.url));
 const lessonDir = path.join(courseDir, "lessons", "01-ai-ml-genai-in-plain-language");
@@ -53,7 +53,7 @@ describe("spoken text measures", () => {
   it("bans hype whole words only", () => {
     assert.deepEqual(findBannedWords("It just works.", BANNED_WORDS), ["just"]);
     assert.deepEqual(findBannedWords("Justice and unlocked doors.", BANNED_WORDS), []);
-    assert.deepEqual(findBannedWords("It thinks and knows.", BANNED_WORDS), ["thinks", "knows"]);
+    assert.deepEqual(findBannedWords("It thinks and knows.", MENTAL_VERB_WORDS), ["thinks", "knows"]);
   });
 });
 

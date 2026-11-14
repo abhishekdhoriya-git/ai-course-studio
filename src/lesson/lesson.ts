@@ -10,6 +10,7 @@ import { loadEvidenceBundles } from "../curriculum/evidence-index.js";
 import {
   BANNED_CLAIM_WORDS,
   BANNED_WORDS,
+  MENTAL_VERB_WORDS,
   SPOKEN_WORDS_PER_MINUTE,
   SPOKEN_WORDS_PER_SECOND,
   findBannedWords,
@@ -200,14 +201,20 @@ export function buildLesson(lessonDir: string): { changed: string[] } {
   return { changed };
 }
 
-function checkHandout(text: string, claimIds: ReadonlySet<string>, add: (severity: "error" | "warning", code: string, message: string) => void): { words: number; grade: number } {
-  const measures = measureText(text.replace(/\[c-\d+\]/g, " "));
-  if (measures.words > MAX_HANDOUT_WORDS) add("error", "handout-length", `summary.md has ${measures.words} words; the handout limit is ${MAX_HANDOUT_WORDS} (6.5)`);
+function checkMaterial(
+  file: string,
+  text: string,
+  claimIds: ReadonlySet<string>,
+  add: (severity: "error" | "warning", code: string, message: string) => void,
+  maxWords: number | undefined,
+): { words: number; grade: number } {
+  const measures = measureText(text.replace(/\[c-\d+\]/g, " ").replace(/\]\(\S*?\)/g, "]").replace(/\bhttps?:\/\/\S+/g, " "));
+  if (maxWords !== undefined && measures.words > maxWords) add("error", "handout-length", `${file} has ${measures.words} words; the limit is ${maxWords} (6.5)`);
   for (const match of text.matchAll(/\[(c-[a-z0-9._-]+)\]/gi)) {
     const id = match[1] ?? "";
-    if (!claimIds.has(id)) add("error", "handout-claim-id", `summary.md cites [${id}], which is not a claim in lesson-package.json (G3)`);
+    if (!claimIds.has(id)) add("error", "handout-claim-id", `${file} cites [${id}], which is not a claim in lesson-package.json (G3)`);
   }
-  if (measures.fleschKincaidGrade > MAX_FLESCH_KINCAID_GRADE) add("error", "handout-reading-level", `summary.md is grade ${measures.fleschKincaidGrade}; the limit is ${MAX_FLESCH_KINCAID_GRADE} (8.2)`);
+  if (measures.fleschKincaidGrade > MAX_FLESCH_KINCAID_GRADE) add("error", "handout-reading-level", `${file} is grade ${measures.fleschKincaidGrade}; the limit is ${MAX_FLESCH_KINCAID_GRADE} (8.2)`);
   return { words: measures.words, grade: measures.fleschKincaidGrade };
 }
 
@@ -343,6 +350,8 @@ export function checkLesson(options: LessonCheckOptions): LessonCheckResult {
     for (const problem of hygiene) add("error", `hygiene-${problem.code}`, `segment ${segment.segmentId}: ${problem.message} ("${problem.excerpt}")`);
     const banned = findBannedWords(segment.narration, BANNED_WORDS);
     if (banned.length > 0) add("error", "banned-words", `segment ${segment.segmentId} uses banned wording: ${banned.join(", ")} (4.3, G6)`);
+    const mental = findBannedWords(segment.narration, MENTAL_VERB_WORDS);
+    if (mental.length > 0) add("warning", "mental-verbs", `segment ${segment.segmentId} uses ${mental.join(", ")}: banned when the subject is AI (4.3); a person checks the subject`);
     const longest = measureText(segment.narration).longestSentenceWords;
     if (longest > MAX_SENTENCE_WORDS) add("error", "sentence-length", `segment ${segment.segmentId} has a sentence of ${longest} words; the limit is ${MAX_SENTENCE_WORDS} (4.2)`);
   }
@@ -390,9 +399,11 @@ export function checkLesson(options: LessonCheckOptions): LessonCheckResult {
       const material = pkg.supportingMaterials.find((candidate) => candidate.materialId === meta.materialId);
       if (!material) add("error", "material", `supportingMaterials lacks ${meta.materialId} (${meta.file}); run build-lesson`);
       else if (existsSync(file) && material.artifactId !== fileHash(readText(file))) add("error", "material", `${meta.materialId} artifactId does not match the SHA-256 of ${meta.file}; run build-lesson`);
+      if (existsSync(file)) {
+        const measured = checkMaterial(meta.file, readText(file), claimIds, add, kind === "summary" ? MAX_HANDOUT_WORDS : undefined);
+        if (kind === "summary") handout = measured;
+      }
     }
-    const summaryPath = path.join(lessonDir, MATERIAL_FILES.summary.file);
-    if (existsSync(summaryPath)) handout = checkHandout(readText(summaryPath), claimIds, add);
   }
 
   return {

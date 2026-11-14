@@ -159,11 +159,10 @@ export const BANNED_WORDS: readonly string[] = [
   "easily",
   "obviously",
   "left behind",
-  "thinks",
-  "knows",
-  "understands",
-  "wants",
 ];
+
+/** Guidelines 4.3 bans mental verbs for AI only, so these are reviewed by a person rather than failed by the check. */
+export const MENTAL_VERB_WORDS: readonly string[] = ["thinks", "knows", "understands", "wants"];
 
 /** Guidelines 7.7: wording banned on claims. */
 export const BANNED_CLAIM_WORDS: readonly string[] = ["studies show", "always", "never", "proven"];
