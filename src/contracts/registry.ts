@@ -10,6 +10,7 @@ import { PRESENTER_PROFILE_VERSION, PresenterProfileSchema } from "./presenter.j
 import { RENDER_PLAN_VERSION, RENDER_RESULT_VERSION, RenderPlanSchema, RenderResultSchema } from "./render.js";
 import { SCENE_TIMELINE_VERSION, SceneTimelineSchema } from "./scene.js";
 import { STYLE_SPEC_VERSION, StyleSpecSchema } from "./style.js";
+import { STYLE_SPEC_V2_VERSION, StyleSpecV2Schema } from "./style-v2.js";
 
 /**
  * Every versioned contract in one place. A contract is identified by name and by the literal
@@ -23,6 +24,7 @@ export const CONTRACTS = {
   "lesson-package": { version: LESSON_PACKAGE_VERSION, schema: LessonPackageSchema },
   "presenter-profile": { version: PRESENTER_PROFILE_VERSION, schema: PresenterProfileSchema },
   "style-spec": { version: STYLE_SPEC_VERSION, schema: StyleSpecSchema },
+  "style-spec-v2": { version: STYLE_SPEC_V2_VERSION, schema: StyleSpecV2Schema },
   "scene-timeline": { version: SCENE_TIMELINE_VERSION, schema: SceneTimelineSchema },
   "artifact-record": { version: ARTIFACT_RECORD_VERSION, schema: ArtifactRecordSchema },
   "render-plan": { version: RENDER_PLAN_VERSION, schema: RenderPlanSchema },
