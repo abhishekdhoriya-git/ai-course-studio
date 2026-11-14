@@ -66,8 +66,9 @@ export function CardsRow({ heading, pill, avoidCorner, cards }: CardsRowProps) {
             ? card.boxShadow
             : [
                 card.boxShadow,
-                `0 ${(18 * look.unit * lit).toFixed(1)}px ${(44 * look.unit * lit).toFixed(1)}px ${(-8 * look.unit * lit).toFixed(1)}px ${rgba(color.ink, 0.16 * lit)}`,
-                `0 0 ${(40 * look.unit * lit).toFixed(1)}px ${(2 * look.unit * lit).toFixed(1)}px ${rgba(color.accent, 0.24 * lit)}`,
+                `0 ${(26 * look.unit * lit).toFixed(1)}px ${(60 * look.unit * lit).toFixed(1)}px ${(-10 * look.unit * lit).toFixed(1)}px ${rgba(color.ink, 0.2 * lit)}`,
+                `0 0 ${(70 * look.unit * lit).toFixed(1)}px ${(6 * look.unit * lit).toFixed(1)}px ${rgba(color.accent, 0.36 * lit)}`,
+                `0 0 0 ${(3 * look.unit * lit).toFixed(1)}px ${rgba(color.accent, 0.5 * lit)}`,
               ].join(", ");
         return (
           <div
@@ -80,6 +81,9 @@ export function CardsRow({ heading, pill, avoidCorner, cards }: CardsRowProps) {
               height: rect.h,
               boxSizing: "border-box",
               padding: layout.pad,
+              display: "flex",
+              flexDirection: "column",
+              justifyContent: item.index === undefined ? "center" : "space-between",
               background: "#ffffff",
               borderRadius: card.radius,
               boxShadow: shadow,
@@ -89,7 +93,8 @@ export function CardsRow({ heading, pill, avoidCorner, cards }: CardsRowProps) {
               ...(look.blur > 0 ? { filter: `blur(${look.blur.toFixed(2)}px)` } : {}),
             }}
           >
-            {item.index === undefined ? null : <div style={{ ...crispText, fontSize: layout.indexFont, lineHeight: 1, fontWeight: 700, letterSpacing: "-0.03em", color: color.accent, marginBottom: layout.indexGap }}>{item.index}</div>}
+            {item.index === undefined ? null : <div style={{ ...crispText, fontSize: layout.indexFont, lineHeight: 1, fontWeight: 700, letterSpacing: "-0.03em", color: color.accent }}>{item.index}</div>}
+            <div>
             <div style={{ display: "flex", alignItems: "flex-start", gap: layout.chipGap }}>
               {item.icon === undefined || layout.chip === 0 ? null : (
                 <div style={{ flex: "none", width: layout.chip, height: layout.chip, borderRadius: Math.round(layout.chip * 0.3), background: rgba(color.accent, 0.1), display: "flex", alignItems: "center", justifyContent: "center" }}>
@@ -101,6 +106,7 @@ export function CardsRow({ heading, pill, avoidCorner, cards }: CardsRowProps) {
             {item.body === undefined ? null : (
               <div style={{ ...crispText, marginTop: layout.bodyGap, fontFamily: font.body.cssFamily, fontSize: layout.bodyFont, lineHeight: 1.42, fontWeight: 500, color: rgba(color.ink, 0.58), textWrap: "pretty", ...rise(reveal(timeline.bodyStarts[index] ?? 0, timeline.crossfade), headline.fontSize * 0.12) }}>{item.body}</div>
             )}
+            </div>
           </div>
         );
       })}

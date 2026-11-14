@@ -100,14 +100,12 @@ export function cardsTimeline(count: number, durationFrames: number | undefined,
   const cardStarts = revealStarts(count, durationFrames, motion, { first, last: settled === undefined ? undefined : Math.round(settled * 0.3) });
   const lastStart = cardStarts[cardStarts.length - 1] ?? 0;
   const focus = settled === undefined ? [] : focusSchedule(count, lastStart + enterFrames + motion.staggerFrames, settled, crossfade);
-  const bodyStarts = cardStarts.map((start, card) => {
-    const slot = focus[card];
-    return slot === undefined ? start + enterFrames : slot.inStart + Math.round(crossfade * 0.3);
-  });
+  // Bodies arrive with their card (a card with an empty lower half read as unfinished); the spotlight then does the emphasis.
+  const bodyStarts = cardStarts.map((start) => start + Math.round(enterFrames * 0.8));
   return { cardStarts, enterFrames, bodyStarts, focus, crossfade };
 }
 
-export const SPOTLIGHT = { lift: 0.04, liftPx: 6, dimOpacity: 0.6, blurPx: 1.5, referenceWidth: 1920 } as const;
+export const SPOTLIGHT = { lift: 0.1, liftPx: 14, dimOpacity: 0.42, blurPx: 2.6, referenceWidth: 1920 } as const;
 
 export interface CardLook {
   scale: number;

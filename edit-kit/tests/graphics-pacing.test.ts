@@ -83,21 +83,21 @@ test("cards timeline: heading, spread entrances, spotlight after the last card l
   ]);
   assert.ok((timeline.focus[0]?.inStart ?? 0) >= lastOf(timeline.cardStarts) + timeline.enterFrames);
   assert.equal((timeline.focus[2]?.outStart ?? 0) + timeline.crossfade, 230 - motion.holdFrames);
-  assert.deepEqual(timeline.bodyStarts, [79, 116, 153]);
+  assert.deepEqual(timeline.bodyStarts, timeline.cardStarts.map((start) => start + Math.round(timeline.enterFrames * 0.8)));
   assert.equal(cardsTimeline(3, 230, motion, false).cardStarts[0], motion.entranceFrames);
 
   const short = cardsTimeline(3, 60, motion, true);
   assert.equal(short.focus.length, 0);
-  assert.deepEqual(short.bodyStarts, short.cardStarts.map((start) => start + short.enterFrames));
+  assert.deepEqual(short.bodyStarts, short.cardStarts.map((start) => start + Math.round(short.enterFrames * 0.8)));
   assert.equal(cardsTimeline(3, undefined, motion, true).focus.length, 0);
 });
 
-test("spotlight look: focused card lifts about 4 %, the others soften within the blur cap, neutral stays untouched", () => {
+test("spotlight look: focused card lifts about 10 %, the others dim and soften within the blur cap, neutral stays untouched", () => {
   const focused = cardLook(1, 1, 1920);
-  assert.ok(near(focused.scale, 1.04) && focused.glow === 1 && focused.opacity === 1 && focused.blur === 0);
+  assert.ok(near(focused.scale, 1.1) && focused.glow === 1 && focused.opacity === 1 && focused.blur === 0);
   const pushed = cardLook(0, 1, 1920);
-  assert.ok(near(pushed.opacity, 0.6) && near(pushed.blur, 1.5) && pushed.scale === 1 && pushed.glow === 0);
-  assert.ok(near(cardLook(0, 1, 1280).blur, 1));
+  assert.ok(near(pushed.opacity, 0.42) && near(pushed.blur, 2.6) && pushed.scale === 1 && pushed.glow === 0);
+  assert.ok(near(cardLook(0, 1, 1280).blur, (2.6 * 1280) / 1920));
   assert.deepEqual(cardLook(0, 0, 1280), { scale: 1, lift: 0, opacity: 1, blur: 0, glow: 0, unit: 1280 / 1920 });
 });
 
