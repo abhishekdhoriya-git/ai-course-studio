@@ -5,6 +5,8 @@ import type { PipCorner } from "../../preset/resolve.js";
 import { resolveAssetSrc, useAssets, useGlobalFrame, useSpeechLevel, useTokens } from "../tokens-context.js";
 
 export const DEFAULT_PLACEHOLDER_LABEL = "PLACEHOLDER PRESENTER - not a real person";
+/** The planner's label for a clip that carries no disclosure of its own; only a different label (an AI disclosure) is drawn over a clip. */
+export const DEFAULT_CLIP_LABEL = "Presenter clip";
 
 const CORNERS: Record<NonNullable<PresenterProps["bubbleCorner"]>, PipCorner> = {
   "top-right": "topRight",
@@ -46,9 +48,40 @@ function usePresenterFrame(props: PresenterProps): { size: Size; style: CSSPrope
   };
 }
 
+/** The small dark label on a presenter: the placeholder notice, or the AI disclosure on a real clip. "Title - subtitle" makes two lines. */
+function LabelPill({ size, label, full }: { size: Size; label: string; full: boolean }) {
+  const { color, font, safe } = useTokens();
+  const [title = label, ...rest] = label.split(" - ");
+  const subtitle = rest.join(" - ");
+  const fontPx = full ? size.h * 0.024 : size.w * 0.048;
+  const pillPosition: CSSProperties = full ? { left: safe.left, top: safe.top } : { left: 0, right: 0, bottom: size.w * 0.05, display: "flex", justifyContent: "center" };
+  return (
+    <div style={{ position: "absolute", ...pillPosition }}>
+      <div
+        style={{
+          maxWidth: full ? "none" : "92%",
+          whiteSpace: full ? "nowrap" : "normal",
+          boxSizing: "border-box",
+          background: "rgba(22, 21, 22, 0.86)",
+          color: color.inkOnDark,
+          borderRadius: fontPx * 1.1,
+          padding: `${fontPx * 0.5}px ${fontPx * 0.95}px`,
+          fontFamily: font.body.cssFamily,
+          fontSize: fontPx,
+          lineHeight: 1.25,
+          textAlign: full ? "left" : "center",
+        }}
+      >
+        <div style={{ fontWeight: 700, letterSpacing: "0.05em", textTransform: "uppercase" }}>{title}</div>
+        {subtitle === "" ? null : <div style={{ fontWeight: 500, fontSize: "0.84em", letterSpacing: "0.02em" }}>{subtitle}</div>}
+      </div>
+    </div>
+  );
+}
+
 /** A faceless generic bust: warm greys, mouth and head motion follow the narration level. Never a likeness. */
 function PlaceholderBust({ size, label, full }: { size: Size; label: string; full: boolean }) {
-  const { canvas, color, font, safe } = useTokens();
+  const { canvas } = useTokens();
   const level = useSpeechLevel();
   const seconds = useGlobalFrame() / canvas.fps;
   const bust = size.h * (full ? 0.94 : 0.86);
@@ -57,10 +90,6 @@ function PlaceholderBust({ size, label, full }: { size: Size; label: string; ful
   const eyeHeight = seconds % 3.9 < 0.13 ? 0.9 : 4.6;
   const mouthWidth = 26 + level * 10;
   const mouthHeight = 3 + level * 17;
-  const [title = label, ...rest] = label.split(" - ");
-  const subtitle = rest.join(" - ");
-  const fontPx = full ? size.h * 0.024 : size.w * 0.048;
-  const pillPosition: CSSProperties = full ? { left: safe.left, top: safe.top } : { left: 0, right: 0, bottom: size.w * 0.05, display: "flex", justifyContent: "center" };
 
   return (
     <div style={{ position: "absolute", inset: 0, background: BACKDROP }}>
@@ -89,26 +118,7 @@ function PlaceholderBust({ size, label, full }: { size: Size; label: string; ful
           <rect x={200 - mouthWidth / 2} y={266 - mouthHeight / 2} width={mouthWidth} height={mouthHeight} rx={Math.min(mouthWidth, mouthHeight) / 2} fill="#7d746d" />
         </g>
       </svg>
-      <div style={{ position: "absolute", ...pillPosition }}>
-        <div
-          style={{
-            maxWidth: full ? "none" : "92%",
-            whiteSpace: full ? "nowrap" : "normal",
-            boxSizing: "border-box",
-            background: "rgba(22, 21, 22, 0.86)",
-            color: color.inkOnDark,
-            borderRadius: fontPx * 1.1,
-            padding: `${fontPx * 0.5}px ${fontPx * 0.95}px`,
-            fontFamily: font.body.cssFamily,
-            fontSize: fontPx,
-            lineHeight: 1.25,
-            textAlign: full ? "left" : "center",
-          }}
-        >
-          <div style={{ fontWeight: 700, letterSpacing: "0.05em", textTransform: "uppercase" }}>{title}</div>
-          {subtitle === "" ? null : <div style={{ fontWeight: 500, fontSize: "0.84em", letterSpacing: "0.02em" }}>{subtitle}</div>}
-        </div>
-      </div>
+      <LabelPill size={size} label={label} full={full} />
     </div>
   );
 }
@@ -127,6 +137,7 @@ export function Presenter(props: PresenterProps) {
     <div style={frame.style}>
       {props.mode === "clip" ? <ClipVideo offsetMs={props.narrationOffsetMs} /> : <PlaceholderBust size={frame.size} label={props.label ?? DEFAULT_PLACEHOLDER_LABEL} full={props.framing === "full"} />}
       <div style={{ position: "absolute", inset: 0, pointerEvents: "none", background: VIGNETTE }} />
+      {props.mode === "clip" && props.label !== undefined && props.label !== DEFAULT_CLIP_LABEL ? <LabelPill size={frame.size} label={props.label} full={props.framing === "full"} /> : null}
     </div>
   );
 }

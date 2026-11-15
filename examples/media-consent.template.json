@@ -1,0 +1,18 @@
+{
+  "schemaVersion": "media-consent.v1",
+  "consentId": "owner-media-consent-1",
+  "owner": { "name": "YOUR FULL NAME" },
+  "confirmedAt": "2026-01-01T00:00:00.000Z",
+  "voice": {
+    "provider": "elevenlabs",
+    "voiceId": "S4lLEDjdjDjW4y1oeJKy",
+    "relationship": "own"
+  },
+  "confirmations": {
+    "voiceIsOwnOrLicensed": false,
+    "consentToCloneLikeness": false,
+    "consentToPublishAiGeneratedContent": false
+  },
+  "aiDisclosure": { "label": "AI-generated presenter" },
+  "budget": { "currency": "USD", "ceilingCents": 2500 }
+}

@@ -6,6 +6,7 @@ import { ContractValidationError, EXIT, StudioError, UsageError, type ExitCode }
 import { errorMessage, redactSecrets } from "../core/redact.js";
 import { assessBriefText } from "../intake/assess.js";
 import { INTAKE_PROOF_KIND, createIntakeProofJob, intakeProofJob } from "../jobs/intake-proof.js";
+import { LESSON_RENDER_MEDIA_KIND, createLessonRenderMediaJob, dryRunMedia, lessonRenderMediaJob } from "../jobs/lesson-render-media.js";
 import { LESSON_RENDER_KIND, createLessonRenderJob, lessonRenderJob, newLessonRenderId, spawnRunner } from "../jobs/lesson-render.js";
 import type { JobDefinition } from "../ledger/job-types.js";
 import { decideReview, describeReview, type ReviewDecision } from "../ledger/review.js";
@@ -61,6 +62,13 @@ const OPTIONS = {
   work: { type: "string" },
   voice: { type: "string" },
   rate: { type: "string" },
+  consent: { type: "string" },
+  profile: { type: "string" },
+  "spend-file": { type: "string" },
+  "require-real": { type: "boolean" },
+  "eleven-cents-per-1k": { type: "string" },
+  "heygen-cents-per-second": { type: "string" },
+  "heygen-engine": { type: "string" },
 } as const;
 
 type Flag = keyof typeof OPTIONS;
@@ -147,6 +155,7 @@ function definitionFor(kind: string, context: Context, ignoreAmbientAuth: boolea
     });
   }
   if (kind === LESSON_RENDER_KIND) return lessonRenderJob({ run: spawnRunner });
+  if (kind === LESSON_RENDER_MEDIA_KIND) return lessonRenderMediaJob({ run: spawnRunner, fetch: (url, init) => fetch(url, init), env: context.io.env });
   throw new UsageError(`Unknown job kind "${kind}".`);
 }
 
@@ -288,6 +297,70 @@ const COMMANDS: Record<string, Command> = {
       }),
   },
 
+  "job create-lesson-render-media": {
+    usage: "job create-lesson-render-media --lesson <dir> --consent <file> --profile <file> [--id <id>] [--kit <dir>] [--work <dir>] [--require-real] [--spend-file <file>] [--eleven-cents-per-1k <n>] [--heygen-cents-per-second <n>] [--heygen-engine <name>]",
+    summary:
+      "Create a new lesson render job that uses the owner's ElevenLabs voice and HeyGen presenter when everything is ready, and a labelled placeholder otherwise. Nothing paid happens until `media dry-run` and then `job run`; the result is a new revision for the review gate.",
+    flags: ["lesson", "id", "kit", "work", "voice", "rate", "consent", "profile", "spend-file", "require-real", "eleven-cents-per-1k", "heygen-cents-per-second", "heygen-engine", "home", "json"],
+    args: { min: 0, max: 0 },
+    run: (context) =>
+      withStudio(context, (studio) => {
+        const { values, io } = context;
+        const jobId = text(values, "id") ?? newLessonRenderId().replace("lesson-render", "lesson-render-media");
+        const home = resolveHome(text(values, "home"), io.env, io.cwd);
+        const voice = text(values, "voice");
+        const rate = text(values, "rate");
+        const spend = text(values, "spend-file");
+        const eleven = text(values, "eleven-cents-per-1k");
+        const heygen = text(values, "heygen-cents-per-second");
+        const engine = text(values, "heygen-engine");
+        const job = createLessonRenderMediaJob(studio, {
+          lessonDir: path.resolve(io.cwd, required(values, "lesson", "job create-lesson-render-media")),
+          kitDir: path.resolve(io.cwd, text(values, "kit") ?? path.join(packageRoot(), "edit-kit")),
+          workDir: path.resolve(io.cwd, text(values, "work") ?? path.join(home, "work", jobId)),
+          consentFile: path.resolve(io.cwd, required(values, "consent", "job create-lesson-render-media")),
+          presenterProfileFile: path.resolve(io.cwd, required(values, "profile", "job create-lesson-render-media")),
+          homeDir: home,
+          requireReal: on(values, "require-real"),
+          jobId,
+          ...(spend === undefined ? {} : { spendFile: path.resolve(io.cwd, spend) }),
+          ...(voice === undefined ? {} : { voice }),
+          ...(rate === undefined ? {} : { rate: Number(rate) }),
+          ...(eleven === undefined ? {} : { elevenlabsCentsPer1k: Number(eleven) }),
+          ...(heygen === undefined ? {} : { heygenCentsPerSecond: Number(heygen) }),
+          ...(engine === undefined ? {} : { heygenEngine: engine }),
+        });
+        emit(context, `Created job ${job.jobId} (${job.kind}).\nNext: media dry-run ${job.jobId}   (free; prints the cost), then: job run ${job.jobId}`, { jobId: job.jobId, kind: job.kind, state: job.state });
+        return EXIT.ok;
+      }),
+  },
+
+  "media dry-run": {
+    usage: "media dry-run <jobId>",
+    summary: "Free: count the narration characters, estimate the ElevenLabs and HeyGen cost against the budget, and list what is still missing. Calls no provider. A paid run needs this receipt.",
+    flags: ["home", "json"],
+    args: { min: 1, max: 1 },
+    run: (context) =>
+      withStudio(context, (studio) => {
+        const job = studio.ledger.requireJob(context.args[0] as string);
+        if (job.kind !== LESSON_RENDER_MEDIA_KIND) throw new UsageError(`Job ${job.jobId} is a ${job.kind} job, not a ${LESSON_RENDER_MEDIA_KIND} job.`);
+        const report = dryRunMedia(studio, job, context.io.env, (context.deps.now ?? (() => new Date()))());
+        const dollars = (cents: number): string => `$${(cents / 100).toFixed(2)}`;
+        const lines = [
+          `Dry run for ${report.jobId}: nothing was sent to any provider and nothing was spent.`,
+          `Narration: ${report.characters} characters in ${report.beats} beats, voice ${report.voiceId}; estimated ${dollars(report.narrationCents)}.`,
+          `Presenter: about ${report.presenterSecondsEstimate} s of video; estimated ${dollars(report.presenterCents)}.`,
+          `Estimated total ${dollars(report.totalCents)}${report.ceilingCents === null ? " (no valid consent file, so no budget ceiling yet)" : `; ceiling ${dollars(report.ceilingCents)}, already spent ${dollars(report.spentCents)}, ${report.withinBudget === true ? "within budget" : "OVER BUDGET: a paid step would stop"}`}.`,
+          `Consent file: ${report.consent}`,
+          `Presenter profile: ${report.presenterProfile}`,
+          `Keys in the environment: ELEVENLABS_API_KEY ${report.keys.ELEVENLABS_API_KEY ? "set" : "NOT set"}, HEYGEN_API_KEY ${report.keys.HEYGEN_API_KEY ? "set" : "NOT set"}.`,
+          `Receipt written: ${report.receipt}`,
+          `Estimates are planning figures from public price lists, not a quote.`,
+        ];
+        emit(context, lines.join("\n"), report);
+        return EXIT.ok;
+      }),
+  },
   "job run": {
     usage: "job run <jobId> [--refresh <step>]... [--allow-repeat <step>]... [--ignore-ambient-auth]",
     summary: "Run or resume a job. Finished steps are skipped; the first step that needs setup or input stops the run. --allow-repeat confirms an external step may be repeated after you checked its earlier attempt.",

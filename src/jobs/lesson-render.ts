@@ -70,7 +70,7 @@ export interface LessonRenderDependencies {
 
 const ArtifactId = z.string().regex(/^[a-f0-9]{64}$/);
 
-const JobInput = z.strictObject({
+export const JobInput = z.strictObject({
   lessonId: Id,
   packageArtifactId: ArtifactId,
   scenePlanArtifactId: ArtifactId,
@@ -84,11 +84,12 @@ const JobInput = z.strictObject({
   musicBpm: z.int().min(50).max(160),
   canvas: z.strictObject({ width: z.literal(CANVAS.width), height: z.literal(CANVAS.height), fps: z.literal(CANVAS.fps) }),
 });
-type JobInput = z.infer<typeof JobInput>;
+export type JobInput = z.infer<typeof JobInput>;
 
-const parseInput = (job: JobRow): JobInput => JobInput.parse(job.input);
+/** Loose on purpose: a job variant adds its own fields to the same input. */
+export const parseInput = (job: JobRow): JobInput => JobInput.loose().parse(job.input);
 
-const PlanDocument = z.looseObject({
+export const PlanDocument = z.looseObject({
   schemaVersion: z.literal(PLAN_VERSION),
   lessonId: z.string(),
   inputId: z.string(),
@@ -97,10 +98,10 @@ const PlanDocument = z.looseObject({
   storyboard: z.string(),
   music: z.strictObject({ seed: z.int(), bpm: z.int(), seconds: z.int() }),
 });
-type PlanDocument = z.infer<typeof PlanDocument>;
+export type PlanDocument = z.infer<typeof PlanDocument>;
 
-const ArtifactRef = z.strictObject({ artifactId: ArtifactId, kind: z.string(), mediaType: z.string(), byteLength: z.int(), origin: z.string(), label: z.string().optional() });
-const NarrationDocument = z.strictObject({
+export const ArtifactRef = z.strictObject({ artifactId: ArtifactId, kind: z.string(), mediaType: z.string(), byteLength: z.int(), origin: z.string(), label: z.string().optional() });
+export const NarrationDocument = z.strictObject({
   schemaVersion: z.literal(NARRATION_VERSION),
   voice: z.string(),
   rate: z.int(),
@@ -109,8 +110,11 @@ const NarrationDocument = z.strictObject({
   narration: ArtifactRef,
   words: ArtifactRef,
   music: ArtifactRef,
+  /** Set when a paid provider made the narration; absent for the local placeholder voice. */
+  provider: z.string().optional(),
+  fallbackReason: z.string().optional(),
 });
-type NarrationDocument = z.infer<typeof NarrationDocument>;
+export type NarrationDocument = z.infer<typeof NarrationDocument>;
 
 const WordsDocument = z.looseObject({
   schema: z.literal(CAPTION_WORDS_VERSION),
@@ -161,12 +165,19 @@ function parseJsonOrUsage(name: string, bytes: Buffer): unknown {
   }
 }
 
+export interface LessonRenderVariant {
+  kind: string;
+  titlePrefix: string;
+  /** Fields the variant adds to the job input; the variant validates them itself. */
+  extraInput: Record<string, unknown>;
+}
+
 /**
  * Validates the lesson folder and its scene plan before anything is persisted, so a lesson that cannot be rendered creates no job.
  * The lesson package, scene plan, segment classes and the kit's style preset are registered byte for byte, so the owner reviews the
  * exact files the render was made from. Nothing here calls a service: the whole job runs on this machine.
  */
-export function createLessonRenderJob(studio: Studio, input: CreateLessonRenderInput): JobRow {
+export function createLessonRenderJob(studio: Studio, input: CreateLessonRenderInput, variant?: LessonRenderVariant): JobRow {
   const jobId = input.jobId ?? newLessonRenderId();
   if (!Id.safeParse(jobId).success) throw new UsageError(`Invalid job id "${jobId}": use 1-64 characters of a-z, 0-9, '.', '_' or '-'.`);
   const voice = input.voice ?? DEFAULT_VOICE;
@@ -214,25 +225,30 @@ export function createLessonRenderJob(studio: Studio, input: CreateLessonRenderI
       musicBpm: input.musicBpm ?? DEFAULT_MUSIC_BPM,
       canvas: CANVAS,
     });
-    return studio.ledger.createJob({ jobId, kind: LESSON_RENDER_KIND, title: `Lesson render: ${pkg.title}`, input: jobInput });
+    return studio.ledger.createJob({
+      jobId,
+      kind: variant?.kind ?? LESSON_RENDER_KIND,
+      title: `${variant?.titlePrefix ?? "Lesson render"}: ${pkg.title}`,
+      input: variant === undefined ? jobInput : { ...jobInput, ...variant.extraInput },
+    });
   });
 }
 
-const readArtifactJson = (artifacts: ArtifactStore, artifactId: string): unknown => JSON.parse(artifacts.readBytes(artifactId).toString("utf8").replace(/^\uFEFF/, ""));
-const readFileJson = (file: string): unknown => JSON.parse(readFileSync(file, "utf8").replace(/^\uFEFF/, ""));
-const jsonBytes = (value: unknown): Uint8Array => new TextEncoder().encode(`${JSON.stringify(value, null, 2)}\n`);
+export const readArtifactJson = (artifacts: ArtifactStore, artifactId: string): unknown => JSON.parse(artifacts.readBytes(artifactId).toString("utf8").replace(/^\uFEFF/, ""));
+export const readFileJson = (file: string): unknown => JSON.parse(readFileSync(file, "utf8").replace(/^\uFEFF/, ""));
+export const jsonBytes = (value: unknown): Uint8Array => new TextEncoder().encode(`${JSON.stringify(value, null, 2)}\n`);
 
-function output(outputs: ReadonlyMap<string, string>, step: string): string {
+export function output(outputs: ReadonlyMap<string, string>, step: string): string {
   const artifactId = outputs.get(step);
   if (artifactId === undefined) throw new Error(`The output of step "${step}" is not available.`);
   return artifactId;
 }
 
-const setup = (code: string, message: string, remedy: string): StepOutcome => ({ status: "needs-setup", code, message, remedy });
+export const setup = (code: string, message: string, remedy: string): StepOutcome => ({ status: "needs-setup", code, message, remedy });
 
-const KIT_REMEDY = "Install the edit-kit's dependencies (cd edit-kit; npm install; see the README, Running the checks), or create the job with --kit <an installed edit-kit folder>. Then run the job again.";
+export const KIT_REMEDY = "Install the edit-kit's dependencies (cd edit-kit; npm install; see the README, Running the checks), or create the job with --kit <an installed edit-kit folder>. Then run the job again.";
 
-function kitProblem(kitDir: string): string | undefined {
+export function kitProblem(kitDir: string): string | undefined {
   const missing = Object.values(kitFiles(kitDir))
     .filter((file) => !existsSync(file))
     .map((file) => path.relative(kitDir, file));
@@ -247,7 +263,7 @@ function presetProblem(input: JobInput): string | undefined {
     : `The preset ${kitFiles(input.kitDir).preset} is not the one this job was created with (its content changed). Create a new job so the owner reviews the new preset.`;
 }
 
-function runKit(deps: LessonRenderDependencies, input: JobInput, args: readonly string[]): Promise<CommandResult> {
+export function runKitCommand(deps: LessonRenderDependencies, input: JobInput, args: readonly string[]): Promise<CommandResult> {
   const files = kitFiles(input.kitDir);
   const scratch = path.join(input.workDir, "scratch");
   mkdirSync(scratch, { recursive: true });
@@ -288,11 +304,11 @@ async function installedVoices(deps: LessonRenderDependencies): Promise<string[]
   return [...found];
 }
 
-function register(context: StepContext, step: string, spec: { bytes: Uint8Array; kind: ArtifactKind; mediaType: string; label: string }): ArtifactRecord {
-  return context.artifacts.put({ ...spec, origin: "illustrative-sample", producedBy: { jobId: context.job.jobId, step } });
+export function register(context: StepContext, step: string, spec: { bytes: Uint8Array; kind: ArtifactKind; mediaType: string; label: string; origin?: ArtifactRecord["origin"]; provider?: ArtifactRecord["provider"] }): ArtifactRecord {
+  return context.artifacts.put({ ...spec, origin: spec.origin ?? "illustrative-sample", producedBy: { jobId: context.job.jobId, step } });
 }
 
-const refOf = (record: ArtifactRecord) => ({
+export const refOf = (record: ArtifactRecord) => ({
   artifactId: record.artifactId,
   kind: record.kind,
   mediaType: record.mediaType,
@@ -307,7 +323,7 @@ function place(file: string, bytes: Uint8Array): void {
   writeFileSync(file, bytes);
 }
 
-function loadLesson(artifacts: ArtifactStore, input: JobInput) {
+export function loadLesson(artifacts: ArtifactStore, input: JobInput) {
   return {
     pkg: parseContract("lesson-package", readArtifactJson(artifacts, input.packageArtifactId)),
     plan: parseScenePlan(readArtifactJson(artifacts, input.scenePlanArtifactId)),
@@ -315,7 +331,7 @@ function loadLesson(artifacts: ArtifactStore, input: JobInput) {
   };
 }
 
-const planStep: StepDefinition = {
+export const planStep: StepDefinition = {
   name: "plan",
   implVersion: "1",
   effects: "none",
@@ -352,7 +368,7 @@ const planStep: StepDefinition = {
   },
 };
 
-function narrateStep(deps: LessonRenderDependencies): StepDefinition {
+export function narrateStep(deps: LessonRenderDependencies): StepDefinition {
   return {
     name: "narrate",
     implVersion: "1",
@@ -386,9 +402,9 @@ function narrateStep(deps: LessonRenderDependencies): StepDefinition {
       const beatsFile = path.join(source, "beats.json");
       writeFileSync(beatsFile, jsonBytes(plan.ttsBeats));
       // The inline form, because the kit's argument parser refuses a separate value that starts with a dash (a negative rate).
-      const spoken = await runKit(deps, input, ["tts", "--beats", beatsFile, "--out", source, "--voice", input.voice, `--rate=${input.rate}`, "--pause-ms", String(PAUSE_MS)]);
+      const spoken = await runKitCommand(deps, input, ["tts", "--beats", beatsFile, "--out", source, "--voice", input.voice, `--rate=${input.rate}`, "--pause-ms", String(PAUSE_MS)]);
       if (spoken.status !== 0) return kitFailure("kit-tts-failed", "tts", spoken);
-      const music = await runKit(deps, input, ["music", "--out", path.join(source, "music.wav"), "--seconds", String(plan.music.seconds), "--bpm", String(plan.music.bpm), "--seed", String(plan.music.seed)]);
+      const music = await runKitCommand(deps, input, ["music", "--out", path.join(source, "music.wav"), "--seconds", String(plan.music.seconds), "--bpm", String(plan.music.bpm), "--seed", String(plan.music.seed)]);
       if (music.status !== 0) return kitFailure("kit-music-failed", "music", music);
 
       const files = { narration: path.join(source, "narration.wav"), words: path.join(source, "words.json"), music: path.join(source, "music.wav") };
@@ -428,14 +444,29 @@ const deriveTimeline = (jobFile: string, plan: PlanDocument, wordsBytes: Uint8Ar
 
 const timelineBytes = (timeline: unknown): Uint8Array => new TextEncoder().encode(canonicalJson(timeline));
 
-function renderStep(deps: LessonRenderDependencies): StepDefinition {
+export const PRESENTER_VERSION = "lesson-render-presenter.v1";
+
+export const PresenterDocument = z.strictObject({
+  schemaVersion: z.literal(PRESENTER_VERSION),
+  mode: z.enum(["clip", "placeholder"]),
+  /** The text drawn on the presenter: the AI disclosure for a real clip, or the placeholder notice. */
+  label: z.string(),
+  provider: z.string().optional(),
+  providerRef: z.string().optional(),
+  clip: ArtifactRef.optional(),
+  fallbackReason: z.string().optional(),
+});
+export type PresenterDocument = z.infer<typeof PresenterDocument>;
+
+/** `media` builds the variant of the render step that takes the presenter step's clip (or placeholder) and its disclosure label. */
+export function renderStep(deps: LessonRenderDependencies, media = false): StepDefinition {
   return {
     name: "render",
-    implVersion: "1",
+    implVersion: media ? "2-media" : "1",
     effects: "none",
     // Follows the narration of this machine and leaves its files in this job's work folder, which `check` reads: never borrowed.
     reuse: "job-only",
-    reads: ["plan", "narrate"],
+    reads: media ? ["plan", "narrate", "presenter"] : ["plan", "narrate"],
     usesJobInputs: true,
     deliverableAs: "captioned-video",
     inputs: ({ job }) => ({ canvas: parseInput(job).canvas }),
@@ -449,11 +480,23 @@ function renderStep(deps: LessonRenderDependencies): StepDefinition {
       const { artifacts } = context;
       const plan = PlanDocument.parse(readArtifactJson(artifacts, output(context.outputs, "plan")));
       const narration = NarrationDocument.parse(readArtifactJson(artifacts, output(context.outputs, "narrate")));
+      const presenter = media ? PresenterDocument.parse(readArtifactJson(artifacts, output(context.outputs, "presenter"))) : undefined;
+      const realVoice = narration.provider !== undefined;
+      const realClip = presenter?.mode === "clip" && presenter.clip !== undefined;
       const source = path.join(input.workDir, "source");
       const renderDir = path.join(input.workDir, "render");
       // The recorded artifacts are the truth; the work folder is rebuilt from them, so deleting it never changes the result.
       const wordsBytes = artifacts.readBytes(narration.words.artifactId);
-      place(path.join(source, "edit-input.json"), jsonBytes(plan.editInput));
+      let editInput: Record<string, unknown> = plan.editInput;
+      if (presenter !== undefined) {
+        editInput = {
+          ...editInput,
+          origin: realVoice && realClip ? "derived" : "illustrative-sample",
+          presenter: realClip ? { mode: "clip", clipPath: "presenter.mp4", label: presenter.label } : { mode: "placeholder", label: presenter.label },
+        };
+        if (realClip && presenter.clip !== undefined) place(path.join(source, "presenter.mp4"), artifacts.readBytes(presenter.clip.artifactId));
+      }
+      place(path.join(source, "edit-input.json"), jsonBytes(editInput));
       place(path.join(source, "narration.wav"), artifacts.readBytes(narration.narration.artifactId));
       place(path.join(source, "words.json"), wordsBytes);
       place(path.join(source, "music.wav"), artifacts.readBytes(narration.music.artifactId));
@@ -461,9 +504,9 @@ function renderStep(deps: LessonRenderDependencies): StepDefinition {
       mkdirSync(renderDir, { recursive: true });
 
       const preset = kitFiles(input.kitDir).preset;
-      const planned = await runKit(deps, input, ["plan", "--input", path.join(source, "edit-input.json"), "--preset", preset, "--out", renderDir]);
+      const planned = await runKitCommand(deps, input, ["plan", "--input", path.join(source, "edit-input.json"), "--preset", preset, "--out", renderDir]);
       if (planned.status !== 0) return kitFailure("kit-plan-failed", "plan", planned);
-      const rendered = await runKit(deps, input, ["render", "--job", path.join(renderDir, "job.json"), "--out", renderDir]);
+      const rendered = await runKitCommand(deps, input, ["render", "--job", path.join(renderDir, "job.json"), "--out", renderDir]);
       if (rendered.status !== 0) return kitFailure("kit-render-failed", "render", rendered);
 
       const names = ["lesson.mp4", "lesson.clean.mp4", "lesson.srt", "lesson.vtt", "render-result.json", "job.json"];
@@ -479,7 +522,10 @@ function renderStep(deps: LessonRenderDependencies): StepDefinition {
       }
 
       const file = (name: string): Buffer => readFileSync(path.join(renderDir, name));
-      register(context, "render", { bytes: file("lesson.clean.mp4"), kind: "video", mediaType: "video/mp4", label: "Clean master without burned-in captions (placeholder presenter)" });
+      const real = realVoice && realClip;
+      const who = realClip ? "AI-generated presenter" : "placeholder presenter";
+      const origin = media && real ? "derived" : "illustrative-sample";
+      register(context, "render", { bytes: file("lesson.clean.mp4"), kind: "video", mediaType: "video/mp4", label: `Clean master without burned-in captions (${who})`, origin });
       register(context, "render", { bytes: file("lesson.srt"), kind: "document", mediaType: "application/x-subrip", label: "Captions (SRT)" });
       register(context, "render", { bytes: file("lesson.vtt"), kind: "document", mediaType: "text/vtt", label: "Captions (WebVTT)" });
       register(context, "render", { bytes: file("render-result.json"), kind: "render-result", mediaType: "application/json", label: "Kit render result (render-result.v1)" });
@@ -489,8 +535,8 @@ function renderStep(deps: LessonRenderDependencies): StepDefinition {
         artifact: {
           kind: "video",
           content: { type: "bytes", bytes: file("lesson.mp4"), mediaType: "video/mp4" },
-          origin: "illustrative-sample",
-          label: "Captioned lesson MP4 (placeholder presenter, local placeholder voice)",
+          origin,
+          label: media ? `Captioned lesson MP4 (${who}, ${realVoice ? "ElevenLabs voice" : "local placeholder voice"})` : "Captioned lesson MP4 (placeholder presenter, local placeholder voice)",
         },
       };
     },
@@ -507,14 +553,14 @@ function renderedRecord(context: StepContext, bytes: Uint8Array | undefined, kin
 
 const readOptional = (file: string): Buffer | undefined => (existsSync(file) ? readFileSync(file) : undefined);
 
-function checkStep(deps: LessonRenderDependencies): StepDefinition {
+export function checkStep(deps: LessonRenderDependencies, media = false): StepDefinition {
   return {
     name: "check",
-    implVersion: "1",
+    implVersion: media ? "2-media" : "1",
     effects: "none",
     // Reads the files in this job's work folder, so its result belongs to this job.
     reuse: "job-only",
-    reads: ["plan", "narrate", "render"],
+    reads: media ? ["plan", "narrate", "presenter", "render"] : ["plan", "narrate", "render"],
     usesJobInputs: true,
     deliverableAs: "artifact-manifest",
     inputs: () => ({ lessonChecks: "runtime, caption-timing, on-screen-text, ids, scene-durations, holds" }),
@@ -528,6 +574,7 @@ function checkStep(deps: LessonRenderDependencies): StepDefinition {
       const { artifacts, job } = context;
       const plan = PlanDocument.parse(readArtifactJson(artifacts, output(context.outputs, "plan")));
       const narration = NarrationDocument.parse(readArtifactJson(artifacts, output(context.outputs, "narrate")));
+      const presenter = media ? PresenterDocument.parse(readArtifactJson(artifacts, output(context.outputs, "presenter"))) : undefined;
       const videoId = output(context.outputs, "render");
       const renderDir = path.join(input.workDir, "render");
       const jobFile = path.join(renderDir, "job.json");
@@ -567,7 +614,7 @@ function checkStep(deps: LessonRenderDependencies): StepDefinition {
 
       const preset = kitFiles(input.kitDir).preset;
       rmSync(path.join(renderDir, "checks.json"), { force: true });
-      const measured = await runKit(deps, input, ["check", "--render", renderDir, "--preset", preset]);
+      const measured = await runKitCommand(deps, input, ["check", "--render", renderDir, "--preset", preset]);
       if (measured.status > 1) return kitFailure("kit-check-failed", "check", measured);
       const kitChecks = KitChecks.safeParse(existsSync(path.join(renderDir, "checks.json")) ? readFileJson(path.join(renderDir, "checks.json")) : undefined);
       if (!kitChecks.success) return kitFailure("kit-check-failed", "check", measured);
@@ -584,6 +631,7 @@ function checkStep(deps: LessonRenderDependencies): StepDefinition {
         words,
         timeline,
         allowedLines: allowedScreenLines(pkg.script.segments),
+        ...(presenter === undefined ? {} : { kitLabels: [presenter.label] }),
         holds: plan.ttsBeats.flatMap((beat) => (beat.holdMs === undefined || beat.holdMs === 0 ? [] : [{ beatId: beat.beatId, holdMs: beat.holdMs }])),
       });
 
@@ -597,22 +645,30 @@ function checkStep(deps: LessonRenderDependencies): StepDefinition {
 
       records.set("checks", register(context, "check", { bytes: jsonBytes(report), kind: "other", mediaType: "application/json", label: `Render checks: ${kit.length} kit and ${lesson.length} lesson checks passed` }));
       const entry = (name: string, record: ArtifactRecord) => ({ name, ...refOf(record) });
+      const real = media && narration.provider !== undefined && presenter?.mode === "clip";
+      const fallbacks = [narration.fallbackReason === undefined ? undefined : `voice: ${narration.fallbackReason}`, presenter?.fallbackReason === undefined ? undefined : `presenter: ${presenter.fallbackReason}`].filter((line) => line !== undefined);
       const manifest = {
         schemaVersion: MANIFEST_VERSION,
         jobId: job.jobId,
         lessonId: plan.lessonId,
-        origin: "illustrative-sample",
+        origin: real ? "derived" : "illustrative-sample",
         status: "held for the owner's decision; nothing is released",
-        note: "Placeholder presenter and local placeholder voice from a draft script. Every artifact below is an illustrative sample.",
+        note: !media
+          ? "Placeholder presenter and local placeholder voice from a draft script. Every artifact below is an illustrative sample."
+          : real
+            ? `AI-generated presenter and ElevenLabs voice, labelled on screen "${presenter?.label ?? ""}". Held for the owner; nothing is released.`
+            : `Not fully real: ${fallbacks.join("; ")}. Parts that fell back are labelled placeholders and every artifact below is an illustrative sample.`,
+        ...(presenter === undefined ? {} : { voice: narration.provider ?? "placeholder", presenter: presenter.mode, aiDisclosure: presenter.mode === "clip" ? presenter.label : null }),
         artifacts: [
           ...["captioned-video", "clean-master", "captions-srt", "captions-vtt", "timeline", "render-result", "checks"].map((name) => entry(name, records.get(name) as ArtifactRecord)),
           entry("narration", artifacts.require(narration.narration.artifactId)),
           entry("words", artifacts.require(narration.words.artifactId)),
           entry("music", artifacts.require(narration.music.artifactId)),
+          ...(presenter?.clip === undefined ? [] : [entry("presenter-clip", artifacts.require(presenter.clip.artifactId))]),
         ],
         checks: { total: kit.length + lesson.length, passed: kit.length + lesson.length },
       };
-      return { status: "succeeded", artifact: { kind: "other", content: { type: "json", value: manifest }, origin: "illustrative-sample", label: "Manifest of the lesson render's artifacts and their origins" } };
+      return { status: "succeeded", artifact: { kind: "other", content: { type: "json", value: manifest }, origin: real ? "derived" : "illustrative-sample", label: "Manifest of the lesson render's artifacts and their origins" } };
     },
   };
 }

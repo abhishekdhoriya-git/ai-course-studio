@@ -7,7 +7,7 @@ the owner's approval.
 
 **There is no media pipeline in `src/`.** The foundation generates no video, audio, images, avatars or voices; nothing is
 uploaded or published; no paid media provider is called. Local rendering lives in the separate `edit-kit/` package, which
-so far uses a labelled placeholder presenter and a local placeholder voice. The cloned presenter is a later phase.
+so far uses a labelled placeholder presenter and a local placeholder voice. The cloned presenter and the owner's ElevenLabs voice are built but need the owner's inputs (see "Real voice and presenter").
 
 ## Integrated layout
 
@@ -51,7 +51,7 @@ resolution. Keep renders and other media in a local folder (`STUDIO_LOOP1_SCRATC
 
 | Area | Where | What it does |
 | --- | --- | --- |
-| Contracts | `src/contracts`, `schemas/` | Versioned Zod contracts (`course-brief.v1`, `curriculum.v1`, `evidence-bundle.v1`, `lesson-package.v1`, `presenter-profile.v1`, `style-spec.v1`, `style-spec.v2`, `scene-timeline.v1`, `artifact-record.v1`, `render-plan.v1`, `render-result.v1`, plus the tool's own `intake-assessment.v1` and `capability-report.v1`) and generated JSON Schemas. |
+| Contracts | `src/contracts`, `schemas/` | Versioned Zod contracts (`course-brief.v1`, `curriculum.v1`, `evidence-bundle.v1`, `lesson-package.v1`, `media-consent.v1`, `presenter-profile.v1`, `style-spec.v1`, `style-spec.v2`, `scene-timeline.v1`, `artifact-record.v1`, `render-plan.v1`, `render-result.v1`, plus the tool's own `intake-assessment.v1` and `capability-report.v1`) and generated JSON Schemas. |
 | Intake | `src/intake` | Classifies a brief as `invalid`, `incomplete` (owner values missing), `illustrative` or `ready`, and lists inputs the owner still has to supply. |
 | Copilot probe | `src/providers/copilot` | Asks the supported `@github/copilot-sdk` what this account can really do: auth, models and their policy, quota. Optionally makes one tiny tool-free call per named model. |
 | Ledger | `src/ledger` | SQLite job ledger plus content-addressed private artifact store, with leases, resume, reuse and an audit trail. |
@@ -98,7 +98,7 @@ blocked review, busy job).
 ## Lesson render job
 
 `job create-lesson-render` and `job run` turn a finished lesson folder into a captioned video. Every step runs on this machine and calls
-no paid or external service (`effects: none`); `src/` still holds no media code, the job drives the edit-kit's CLI. The job registers the
+no paid or external service (`effects: none`); this job drives the edit-kit's CLI (the paid variant is under "Real voice and presenter"). The job registers the
 lesson package, scene plan, `segment-classes.json` and the kit's style preset byte for byte, then runs `plan` (the kit's `edit-input.v2`,
 the narration beats and the storyboard; pure, so jobs with identical inputs share the result), `narrate` (Windows SAPI narration and a
 procedural music bed; it depends on this machine's installed voices, so it is never borrowed from another job), `render` (the kit's planner
@@ -118,6 +118,47 @@ npm run studio -- review show lesson-01
 The kit's working files live in the job's work folder (`source/`, `render/`). `check` only trusts rendered files that match what `render`
 recorded, and a kit preset that changed since the job was created fails the step instead of slipping in unreviewed. After changing the kit
 itself, re-run with `--refresh render`.
+
+## Real voice and presenter (owner runbook)
+
+`job create-lesson-render-media` makes a **new job, and so a new revision for the review gate**, that narrates with the owner's ElevenLabs
+voice (`S4lLEDjdjDjW4y1oeJKy`) and shows a HeyGen presenter, and falls back to the labelled placeholder for whichever part is not ready.
+Nothing is paid until you have run `media dry-run` and then `job run`; every paid call fails closed unless a valid consent record, the
+provider's key and enough of the budget are present. The result is held for the owner like any other: automation never runs `review decide`.
+
+1. **Keys (outside the repository).** Set them in your user environment, then open a new terminal. They are read from the environment only and are never stored, logged or committed:
+   `[Environment]::SetEnvironmentVariable("ELEVENLABS_API_KEY", "<key>", "User")` and `[Environment]::SetEnvironmentVariable("HEYGEN_API_KEY", "<key>", "User")`.
+2. **Presenter (HeyGen digital twin).** Record about 2 minutes of natural talking, one person facing the camera the whole time, face always in frame, clear speech in a quiet room,
+   mp4 or webm, 1080p recommended (HeyGen accepts 15 to 600 s, long edge 640 to 4096 px; files over 32 MB go through HeyGen's direct upload, up to 200 MB). Create the twin
+   (`POST /v3/avatars`, type `digital_twin`, or in HeyGen's web app), keep `avatar_item.id` (the look id) and the group id, then complete HeyGen's own consent step on camera
+   (`POST /v3/avatars/{group_id}/consent`) and wait until the group's `consent_status` is `accepted`. A photo alone is not accepted: HeyGen runs no identity check for a photo
+   avatar, and this tool will not mark a presenter ready without a provider-verified identity. Docs: <https://developers.heygen.com/docs/avatar-from-video.md>, <https://developers.heygen.com/docs/avatar-consent.md>.
+3. **Presenter profile.** Copy `examples/presenter-profile.template.json` to a folder outside the repository and fill it: `identityVerification` `verified` with `verifiedAt` and
+   `providerReference` (for example `heygen-consent-accepted-<group id>`), and `appearance` `ready` with `providerAvatarId` set to the look id. The `presenter-profile.v1` contract
+   rejects a ready presenter without that verification.
+4. **Consent record.** Copy `examples/media-consent.template.json` to the same folder and fill it: your name, `confirmedAt`, and set the three confirmations to `true` only if the voice id
+   is your own or licensed to you, you consent to your likeness being cloned, and you consent to publishing AI-generated content. `aiDisclosure.label` is drawn on the presenter.
+   `budget.ceilingCents` is the most all paid calls together may cost (default 2500 = $25); raise it if the dry run says the estimate is over budget. The record does not parse
+   while any confirmation is `false`, so a blank template cannot start a paid call.
+5. **Create, dry-run, run.**
+
+```powershell
+npm run studio -- job create-lesson-render-media --lesson courses\applied-ai-for-business\lessons\01-ai-ml-genai-in-plain-language --id lesson-01-real --consent C:\media\media-consent.json --profile C:\media\presenter-profile.json
+npm run studio -- media dry-run lesson-01-real     # free: characters, estimated cost vs the budget, what is missing; writes the receipt
+npm run studio -- job run lesson-01-real           # paid: needs the receipt, consent, both keys and budget
+npm run studio -- review show lesson-01-real       # then the owner decides; never automated
+```
+
+Add `--require-real` when creating the job to stop (`needs-setup`) instead of falling back to the placeholder. A fallback is never silent: the placeholder is labelled on screen
+and the manifest says which part fell back and why. Spend is recorded before each call in `media-spend.json` in the studio home, so an interrupted run still counts, each narration
+beat's answer is cached in the job's work folder (repeating a run does not pay twice for text already voiced), and an interrupted paid step waits for `--allow-repeat`.
+
+Providers and what is uncertain: narration uses ElevenLabs `POST /v1/text-to-speech/{voice_id}/with-timestamps` (header `xi-api-key`, model `eleven_multilingual_v2`, `pcm_24000`),
+whose per-character alignment becomes the word timings for the captions; the presenter uses HeyGen `POST /v3/assets`, `POST /v3/videos` (`type: "avatar"`, `avatar_id`,
+`audio_asset_id`) and `GET /v3/videos/{id}`. The adapters are tested only against in-memory fakes of those documented shapes, never against the live services. The cost figures
+(30 cents per 1,000 characters, 7 cents per second of video) are conservative planning estimates from public price lists, not quotes; override them with
+`--eleven-cents-per-1k` and `--heygen-cents-per-second` to match your plans. Narration over 50 MB (about 13 minutes at 24 kHz) would need HeyGen's direct upload, which is not built.
+The clip covers the whole narration, so the estimate bills presenter time even for graphic-only scenes.
 
 ## How it behaves
 

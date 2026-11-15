@@ -1,0 +1,8 @@
+{
+  "schemaVersion": "presenter-profile.v1",
+  "presenterId": "owner",
+  "displayName": "YOUR NAME",
+  "identityVerification": { "state": "not-started" },
+  "appearance": { "provider": "heygen", "state": "not-enrolled" },
+  "voice": { "provider": "elevenlabs", "state": "not-enrolled" }
+}
