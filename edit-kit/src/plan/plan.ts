@@ -39,8 +39,8 @@ const LOWER_THIRD_HOLD_MS = 4500;
 const PLACEHOLDER_LABEL = "Placeholder presenter - not a real person";
 
 type Beat = EditInput["beats"][number];
-type Template = "presenter" | "title-kinetic" | "statement-lines" | "cards-row" | "node-diagram";
-type GraphicTemplate = Exclude<Template, "presenter">;
+type Template = "presenter" | "title-kinetic" | "statement-lines" | "cards-row" | "node-diagram" | "nested-rings";
+type GraphicTemplate = Exclude<Template, "presenter" | "nested-rings">;
 type TimelineCorner = "top-right" | "bottom-right" | "bottom-left" | "top-left";
 
 const CORNER_PROP: Record<PipCorner, TimelineCorner> = { topRight: "top-right", bottomRight: "bottom-right", bottomLeft: "bottom-left", topLeft: "top-left" };
@@ -53,7 +53,12 @@ const TEMPLATE_BY_ROLE: Record<BeatRole, Template> = {
   list: "cards-row",
   recap: "cards-row",
   diagram: "node-diagram",
+  rings: "nested-rings",
 };
+/** The rings diagram needs the left and middle of the canvas for itself and its note, so its bubble (when it gets one) sits on the right. */
+const RINGS_BUBBLE_CORNERS: readonly PipCorner[] = ["topRight", "bottomRight"];
+/** A hold's cut: the next scene starts this long before the next beat's first word, when the gap is at least twice as long. */
+const HOLD_CUT_LEAD_MS = 300;
 const LICENCE: Record<EditInput["origin"], string> = {
   "illustrative-sample": "illustrative sample generated locally; not for release",
   "owner-provided": "owner-provided; the owner holds the rights",
@@ -124,6 +129,35 @@ function need<T>(value: T | undefined, beat: Beat, field: string): T {
   return value;
 }
 
+/** Lower-case alphanumeric pieces of a text ("Spam-filter," -> spam, filter): cues match whole words and ignore case and punctuation. */
+const cueTokens = (text: string): string[] => text.toLowerCase().split(/[^\p{L}\p{N}]+/u).filter((token) => token !== "");
+
+/**
+ * Rings steps with `cue` replaced by `atMs`: the start of the cue's first word relative to the first frame of the scene's layer. Each cue is
+ * searched forward from the token after the previous cue's first word; a missing cue (or one out of narration order) is a PlanError.
+ */
+function ringsSteps(beat: Beat, words: ReadonlyArray<{ text: string; startMs: number }>, layerStartMs: number): Array<Record<string, unknown>> {
+  const rings = need(beat.rings, beat, "rings");
+  const tokens = words.flatMap((word, index) => cueTokens(word.text).map((token) => ({ token, word: index })));
+  let from = 0;
+  return rings.steps.map((step, index) => {
+    const { cue, ...rest } = step;
+    if (cue === undefined) {
+      if (index > 0) throw new PlanError(`beat "${beat.beatId}": rings step ${index + 1} has no cue, so it would start at the beat start, before step ${index}; only the first step may omit its cue`);
+      return { atMs: 0, ...rest };
+    }
+    const wanted = cueTokens(cue);
+    let found = -1;
+    for (let at = from; wanted.length > 0 && found < 0 && at + wanted.length <= tokens.length; at++) {
+      if (wanted.every((token, offset) => tokens[at + offset]?.token === token)) found = at;
+    }
+    if (found < 0) throw new PlanError(`beat "${beat.beatId}": rings step ${index + 1} cue "${cue}" is not in the beat's narration${from > 0 ? " after the previous cue" : ""}`);
+    from = found + 1;
+    const word = words[(tokens[found] as { word: number }).word] as { startMs: number };
+    return { atMs: Math.max(0, Math.round(word.startMs - layerStartMs)), ...rest };
+  });
+}
+
 function graphicProps(beat: Beat, template: GraphicTemplate, corner: TimelineCorner | undefined): Record<string, unknown> {
   const avoid = corner === undefined ? {} : { avoidCorner: corner };
   const heading = beat.headline === undefined ? {} : { heading: beat.headline };
@@ -176,12 +210,14 @@ export function planEdit(inputs: PlanInputs): PlanResult {
   const totalFrames = timelineFrames(narrationMs, fps, DEFAULT_TAIL_MS);
   const beatCount = input.beats.length;
 
-  // Cut times: the middle of the word gap between two beats.
+  // Cut times: the middle of the word gap between two beats; after a beat with a hold the scene runs through the hold and the next one starts shortly before its first word.
   const beatStart: number[] = [0];
   for (let k = 1; k < beatCount; k++) {
     const gapStart = wordAt(lastWord[k - 1] as number).endMs;
     const gapEnd = wordAt(firstWord[k] as number).startMs;
-    beatStart[k] = Math.max(Math.round((gapStart + gapEnd) / 2), (beatStart[k - 1] as number) + 1);
+    const held = ((input.beats[k - 1] as Beat).holdMs ?? 0) > 0 && gapEnd - gapStart >= 2 * HOLD_CUT_LEAD_MS;
+    const cut = held ? gapEnd - HOLD_CUT_LEAD_MS : Math.round((gapStart + gapEnd) / 2);
+    beatStart[k] = Math.max(cut, (beatStart[k - 1] as number) + 1);
   }
 
   // Merge beats shorter than the minimum scene into the previous scene (the first one into the next).
@@ -244,10 +280,14 @@ export function planEdit(inputs: PlanInputs): PlanResult {
     return cuts;
   };
 
-  // A long graphic beat becomes a graphic part followed by presenter-full; nothing runs past the conservative p90.
+  // A long graphic beat becomes a graphic part followed by presenter-full; nothing runs past the conservative p90. A rings beat is never split: the diagram is the scene.
   const segments: Segment[] = [];
   for (const spec of specs) {
     const base = TEMPLATE_BY_ROLE[(input.beats[spec.beatIndex] as Beat).role];
+    if (base === "nested-rings") {
+      segments.push({ beatIndex: spec.beatIndex, part: 0, startMs: spec.startMs, endMs: spec.endMs, template: base });
+      continue;
+    }
     let graphicEnd: number | undefined;
     if (base !== "presenter" && spec.endMs - spec.startMs > splitAboveMs) {
       const target = spec.startMs + graphicTargetMs;
@@ -286,6 +326,7 @@ export function planEdit(inputs: PlanInputs): PlanResult {
     const picked = tokens.transitions[weightedIndex((draws[index] as Draw).transition, weights)];
     const pickedType = String(picked?.type ?? "cut");
     if (pickedType === "cut" || (previous.template === "presenter" && current.template === "presenter")) return undefined;
+    if (previous.template === "nested-rings" && current.template === "nested-rings") return undefined; // the diagram keeps its place
     const type = pickedType === "slide" ? "slide" : "crossfade";
     const entry = tokens.transitions.find((candidate) => String(candidate.type) === type) ?? picked;
     const frames = Math.min(entry?.frames ?? toFrames(240), Math.floor(Math.min(narrationFrames(index - 1), narrationFrames(index)) / 3));
@@ -327,11 +368,21 @@ export function planEdit(inputs: PlanInputs): PlanResult {
       layers.push(layer(`${sceneId}-presenter`, "presenter", "presenter", presenterProps("full", offsetMs), 0, duration, 1));
     } else {
       const draw = draws[index] as Draw;
-      if (draw.bubble < bubbleProbability) {
-        const corner = PIP_CORNERS[weightedIndex(draw.corner, PIP_CORNERS.map((name) => preset.pip.cornerShare[name]))] as PipCorner;
+      const rings = segment.template === "nested-rings";
+      const previousScene = planned[planned.length - 1];
+      if (rings && previousScene?.template === "nested-rings") {
+        // Consecutive rings scenes share one layout, so the diagram stays exactly where it was across the cut.
+        if (beat.bubble !== "none") bubbleCorner = previousScene.bubbleCorner;
+      } else if (beat.bubble !== "none" && draw.bubble < bubbleProbability) {
+        const sideShare = RINGS_BUBBLE_CORNERS.reduce((sum, name) => sum + preset.pip.cornerShare[name], 0);
+        const corners = rings && sideShare > 0 ? RINGS_BUBBLE_CORNERS : PIP_CORNERS;
+        const corner = corners[weightedIndex(draw.corner, corners.map((name) => preset.pip.cornerShare[name]))] as PipCorner;
         bubbleCorner = CORNER_PROP[corner];
       }
-      layers.push(layer(`${sceneId}-graphic`, "graphic", segment.template, graphicProps(beat, segment.template, bubbleCorner), 0, duration, 1));
+      const props = rings
+        ? { ...need(beat.rings, beat, "rings"), steps: ringsSteps(beat, wordList.slice(firstWord[segment.beatIndex] as number, (lastWord[segment.beatIndex] as number) + 1), offsetMs), ...(bubbleCorner === undefined ? {} : { avoidCorner: bubbleCorner }) }
+        : graphicProps(beat, segment.template as GraphicTemplate, bubbleCorner);
+      layers.push(layer(`${sceneId}-graphic`, "graphic", segment.template, props, 0, duration, 1));
       if (bubbleCorner !== undefined) layers.push(layer(`${sceneId}-presenter`, "presenter", "presenter", presenterProps("bubble", offsetMs, bubbleCorner), 0, duration, 10));
     }
     if (index === 0 && lowerThird !== undefined) {

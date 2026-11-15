@@ -24,7 +24,7 @@ npm run kit -- check  --render <dir>\render --preset presets\ref-agents-course\s
 ```
 `plan` writes `job.json`, `captions.srt`, `captions.vtt`, `plan-report.json` (seed, scenes, caption exceptions, warnings). `render` writes `lesson.mp4` (captions on), `lesson.clean.mp4` (the clean master), `lesson.srt/.vtt`, `render-report.json` and `render-result.json` (a valid `render-result.v1`). `check` writes `checks.json` and exits 1 on any failed band. Rough render cost: about 2 minutes of wall time per minute of 1080p video per pass.
 
-## Preparing an input (`edit-input.v1`)
+## Preparing an input (`edit-input.v1`, or `edit-input.v2` for `rings`, `holdMs` and `bubble`)
 1. **Narration + word timings.** Real presenter audio: produce a `caption-words.v1` file (`{schema,language,durationMs,words:[{text,startMs,endMs}],beats:[{beatId,startMs,endMs,text}]}`, schema in `src/inputs/words-schema.ts`) from your recogniser. Placeholder: `npm run kit -- tts --beats beats.json --voice "Microsoft David Desktop" --out <dir>` (beats.json = `[{beatId,text}]`) writes `narration.wav` and `words.json`.
 2. **Music bed (optional).** `npm run kit -- music --seconds 100 --bpm 92 --key "A minor" --mood calm --seed 7 --out music.wav`, or a properly licensed file (record it in ASSETS.md).
 3. **Write `edit-input.json`** (see `examples/sample-agents-intro.edit-input.json`): `inputId`, `title`, `language`, `origin` (`owner-provided` | `illustrative-sample`), `presenter {mode, label}`, `narration {wavPath, wordsPath}`, optional `music {wavPath}`, optional `canvas {width,height,fps}` (default 1920x1080@30), and `beats[]` whose `beatId`s match the words file. Timing always comes from the words file; the input only says what each beat is and what to show:
@@ -36,6 +36,9 @@ npm run kit -- check  --render <dir>\render --preset presets\ref-agents-course\s
 | `statement` | `statement-lines` | `lines[]`, optional `headline` |
 | `list`, `recap` | `cards-row` (recap adds a "Recap" pill) | `cards[]` (2-6: `title`, optional `index`, `body`, `icon` = lucide name) |
 | `diagram` | `node-diagram` | `diagram {nodes, edges}` (currently renders as a fallback card: not built yet) |
+| `rings` (v2) | `nested-rings` | `rings {heading?, rings[2-4, outermost first], chips[<=6]?, steps[1-12: cue?, focus?, show?, hide?, move?, note?]}`; a `cue` is a word or phrase of the beat's narration, the planner turns it into `atMs`; a rings beat is never split and consecutive rings scenes cut. Details: `edit-kit/docs/notes/nested-rings.md` |
+
+Any beat (`edit-input.v2` only) may also set `holdMs` (0-10000 ms of silence after its last word; put the same value in the `kit tts` beats file `[{beatId,text,holdMs}]`, the planner then cuts 300 ms before the next beat's first word) and, on graphic roles, `bubble: "none"` (no presenter bubble on that beat's scenes). `edit-input.v1` documents are unchanged and refuse these fields.
 
 The planner follows the preset: scene lengths from the measured cadence, transitions drawn from the measured mix (cuts 64%, slides 27%, crossfades 3%), the presenter bubble in the measured corner shares, captions from the captions rules, and a music gain envelope that ducks under speech. Long beats split into a graphic scene plus a presenter scene.
 

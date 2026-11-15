@@ -30,5 +30,17 @@ The editing skill that tells an agent how to use all of this is `../.github/skil
 ## Layout
 `src/analyze` (measurement), `src/preset` (load/resolve tokens), `src/catalog` (component props), `src/core` (timeline mapping, captions, ducking, job schema), `src/plan` (planner), `src/remotion` (composition, components, registry), `src/render` (bundle, render, loudnorm finalize), `src/check`, `src/pairs`, `src/tools`, `tests`.
 
+## Beat roles (edit-input.v1 / v2)
+| role | scene | needs |
+| --- | --- | --- |
+| `hook`, `explain` | presenter full frame | nothing |
+| `section-title`, `outro` | `title-kinetic` | `headline` |
+| `statement` | `statement-lines` | `lines` |
+| `list`, `recap` | `cards-row` | `cards` |
+| `diagram` | `node-diagram` (fallback card) | `diagram` |
+| `rings` (v2) | `nested-rings` | `rings` (heading, rings, chips, cue-timed steps); see `docs/notes/nested-rings.md` |
+
+`edit-input.v2` is v1 plus the role `rings` and two beat fields: `holdMs` (silence after the beat, requested from `kit tts`) and `bubble: "none"` (no presenter bubble on a graphic beat). v1 documents parse and plan as before.
+
 ## Status and limits
-Built: explainer scenes (title, statement lines, numbered cards, lower third), placeholder presenter and picture-in-picture bubble, captions, music ducking, planner, checks. Not built: node diagram (renders a fallback card), screen-demo and chart/stat scenes, real presenter footage (the clip path exists but has only been exercised with synthetic input), short-form (the contracts still reject portrait canvases on purpose).
+Built: explainer scenes (title, statement lines, numbered cards, nested rings, lower third), placeholder presenter and picture-in-picture bubble, captions, music ducking, planner, checks. Nested rings were checked on stills only (three rings with four chips, with and without a bubble, long note); text-heavy cases (long labels, several chips in one band) can still look cramped, see the notes. Not built: node diagram (renders a fallback card), screen-demo and chart/stat scenes, real presenter footage (the clip path exists but has only been exercised with synthetic input), short-form (the contracts still reject portrait canvases on purpose).

@@ -4,6 +4,7 @@ import { PROP_SCHEMAS, type ComponentId } from "../catalog/props.js";
 import { CardsRow } from "./graphics/CardsRow.js";
 import { Fallback } from "./graphics/Fallback.js";
 import { LowerThird, StatementLines, TitleKinetic } from "./graphics/TextScenes.js";
+import { NestedRings } from "./graphics/NestedRings.js";
 import { Presenter } from "./presenter/Presenter.js";
 
 export type LayerComponentProps<K extends ComponentId> = z.infer<(typeof PROP_SCHEMAS)[K]>;
@@ -24,5 +25,6 @@ export const registry: Registry = {
   "statement-lines": StatementLines,
   "cards-row": CardsRow,
   "node-diagram": fallbackFor("node-diagram"),
+  "nested-rings": NestedRings,
   "lower-third": LowerThird,
 };

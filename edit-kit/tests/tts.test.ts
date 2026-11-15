@@ -52,4 +52,23 @@ describe("tts (local SAPI voice)", { skip: process.platform !== "win32" }, () =>
     assert.ok(rows.length >= 5);
     assert.ok(rows.every((r) => r.deltaMs !== null && Math.abs(r.deltaMs) <= 60), "every word start on the test sentence is within 60 ms of an energy onset");
   });
+
+  it("adds holdMs of digital silence after a beat on top of the pause, and after the last beat too", async () => {
+    const held: BeatInput[] = [
+      { beatId: "one", text: "One. Two.", holdMs: 1200 },
+      { beatId: "two", text: "Three. Four.", holdMs: 700 },
+    ];
+    const result = await synthesize({ beats: held, voice: "Microsoft David Desktop", rate: 0, pauseMs: 300, outDir: join(root, "held") });
+    const [one, two] = result.words.beats;
+    assert.equal(two?.startMs, (one?.endMs ?? 0) + 300 + 1200);
+    assert.equal(result.words.durationMs, (two?.endMs ?? 0) + 700);
+    const wav = readWavPcm16(await readFile(result.wavPath));
+    const loudest = (fromMs: number, toMs: number): number => {
+      let peak = 0;
+      for (const sample of wav.samples.subarray(fromMs * 48, toMs * 48)) peak = Math.max(peak, Math.abs(sample));
+      return peak;
+    };
+    assert.ok(loudest((one?.endMs ?? 0) + 30, (two?.startMs ?? 0) - 30) <= 2, "the hold between the beats is digital silence");
+    assert.ok(loudest((two?.endMs ?? 0) + 30, result.words.durationMs) <= 2, "the hold after the last beat is digital silence");
+  });
 });

@@ -16,6 +16,12 @@ export interface DemoScene {
 const HEADING_LONG = "A headline that is intentionally very long so we can check that **shrinking** keeps every word visible inside the safe area";
 const CARD_TITLES = ["Tools, memory and guardrails together", "Evaluations that catch quiet regressions", "Observability for every single tool call", "Human review at the riskiest steps", "Rollbacks when a release misbehaves", "Cost and latency budgets per request"];
 const CARD_BODY = "Write the job in one sentence, list what it may touch and say what done means.";
+const RINGS_CHIPS = [
+  { id: "tax", label: "Tax-check tool", at: "ai" },
+  { id: "spam", label: "Spam filter", at: "ml" },
+  { id: "chat", label: "Chat assistant", at: "genai" },
+  { id: "rule", label: "Approval rule", at: "outside" },
+];
 
 export const DEMO_SCENES: DemoScene[] = [
   { sceneId: "title-centered", seconds: 5, graphic: { componentId: "title-kinetic", props: { text: "Why most **agents** fail in **production**", subtitle: "A practical look at what breaks first" } } },
@@ -110,6 +116,78 @@ export const DEMO_SCENES: DemoScene[] = [
     presenter: "full",
     graphic: { componentId: "lower-third", props: { title: "Dr. Example Name, Head of Applied Research", subtitle: "Teaching builders to ship reliable agents" } },
   },
+  {
+    sceneId: "rings-three",
+    seconds: 22,
+    graphic: {
+      componentId: "nested-rings",
+      props: {
+        rings: [
+          { id: "ai", label: "AI" },
+          { id: "ml", label: "Machine learning" },
+          { id: "genai", label: "Generative AI" },
+        ],
+        chips: RINGS_CHIPS,
+        steps: [
+          { atMs: 0, focus: "ai", note: "AI is the big umbrella" },
+          { atMs: 3000, focus: "ml", note: "Machine learning learns from examples" },
+          { atMs: 6000, focus: "genai", note: "Generative AI makes new text, images and code" },
+          { atMs: 9500, focus: "all", show: ["tax", "spam", "chat", "rule"], note: "Every tool sits somewhere on the map" },
+          { atMs: 14000, focus: "ml", move: [{ chip: "chat", to: "ml" }], note: "Not every chatbot is generative" },
+          { atMs: 18000, focus: "none", hide: ["rule"], move: [{ chip: "chat", to: "genai" }] },
+        ],
+      },
+    },
+  },
+  {
+    sceneId: "rings-sub-bubble",
+    seconds: 14,
+    presenter: "top-right",
+    graphic: {
+      componentId: "nested-rings",
+      props: {
+        avoidCorner: "top-right",
+        rings: [
+          { id: "ai", label: "AI", sub: "Software that does tasks that need judgment" },
+          { id: "ml", label: "Machine learning", sub: "Learns patterns from examples" },
+          { id: "genai", label: "Generative AI", sub: "Creates new text, images and code" },
+        ],
+        chips: RINGS_CHIPS,
+        steps: [
+          { atMs: 0, focus: "ai", show: ["tax", "rule"], note: "The umbrella term" },
+          { atMs: 3500, focus: "ml", show: ["spam"], note: "Learns the rule from data" },
+          { atMs: 7000, focus: "genai", show: ["chat"], note: "Creates something new" },
+        ],
+      },
+    },
+  },
+  {
+    sceneId: "rings-heading-long-note",
+    seconds: 12,
+    presenter: "bottom-right",
+    graphic: {
+      componentId: "nested-rings",
+      props: {
+        avoidCorner: "bottom-right",
+        heading: "Where does **AI** end and **machine learning** begin?",
+        rings: [
+          { id: "ai", label: "Artificial intelligence" },
+          { id: "ml", label: "Machine learning" },
+          { id: "dl", label: "Deep learning" },
+          { id: "genai", label: "Generative AI" },
+        ],
+        chips: [
+          { id: "tax", label: "Tax-check tool", at: "ai" },
+          { id: "spam", label: "Spam filter", at: "ml" },
+          { id: "chat", label: "Chat assistant", at: "genai" },
+        ],
+        steps: [
+          { atMs: 0, focus: "all", note: "Machine learning finds patterns in data instead of following hand-made rules" },
+          { atMs: 5000, focus: "dl", note: "Deep learning is one kind of machine learning" },
+        ],
+      },
+    },
+  },
 ];
 
 /** A few caption pages (seconds on the demo timeline) so the overlay can be checked next to the graphics. */
@@ -118,4 +196,7 @@ export const DEMO_CAPTIONS: Array<{ start: number; end: number; lines: string[] 
   { start: 12.5, end: 16.5, lines: ["Plan the work, run the tools,", "then verify the output."] },
   { start: 33, end: 37.5, lines: ["Four steps to a working agent."] },
   { start: 52, end: 56, lines: ["Every card keeps clear", "of the presenter bubble."] },
+  { start: 60, end: 66, lines: ["Machine learning is one way", "to build an AI system."] },
+  { start: 80, end: 86, lines: ["Generative AI is a kind of", "machine learning."] },
+  { start: 94, end: 100, lines: ["Deep learning sits inside", "machine learning."] },
 ];

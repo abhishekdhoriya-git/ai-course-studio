@@ -74,6 +74,89 @@ export const NodeDiagramPropsSchema = z.strictObject({
 
 export const LowerThirdPropsSchema = z.strictObject({ title: z.string().min(1).max(60), subtitle: z.string().min(1).max(80).optional() });
 
+/** Ring and chip ids; "all", "none" and "outside" are reserved words of the step fields and never ring ids. */
+const RingId = z.string().regex(/^[a-z0-9][a-z0-9_-]{0,15}$/);
+const RESERVED_RING_IDS: ReadonlySet<string> = new Set(["all", "none", "outside"]);
+const Band = RingId.or(z.literal("outside"));
+const RingSpecSchema = z.strictObject({ id: RingId, label: z.string().min(1).max(32), sub: z.string().min(1).max(60).optional() });
+const RingChipSchema = z.strictObject({ id: RingId, label: z.string().min(1).max(32), at: Band });
+const RingsStepShape = {
+  /** The lit ring (the others dim); "all" lights every visible ring, "none" dims them all. Omitted = unchanged. */
+  focus: RingId.or(z.enum(["all", "none"])).optional(),
+  show: z.array(RingId).max(6).optional(),
+  hide: z.array(RingId).max(6).optional(),
+  move: z.array(z.strictObject({ chip: RingId, to: Band })).max(6).optional(),
+  /** One short line (at most 12 words) shown beside the diagram while the step is current. */
+  note: z.string().min(1).max(80).optional(),
+};
+
+interface RingsRefs {
+  rings: ReadonlyArray<{ id: string }>;
+  chips?: ReadonlyArray<{ id: string; at: string }> | undefined;
+  steps: ReadonlyArray<{ focus?: string | undefined; show?: readonly string[] | undefined; hide?: readonly string[] | undefined; move?: ReadonlyArray<{ chip: string; to: string }> | undefined }>;
+}
+
+/** Every id a step or chip mentions must exist; ids are unique; reserved words never name a ring. */
+function checkRingsRefs(value: RingsRefs, ctx: z.RefinementCtx): void {
+  const issue = (message: string, path: Array<string | number>): void => ctx.addIssue({ code: "custom", message, path });
+  const ringIds = new Set<string>();
+  value.rings.forEach((ring, index) => {
+    if (RESERVED_RING_IDS.has(ring.id)) issue(`"${ring.id}" is reserved and cannot be a ring id`, ["rings", index, "id"]);
+    if (ringIds.has(ring.id)) issue(`duplicate ring id "${ring.id}"`, ["rings", index, "id"]);
+    ringIds.add(ring.id);
+  });
+  const chipIds = new Set<string>();
+  (value.chips ?? []).forEach((chip, index) => {
+    if (chipIds.has(chip.id)) issue(`duplicate chip id "${chip.id}"`, ["chips", index, "id"]);
+    chipIds.add(chip.id);
+    if (chip.at !== "outside" && !ringIds.has(chip.at)) issue(`chip "${chip.id}" is at unknown ring "${chip.at}"`, ["chips", index, "at"]);
+  });
+  const chip = (id: string, path: Array<string | number>): void => {
+    if (!chipIds.has(id)) issue(`unknown chip "${id}"`, path);
+  };
+  value.steps.forEach((step, index) => {
+    if (step.focus !== undefined && step.focus !== "all" && step.focus !== "none" && !ringIds.has(step.focus)) issue(`focus names unknown ring "${step.focus}"`, ["steps", index, "focus"]);
+    step.show?.forEach((id, at) => chip(id, ["steps", index, "show", at]));
+    step.hide?.forEach((id, at) => chip(id, ["steps", index, "hide", at]));
+    step.move?.forEach((move, at) => {
+      chip(move.chip, ["steps", index, "move", at, "chip"]);
+      if (move.to !== "outside" && !ringIds.has(move.to)) issue(`move targets unknown ring "${move.to}"`, ["steps", index, "move", at, "to"]);
+    });
+  });
+}
+
+const RingsShape = {
+  heading: AccentText.optional(),
+  /** Outermost ring first. */
+  rings: z.array(RingSpecSchema).min(2).max(4),
+  chips: z.array(RingChipSchema).max(6).optional(),
+};
+
+/**
+ * Nested rings: concentric circles (outermost first) with labelled chips that move between the bands, driven by narration-timed steps.
+ * `atMs` counts from the first frame of the layer. The component folds the steps up to the current time, so it stays a pure function of the frame.
+ */
+export const NestedRingsPropsSchema = z
+  .strictObject({
+    ...RingsShape,
+    steps: z.array(z.strictObject({ atMs: z.int().min(0), ...RingsStepShape })).min(1).max(12),
+    avoidCorner: Corner.optional(),
+  })
+  .superRefine((value, ctx) => {
+    checkRingsRefs(value, ctx);
+    value.steps.forEach((step, index) => {
+      if (index > 0 && step.atMs < (value.steps[index - 1]?.atMs ?? 0)) ctx.addIssue({ code: "custom", message: "steps must be in time order (atMs never decreases)", path: ["steps", index, "atMs"] });
+    });
+  });
+
+/** The same payload as an edit-input beat: a step is placed by `cue`, a word or phrase of the beat's narration (omitted = beat start). */
+export const RingsBeatSchema = z
+  .strictObject({
+    ...RingsShape,
+    steps: z.array(z.strictObject({ cue: z.string().min(1).max(80).optional(), ...RingsStepShape })).min(1).max(12),
+  })
+  .superRefine(checkRingsRefs);
+
 export const CaptionPageSchema = z
   .strictObject({
     /** Global timeline frames at the canvas fps (captions are one overlay above every scene, not per-scene layers). */
@@ -90,6 +173,8 @@ export type StatementLinesProps = z.infer<typeof StatementLinesPropsSchema>;
 export type CardsRowProps = z.infer<typeof CardsRowPropsSchema>;
 export type NodeDiagramProps = z.infer<typeof NodeDiagramPropsSchema>;
 export type LowerThirdProps = z.infer<typeof LowerThirdPropsSchema>;
+export type NestedRingsProps = z.infer<typeof NestedRingsPropsSchema>;
+export type RingsBeat = z.infer<typeof RingsBeatSchema>;
 export type CaptionPage = z.infer<typeof CaptionPageSchema>;
 
 /** componentId -> props schema. Family 1 (presenter + explainer graphics). Later families add entries here. */
@@ -99,6 +184,7 @@ export const PROP_SCHEMAS = {
   "statement-lines": StatementLinesPropsSchema,
   "cards-row": CardsRowPropsSchema,
   "node-diagram": NodeDiagramPropsSchema,
+  "nested-rings": NestedRingsPropsSchema,
   "lower-third": LowerThirdPropsSchema,
 } as const;
 

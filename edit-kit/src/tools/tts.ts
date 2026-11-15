@@ -8,7 +8,8 @@ import { scratchRoot } from "../media/paths.js";
 import { UsageError } from "../pairs/usage.js";
 import { energyOnsets, frameLevelsDb16, readWavPcm16, resampleMono16, writeWavPcm16 } from "./wav.js";
 
-export const BeatsSchema = z.array(z.object({ beatId: z.string().min(1), text: z.string() })).min(1);
+/** `holdMs` is digital silence after the beat's last word, on top of the pause between beats (the planner keeps a scene through its hold). */
+export const BeatsSchema = z.array(z.object({ beatId: z.string().min(1), text: z.string(), holdMs: z.int().min(0).max(10000).optional() })).min(1);
 export type BeatInput = z.infer<typeof BeatsSchema>[number];
 
 export const DEFAULT_VOICE = "Microsoft David Desktop";
@@ -153,7 +154,7 @@ export function checkWordOnsets(words: readonly { text: string; startMs: number;
 
 /** Synthesises the beats with a local SAPI voice into narration.wav (48 kHz, 16-bit, mono) and words.json (caption-words.v1). */
 export async function synthesize(options: TtsOptions): Promise<TtsResult> {
-  const beats = BeatsSchema.parse(options.beats).map((b) => ({ beatId: b.beatId, text: b.text.replace(/\s+/g, " ").trim() }));
+  const beats = BeatsSchema.parse(options.beats).map((b) => ({ beatId: b.beatId, text: b.text.replace(/\s+/g, " ").trim(), holdMs: b.holdMs ?? 0 }));
   if (new Set(beats.map((b) => b.beatId)).size !== beats.length) throw new UsageError("beatId values must be unique");
   const empty = beats.find((b) => b.text === "");
   if (empty !== undefined) throw new UsageError(`beat "${empty.beatId}" has no text`);
@@ -199,12 +200,14 @@ export async function synthesize(options: TtsOptions): Promise<TtsResult> {
       beatRows.push({ beatId: beat.beatId, startMs: offsetMs, endMs: beatEnd, text: beat.text });
       parts.push(segment);
       samplesSoFar += segment.length;
-      if (i < beats.length - 1) {
-        const silence = options.pauseMs * (SAPI_RATE / 1000);
+      const lastOne = i === beats.length - 1;
+      const silenceMs = beat.holdMs + (lastOne ? 0 : options.pauseMs);
+      if (!lastOne || silenceMs > 0) {
+        const silence = silenceMs * (SAPI_RATE / 1000);
         parts.push(new Int16Array(silence));
         samplesSoFar += silence;
       }
-      offsetMs = beatEnd + options.pauseMs;
+      offsetMs = beatEnd + silenceMs;
     }
     const narration16 = new Int16Array(samplesSoFar);
     let cursor = 0;
