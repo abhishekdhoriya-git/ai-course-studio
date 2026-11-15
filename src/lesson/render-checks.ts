@@ -52,7 +52,7 @@ const FRAME_SLACK_MS = 40;
 
 const ID_ON_SCREEN = /\bc-\d+\b|\bev-[a-z0-9]|\bs\d{2}-[a-z]/i;
 /** Props keys that hold words a viewer reads. Ids, icon names, colours and positions are not on this list. */
-const TEXT_KEYS: ReadonlySet<string> = new Set(["title", "heading", "headline", "subtitle", "text", "body", "label", "sub", "pill", "note", "lines"]);
+const TEXT_KEYS: ReadonlySet<string> = new Set(["title", "heading", "headline", "subtitle", "text", "body", "label", "sub", "pill", "note", "lines", "kicker"]);
 
 const clip = (text: string, max = 480): string => (text.length <= max ? text : `${text.slice(0, max - 1)}…`);
 const shorten = (text: string, max = 40): string => (text.length <= max ? text : `${text.slice(0, max - 1)}…`);

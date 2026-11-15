@@ -11,24 +11,26 @@
     {
       "beatId": "b02-tools",
       "segmentIds": ["s01-hook-b"],
-      "role": "list",
+      "role": "statement",
+      "tone": "dark",
+      "kicker": "The question",
       "bubble": "none",
-      "cards": [
-        { "title": "Spam filter", "icon": "mail" },
-        { "title": "Approval rule", "icon": "clipboard-check" },
-        { "title": "Chat assistant", "icon": "message-square" }
-      ]
+      "lines": ["Spam filter", "Approval rule", "Chat assistant"]
     },
     {
       "beatId": "b03-question",
       "segmentIds": ["s01-hook-c"],
       "role": "statement",
+      "tone": "dark",
+      "kicker": "The question",
       "lines": ["What does **AI** really cover?", "What does it leave out?"]
     },
     {
       "beatId": "b04-title",
       "segmentIds": ["s02-outcome-a"],
       "role": "section-title",
+      "tone": "blue",
+      "kicker": "This lesson",
       "headline": "**AI**, **machine learning** and **generative AI**",
       "subtitle": "In plain language"
     },
@@ -36,13 +38,17 @@
       "beatId": "b05-not-covered",
       "segmentIds": ["s02-outcome-b"],
       "role": "statement",
+      "tone": "blue",
+      "kicker": "This lesson",
       "headline": "Not covered today",
-      "lines": ["How a chat assistant builds its answers"]
+      "lines": ["How a **chat assistant** builds its answers", "Next lesson"]
     },
     {
       "beatId": "b06-exercise",
       "segmentIds": ["s02-outcome-c"],
       "role": "list",
+      "tone": "blue",
+      "kicker": "This lesson",
       "headline": "A short exercise",
       "cards": [
         { "title": "No coding", "icon": "code" },
@@ -53,28 +59,34 @@
       "beatId": "b07-priya",
       "segmentIds": ["s03-example-a"],
       "role": "section-title",
+      "tone": "sand",
+      "kicker": "Sample data: made-up example",
       "headline": "Meet **Priya**",
-      "subtitle": "Sample data: supplier invoices team"
+      "subtitle": "Supplier invoices team"
     },
     {
       "beatId": "b08-approval",
       "segmentIds": ["s03-example-b"],
       "role": "statement",
-      "headline": "Sample data: approval rule",
-      "lines": ["Over 10,000 USD: director approves"]
+      "tone": "sand",
+      "kicker": "Sample data: approvals",
+      "lines": ["Over 10,000 USD: director approves", "Written by a person"]
     },
     {
       "beatId": "b09-spam-rule",
       "segmentIds": ["s03-example-c"],
       "role": "statement",
-      "headline": "Sample data: spam filter",
+      "tone": "sand",
+      "kicker": "Sample data: spam filter",
       "lines": ["Reminder moved to spam", "Nobody wrote a rule"]
     },
     {
       "beatId": "b10-spam-learned",
       "segmentIds": ["s03-example-d"],
       "role": "list",
-      "headline": "Sample data: spam filter",
+      "tone": "sand",
+      "kicker": "Sample data: spam filter",
+      "headline": "Learned, then checked",
       "cards": [
         { "title": "Learned from examples", "icon": "brain" },
         { "title": "Priya checks the move", "icon": "search" }
@@ -84,35 +96,42 @@
       "beatId": "b11-tax-tool",
       "segmentIds": ["s03-example-e"],
       "role": "statement",
-      "headline": "Sample data: tax tool",
+      "tone": "sand",
+      "kicker": "Sample data: tax tool",
       "lines": ["Picks a tax code", "Expert rules and facts"]
     },
     {
       "beatId": "b12-rule-1",
       "segmentIds": ["s03-example-f"],
       "role": "statement",
-      "headline": "Sample data: tax rules",
+      "tone": "sand",
+      "kicker": "Sample data: tax rules",
       "lines": ["New supplier, based abroad", "Based abroad means foreign"]
     },
     {
       "beatId": "b13-rules-2-3",
       "segmentIds": ["s03-example-g"],
       "role": "statement",
-      "headline": "Sample data: tax rules",
+      "tone": "sand",
+      "kicker": "Sample data: tax rules",
       "lines": ["Foreign supplier: imported services", "Imported services: code B"]
     },
     {
       "beatId": "b14-code-b",
       "segmentIds": ["s03-example-h"],
       "role": "section-title",
+      "tone": "sand",
+      "kicker": "Sample data: tax rules",
       "headline": "Chained rules give **code B**",
-      "subtitle": "Sample data: supplier never entered"
+      "subtitle": "Supplier never entered"
     },
     {
       "beatId": "b15-tax-check",
       "segmentIds": ["s03-example-i"],
       "role": "list",
-      "headline": "Sample data: tax tool",
+      "tone": "sand",
+      "kicker": "Sample data: tax tool",
+      "headline": "Written, not learned",
       "cards": [
         { "title": "Learned nothing from data", "icon": "ban" },
         { "title": "Priya confirms the code", "icon": "badge-check" }
@@ -122,14 +141,17 @@
       "beatId": "b16-assistant",
       "segmentIds": ["s03-example-j"],
       "role": "statement",
-      "headline": "Sample data: chat assistant",
+      "tone": "sand",
+      "kicker": "Sample data: chat assistant",
       "lines": ["Asked for an email", "Writes a new draft"]
     },
     {
       "beatId": "b17-priya-checks",
       "segmentIds": ["s03-example-k"],
       "role": "list",
-      "headline": "Sample data: Priya's check",
+      "tone": "sand",
+      "kicker": "Sample data: chat assistant",
+      "headline": "Priya checks the draft",
       "cards": [
         { "title": "Reads every line", "icon": "eye" },
         { "title": "Checks amounts and dates", "icon": "calendar-check" }
@@ -139,9 +161,11 @@
       "beatId": "b18-rings-ai",
       "segmentIds": ["s04-idea-a", "s04-idea-b"],
       "role": "rings",
+      "tone": "light",
+      "kicker": "Sample data: Priya's tools",
       "bubble": "none",
       "rings": {
-        "heading": "Sample data: Priya's tools",
+        "heading": "The widest ring: AI",
         "rings": [
           { "id": "ai", "label": "AI" },
           { "id": "ml", "label": "Machine learning" },
@@ -163,9 +187,11 @@
       "beatId": "b19-rings-tools",
       "segmentIds": ["s04-idea-c", "s04-idea-d"],
       "role": "rings",
+      "tone": "light",
+      "kicker": "Sample data: Priya's tools",
       "bubble": "none",
       "rings": {
-        "heading": "Sample data: Priya's tools",
+        "heading": "Three tools inside AI",
         "rings": [
           { "id": "ai", "label": "AI" },
           { "id": "ml", "label": "Machine learning" },
@@ -189,9 +215,11 @@
       "beatId": "b20-rings-ml",
       "segmentIds": ["s04-idea-e", "s04-idea-f"],
       "role": "rings",
+      "tone": "light",
+      "kicker": "Sample data: Priya's tools",
       "bubble": "none",
       "rings": {
-        "heading": "Sample data: Priya's tools",
+        "heading": "The next ring: machine learning",
         "rings": [
           { "id": "ai", "label": "AI" },
           { "id": "ml", "label": "Machine learning" },
@@ -214,9 +242,11 @@
       "beatId": "b21-rings-model",
       "segmentIds": ["s04-idea-g", "s04-idea-h"],
       "role": "rings",
+      "tone": "light",
+      "kicker": "Sample data: Priya's tools",
       "bubble": "none",
       "rings": {
-        "heading": "Sample data: Priya's tools",
+        "heading": "What is a model?",
         "rings": [
           { "id": "ai", "label": "AI" },
           { "id": "ml", "label": "Machine learning" },
@@ -238,9 +268,11 @@
       "beatId": "b22-rings-genai",
       "segmentIds": ["s04-idea-i", "s04-idea-j"],
       "role": "rings",
+      "tone": "light",
+      "kicker": "Sample data: Priya's tools",
       "bubble": "none",
       "rings": {
-        "heading": "Sample data: Priya's tools",
+        "heading": "The smallest ring: generative AI",
         "rings": [
           { "id": "ai", "label": "AI" },
           { "id": "ml", "label": "Machine learning" },
@@ -262,9 +294,11 @@
       "beatId": "b23-rings-rules",
       "segmentIds": ["s04-idea-k", "s04-idea-l", "s04-idea-m"],
       "role": "rings",
+      "tone": "light",
+      "kicker": "Sample data: Priya's tools",
       "bubble": "none",
       "rings": {
-        "heading": "Sample data: Priya's tools",
+        "heading": "AI without machine learning",
         "rings": [
           { "id": "ai", "label": "AI" },
           { "id": "ml", "label": "Machine learning" },
@@ -288,23 +322,28 @@
       "beatId": "b24-recall-q",
       "segmentIds": ["s05-recall-a"],
       "role": "section-title",
+      "tone": "dark",
+      "kicker": "Sample data: check yourself",
       "bubble": "none",
       "holdMs": 6000,
       "headline": "Why is the tax tool **AI**, but not machine learning?",
-      "subtitle": "Sample data"
+      "subtitle": "Your turn"
     },
     {
       "beatId": "b25-recall-a",
       "segmentIds": ["s05-recall-b"],
       "role": "statement",
-      "headline": "Sample data: tax tool",
+      "tone": "green",
+      "kicker": "Sample data: check yourself",
       "lines": ["Expert rules and facts", "No learning from data"]
     },
     {
       "beatId": "b26-both-rules",
       "segmentIds": ["s06-limits-a"],
       "role": "list",
-      "headline": "Sample data: both use rules people wrote",
+      "tone": "green",
+      "kicker": "Sample data: two tools",
+      "headline": "Both use rules people wrote",
       "cards": [
         { "title": "Approval rule", "icon": "clipboard-check" },
         { "title": "Tax tool", "icon": "calculator" }
@@ -314,27 +353,34 @@
       "beatId": "b27-approval-fixed",
       "segmentIds": ["s06-limits-b"],
       "role": "statement",
-      "headline": "Sample data: approval rule",
+      "tone": "green",
+      "kicker": "Sample data: two tools",
+      "headline": "Approval rule",
       "lines": ["Same fixed check on every invoice"]
     },
     {
       "beatId": "b28-tax-works-out",
       "segmentIds": ["s06-limits-c"],
       "role": "statement",
-      "headline": "Sample data: tax tool",
+      "tone": "green",
+      "kicker": "Sample data: two tools",
+      "headline": "Tax tool",
       "lines": ["Works out answers for new cases"]
     },
     {
       "beatId": "b29-where-ends",
       "segmentIds": ["s06-limits-d"],
       "role": "statement",
-      "headline": "Where does **AI** end?",
+      "tone": "green",
+      "kicker": "Where AI ends",
       "lines": ["Official sources differ", "We use the Commission's line"]
     },
     {
       "beatId": "b30-commission-line",
       "segmentIds": ["s06-limits-e"],
       "role": "statement",
+      "tone": "green",
+      "kicker": "Where AI ends",
       "headline": "As of November 2026",
       "lines": ["European Commission guidelines", "Fixed rules only: outside AI"]
     },
@@ -342,9 +388,11 @@
       "beatId": "b31-outside-vendor",
       "segmentIds": ["s06-limits-f", "s06-limits-g"],
       "role": "rings",
+      "tone": "green",
+      "kicker": "Sample data: Priya's tools",
       "bubble": "none",
       "rings": {
-        "heading": "Sample data: Priya's tools",
+        "heading": "When a vendor says AI",
         "rings": [
           { "id": "ai", "label": "AI" },
           { "id": "ml", "label": "Machine learning" },
@@ -366,6 +414,8 @@
       "beatId": "b32-confident-false",
       "segmentIds": ["s06-limits-i"],
       "role": "section-title",
+      "tone": "green",
+      "kicker": "Where AI ends",
       "headline": "Confident but **false**",
       "subtitle": "Generative AI output can be both"
     },
@@ -373,6 +423,8 @@
       "beatId": "b33-responsible",
       "segmentIds": ["s07-responsible-a"],
       "role": "section-title",
+      "tone": "blue",
+      "kicker": "Use it responsibly",
       "headline": "You stay **responsible**",
       "subtitle": "For anything you send or decide"
     },
@@ -380,6 +432,8 @@
       "beatId": "b34-verify",
       "segmentIds": ["s07-responsible-b"],
       "role": "list",
+      "tone": "blue",
+      "kicker": "Use it responsibly",
       "headline": "Check against a trusted record",
       "cards": [
         { "title": "Names", "icon": "user" },
@@ -390,140 +444,137 @@
       "beatId": "b35-data",
       "segmentIds": ["s07-responsible-c"],
       "role": "statement",
+      "tone": "blue",
+      "kicker": "Use it responsibly",
       "headline": "Unapproved tool?",
       "lines": ["No personal, customer or confidential data", "Ask your policy owner"]
     },
     {
-      "beatId": "b36-try-labels",
-      "segmentIds": ["s08-tryit-a", "s08-tryit-b"],
-      "role": "rings",
-      "bubble": "none",
-      "rings": {
-        "rings": [
-          { "id": "ai", "label": "AI" },
-          { "id": "ml", "label": "Machine learning" },
-          { "id": "genai", "label": "Generative AI" }
-        ],
-        "chips": [{ "id": "fixed", "label": "Fixed rules", "at": "outside" }],
-        "steps": [
-          { "focus": "all", "hide": ["fixed"], "note": "Five short cases in the handout" },
-          { "cue": "fixed", "focus": "none", "show": ["fixed"] },
-          { "cue": "AI", "focus": "ai" },
-          { "cue": "machine", "focus": "ml" },
-          { "cue": "generative", "focus": "genai" },
-          { "cue": "Some", "focus": "all", "note": "Some cases fit several labels" }
-        ]
-      }
+      "beatId": "b36-try-title",
+      "segmentIds": ["s08-tryit-a"],
+      "role": "section-title",
+      "tone": "blue",
+      "kicker": "Try it",
+      "headline": "Five short cases",
+      "subtitle": "In the handout"
     },
     {
-      "beatId": "b37-questions",
-      "segmentIds": ["s08-tryit-c"],
+      "beatId": "b37-label",
+      "segmentIds": ["s08-tryit-b"],
       "role": "list",
-      "bubble": "none",
+      "tone": "blue",
+      "kicker": "Try it",
+      "headline": "Label each case",
       "cards": [
-        { "index": "1", "title": "Learned from what?", "icon": "book-open" },
-        { "index": "2", "title": "Who wrote the rules?", "icon": "users" },
-        { "index": "3", "title": "Creates new content?", "icon": "sparkles" }
+        { "title": "Fixed rules", "icon": "clipboard-check" },
+        { "title": "AI, machine learning, generative AI", "icon": "cpu" }
       ]
     },
     {
-      "beatId": "b38-time-cases",
+      "beatId": "b38-questions",
+      "segmentIds": ["s08-tryit-c"],
+      "role": "statement",
+      "tone": "blue",
+      "kicker": "Try it",
+      "lines": ["Learned from what?", "Who wrote the rules?", "Creates new content?"]
+    },
+    {
+      "beatId": "b39-time-cases",
       "segmentIds": ["s08-tryit-d"],
       "role": "list",
+      "tone": "blue",
+      "kicker": "Try it",
+      "headline": "10 minutes at most",
       "cards": [
-        { "title": "10 minutes at most", "icon": "clock" },
-        { "title": "Invented cases", "body": "No confidential data", "icon": "file-text" }
+        { "title": "Invented cases", "icon": "file-text" },
+        { "title": "No confidential data", "icon": "ban" }
       ]
     },
     {
-      "beatId": "b39-done-when",
+      "beatId": "b40-done-when",
       "segmentIds": ["s08-tryit-e"],
       "role": "statement",
+      "tone": "blue",
+      "kicker": "Try it",
       "headline": "Done when",
       "lines": ["Every case has a label", "You can say why"]
     },
     {
-      "beatId": "b40-check-tools",
+      "beatId": "b41-check-tools",
       "segmentIds": ["s08-tryit-f", "s08-tryit-g"],
       "role": "list",
+      "tone": "blue",
+      "kicker": "Try it",
+      "headline": "Check your work",
       "cards": [
         { "title": "Compare with the answer key", "icon": "list-checks" },
         { "title": "Pen and handout", "body": "No AI tool needed", "icon": "pencil" }
       ]
     },
     {
-      "beatId": "b41-recap-rings-1",
-      "segmentIds": ["s09-recap-a", "s09-recap-b", "s09-recap-c", "s09-recap-d"],
-      "role": "rings",
-      "bubble": "none",
-      "rings": {
-        "heading": "Sample data: Priya's tools",
-        "rings": [
-          { "id": "ai", "label": "AI" },
-          { "id": "ml", "label": "Machine learning" },
-          { "id": "genai", "label": "Generative AI" }
-        ],
-        "chips": [
-          { "id": "tax", "label": "Tax tool", "at": "ai" },
-          { "id": "approval", "label": "Approval rule", "at": "outside" }
-        ],
-        "steps": [
-          { "focus": "ai", "hide": ["tax", "approval"], "note": "Works out outputs from what it receives" },
-          { "cue": "Machine", "focus": "ml", "note": "A technique inside AI that typically learns from examples" },
-          { "cue": "Generative", "focus": "genai", "note": "Typically creates new content" }
-        ]
-      }
+      "beatId": "b42-recap-ai",
+      "segmentIds": ["s09-recap-a"],
+      "role": "statement",
+      "tone": "light",
+      "kicker": "Recap",
+      "lines": ["AI: the widest ring", "Works out outputs from what it receives"]
     },
     {
-      "beatId": "b42-recap-rings-2",
-      "segmentIds": ["s09-recap-e", "s09-recap-f"],
-      "role": "rings",
-      "bubble": "none",
-      "rings": {
-        "heading": "Sample data: Priya's tools",
-        "rings": [
-          { "id": "ai", "label": "AI" },
-          { "id": "ml", "label": "Machine learning" },
-          { "id": "genai", "label": "Generative AI" }
-        ],
-        "chips": [
-          { "id": "tax", "label": "Tax tool", "at": "ai" },
-          { "id": "approval", "label": "Approval rule", "at": "outside" }
-        ],
-        "steps": [
-          { "focus": "all", "show": ["tax"], "hide": ["approval"] },
-          { "cue": "answers", "focus": "ai", "note": "Expert rules and facts: AI too" },
-          { "cue": "But", "focus": "none", "show": ["approval"], "note": "Commission's line, November 2026: fixed rules sit outside" }
-        ]
-      }
-    },
-    {
-      "beatId": "b43-recap-question",
-      "segmentIds": ["s09-recap-g"],
-      "role": "recap",
-      "bubble": "none",
-      "holdMs": 3000,
+      "beatId": "b43-recap-inside",
+      "segmentIds": ["s09-recap-b", "s09-recap-c", "s09-recap-d"],
+      "role": "list",
+      "tone": "light",
+      "kicker": "Recap",
+      "headline": "Two rings inside AI",
       "cards": [
-        { "title": "AI", "icon": "cpu" },
-        { "title": "Machine learning", "icon": "brain" },
-        { "title": "Generative AI", "icon": "sparkles" }
+        { "title": "Machine learning", "body": "Typically learns from examples", "icon": "brain" },
+        { "title": "Generative AI", "body": "Typically creates new content", "icon": "sparkles" }
       ]
     },
     {
-      "beatId": "b44-close-keep",
+      "beatId": "b44-recap-rules",
+      "segmentIds": ["s09-recap-e"],
+      "role": "statement",
+      "tone": "light",
+      "kicker": "Recap",
+      "lines": ["Expert rules and facts", "AI too, not machine learning"]
+    },
+    {
+      "beatId": "b45-recap-line",
+      "segmentIds": ["s09-recap-f"],
+      "role": "statement",
+      "tone": "light",
+      "kicker": "Recap",
+      "lines": ["Commission's line, November 2026", "Fixed rules sit outside AI"]
+    },
+    {
+      "beatId": "b46-recap-question",
+      "segmentIds": ["s09-recap-g"],
+      "role": "statement",
+      "tone": "dark",
+      "kicker": "Recap",
+      "bubble": "none",
+      "holdMs": 3000,
+      "lines": ["AI", "Machine learning", "Generative AI"]
+    },
+    {
+      "beatId": "b47-close-keep",
       "segmentIds": ["s10-close-a", "s10-close-b"],
       "role": "statement",
-      "headline": "Keep the rings in mind",
-      "lines": ["Try the handout exercise"]
+      "tone": "sand",
+      "kicker": "Before you go",
+      "lines": ["Keep the rings in mind", "Try the handout exercise"]
     },
     {
-      "beatId": "b45-next-lesson",
+      "beatId": "b48-next-lesson",
       "segmentIds": ["s10-close-c"],
-      "role": "outro",
-      "headline": "Next: how a **chat assistant** writes its answers"
+      "role": "statement",
+      "tone": "sand",
+      "kicker": "Next lesson",
+      "lines": ["How a **chat assistant**", "writes its answers"]
     },
     {
-      "beatId": "b46-thanks",
+      "beatId": "b49-thanks",
       "segmentIds": ["s10-close-d"],
       "role": "explain"
     }

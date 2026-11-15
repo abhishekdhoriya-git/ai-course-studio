@@ -27,6 +27,11 @@ export const MAX_INTENT_CHARS = 300;
 /** The kit splits a longer graphic scene into a graphic part and presenter parts (twice its conservative median shot). */
 export const MAX_GRAPHIC_BEAT_SECONDS = 12;
 export const INTENT_JOBS = ["show", "compare", "sequence", "highlight", "label"] as const;
+/** The background tones of a graphic scene in edit-input.v2; "light" is the default. */
+export const TONES = ["light", "dark", "blue", "green", "sand"] as const;
+export type SceneTone = (typeof TONES)[number];
+/** A kicker is a short section label, drawn in capitals at the top left of a graphic scene. */
+export const MAX_KICKER_CHARS = 32;
 
 const BeatId = z.string().regex(/^[A-Za-z0-9][A-Za-z0-9._-]{0,47}$/, "letters, digits, '.', '_' or '-' (max 48 characters)");
 const RingId = z.string().regex(/^[a-z0-9][a-z0-9_-]{0,15}$/, "lowercase letters, digits, '_' or '-' (max 16 characters)");
@@ -97,6 +102,10 @@ const SceneBeatSchema = z.strictObject({
   /** Silence after the beat's last word, in ms; it must equal the segment-classes hold of the beat's last segment. */
   holdMs: z.int().min(0).max(10000).optional(),
   bubble: z.enum(["auto", "none"]).optional(),
+  /** Graphic roles only: the scene's background tone (the kit's default is "light"). */
+  tone: z.enum(TONES).optional(),
+  /** Graphic roles only: a short section label. Like a diagram's labels it persists across scenes, so it may come from any segment's onScreenText. */
+  kicker: z.string().min(1).max(MAX_KICKER_CHARS).optional(),
   /** Only on the first beat. */
   lowerThird: z.strictObject({ title: z.string().min(1).max(60), subtitle: z.string().min(1).max(80).optional() }).optional(),
 });
@@ -135,7 +144,9 @@ export const ScenePlanSchema = z
         if (present && !required && !rule.optional.includes(field)) ctx.addIssue({ code: "custom", message: `role "${beat.role}" does not use "${field}"`, path: [...path, field] });
       }
       if (beat.lowerThird !== undefined && index > 0) ctx.addIssue({ code: "custom", message: "lowerThird is only supported on the first beat", path: [...path, "lowerThird"] });
-      if (beat.bubble !== undefined && !GRAPHIC_ROLES.includes(beat.role)) ctx.addIssue({ code: "custom", message: `"bubble" only applies to graphic roles, not "${beat.role}"`, path: [...path, "bubble"] });
+      for (const field of ["bubble", "tone", "kicker"] as const) {
+        if (beat[field] !== undefined && !GRAPHIC_ROLES.includes(beat.role)) ctx.addIssue({ code: "custom", message: `"${field}" only applies to graphic roles, not "${beat.role}"`, path: [...path, field] });
+      }
     });
   });
 
@@ -192,7 +203,7 @@ export function beatSeconds(pkg: LessonPackage, beat: SceneBeat): number {
 
 interface ScreenString {
   text: string;
-  /** "vocabulary" strings (diagram headings, ring and chip labels) persist and return across beats of one diagram. */
+  /** "vocabulary" strings (diagram headings, ring and chip labels, section labels) persist and return across beats. */
   kind: "beat" | "vocabulary";
   where: string;
 }
@@ -202,6 +213,7 @@ function screenStrings(beat: SceneBeat): ScreenString[] {
   const add = (text: string | undefined, kind: ScreenString["kind"], where: string): void => {
     if (text !== undefined) out.push({ text, kind, where });
   };
+  add(beat.kicker, "vocabulary", "kicker");
   add(beat.headline, "beat", "headline");
   add(beat.subtitle, "beat", "subtitle");
   beat.lines?.forEach((line, index) => add(line, "beat", `lines[${index}]`));
@@ -232,13 +244,15 @@ function findPhrase(words: readonly string[], phrase: readonly string[], from: n
   return -1;
 }
 
-const definitionOf = (rings: RingsPayload): string => JSON.stringify({ heading: rings.heading ?? null, rings: rings.rings, chips: rings.chips ?? [] });
+/** What makes two diagram scenes the same diagram: its rings and markers. The heading may change from scene to scene. */
+const definitionOf = (rings: RingsPayload): string => JSON.stringify({ rings: rings.rings, chips: rings.chips ?? [] });
 
 /**
  * Checks a scene plan against the lesson package: every segment sits in exactly one beat, in script order and without gaps;
- * the 6.3 and 6.4 limits hold; every word on screen is a line of the `onScreenText` of the beat's segments (the labels of a diagram,
- * which persist and return, may come from any segment); silent holds equal `segment-classes.json`; invented examples are marked
- * "Sample data" (9.1); a diagram's cues exist in the narration and its definition stays the same across consecutive beats.
+ * the 6.3 and 6.4 limits hold; every word on screen is a line of the `onScreenText` of the beat's segments (the labels of a diagram
+ * and the section label of a scene, which persist and return, may come from any segment); silent holds equal `segment-classes.json`;
+ * invented examples are marked "Sample data" (9.1); a diagram's cues exist in the narration and its rings and markers stay the same
+ * across consecutive beats.
  */
 export function checkScenePlan(pkg: LessonPackage, plan: ScenePlan, classes: SegmentClasses): ScenePlanIssue[] {
   const issues: ScenePlanIssue[] = [];
@@ -347,7 +361,7 @@ export function checkScenePlan(pkg: LessonPackage, plan: ScenePlan, classes: Seg
     if (beat.segmentIds[beat.segmentIds.length - 1] !== id) add("error", "hold-position", `the hold of ${id} must follow the last segment of beat ${beat.beatId}`);
   }
 
-  // Diagrams: cues exist in the narration, and consecutive diagram beats share one definition so the diagram keeps its place.
+  // Diagrams: cues exist in the narration, and consecutive diagram beats share their rings and markers so the diagram keeps its place.
   let previous: SceneBeat | undefined;
   for (const beat of plan.beats) {
     const rings = beat.rings;
@@ -380,7 +394,7 @@ export interface EditInputOptions {
   presenterLabel?: string;
 }
 
-/** The kit's edit-input.v2 for a lesson: one beat per scene, the content fields exactly as planned. */
+/** The kit's edit-input.v2 for a lesson: one beat per scene, the content fields exactly as planned; tone and kicker only on graphic scenes. */
 export function buildEditInput(pkg: LessonPackage, plan: ScenePlan, options: EditInputOptions): Record<string, unknown> {
   return {
     schema: EDIT_INPUT_VERSION,
@@ -391,18 +405,23 @@ export function buildEditInput(pkg: LessonPackage, plan: ScenePlan, options: Edi
     presenter: { mode: "placeholder", ...(options.presenterLabel === undefined ? {} : { label: options.presenterLabel }) },
     narration: { wavPath: options.narrationPath, wordsPath: options.wordsPath },
     ...(options.musicPath === undefined ? {} : { music: { wavPath: options.musicPath } }),
-    beats: plan.beats.map((beat) => ({
-      beatId: beat.beatId,
-      role: beat.role,
-      ...(beat.headline === undefined ? {} : { headline: beat.headline }),
-      ...(beat.subtitle === undefined ? {} : { subtitle: beat.subtitle }),
-      ...(beat.lines === undefined ? {} : { lines: beat.lines }),
-      ...(beat.cards === undefined ? {} : { cards: beat.cards }),
-      ...(beat.rings === undefined ? {} : { rings: beat.rings }),
-      ...(beat.holdMs === undefined ? {} : { holdMs: beat.holdMs }),
-      ...(beat.bubble === undefined ? {} : { bubble: beat.bubble }),
-      ...(beat.lowerThird === undefined ? {} : { lowerThird: beat.lowerThird }),
-    })),
+    beats: plan.beats.map((beat) => {
+      const graphic = GRAPHIC_ROLES.includes(beat.role);
+      return {
+        beatId: beat.beatId,
+        role: beat.role,
+        ...(graphic && beat.tone !== undefined ? { tone: beat.tone } : {}),
+        ...(graphic && beat.kicker !== undefined ? { kicker: beat.kicker } : {}),
+        ...(beat.headline === undefined ? {} : { headline: beat.headline }),
+        ...(beat.subtitle === undefined ? {} : { subtitle: beat.subtitle }),
+        ...(beat.lines === undefined ? {} : { lines: beat.lines }),
+        ...(beat.cards === undefined ? {} : { cards: beat.cards }),
+        ...(beat.rings === undefined ? {} : { rings: beat.rings }),
+        ...(beat.holdMs === undefined ? {} : { holdMs: beat.holdMs }),
+        ...(beat.bubble === undefined ? {} : { bubble: beat.bubble }),
+        ...(beat.lowerThird === undefined ? {} : { lowerThird: beat.lowerThird }),
+      };
+    }),
   };
 }
 
@@ -482,6 +501,14 @@ const ROLE_LABELS: Record<SceneRole, string> = {
   rings: "nested rings",
 };
 
+const TONE_LABELS: Record<SceneTone, string> = {
+  light: "light (the default)",
+  dark: "dark (deep navy)",
+  blue: "pale blue",
+  green: "pale mint",
+  sand: "warm cream",
+};
+
 const stamp = (seconds: number): string => `${Math.floor(seconds / 60)}:${(seconds % 60).toFixed(1).padStart(4, "0")}`;
 const plain = (text: string): string => text.replace(/\*\*/g, "");
 const cell = (text: string): string => text.replace(/\|/g, "\\|");
@@ -490,6 +517,8 @@ function describeBeat(beat: SceneBeat): string[] {
   const out: string[] = [];
   if (beat.role === "hook" || beat.role === "explain") out.push("The presenter fills the frame.");
   if (beat.lowerThird !== undefined) out.push(`Name plate: "${beat.lowerThird.title}"${beat.lowerThird.subtitle === undefined ? "" : ` / "${beat.lowerThird.subtitle}"`}.`);
+  if (beat.tone !== undefined) out.push(`Background tone: ${TONE_LABELS[beat.tone]}.`);
+  if (beat.kicker !== undefined) out.push(`Section label: "${beat.kicker}" (small capitals, top left).`);
   if (beat.headline !== undefined) out.push(`${beat.role === "section-title" || beat.role === "outro" ? "Title" : "Heading"}: "${plain(beat.headline)}".`);
   if (beat.subtitle !== undefined) out.push(`Subtitle: "${plain(beat.subtitle)}".`);
   beat.lines?.forEach((line, index) => out.push(`Line ${index + 1}: "${plain(line)}".`));
@@ -536,12 +565,12 @@ export function renderStoryboard(pkg: LessonPackage, plan: ScenePlan): string {
     "",
     `Lesson \`${pkg.lessonId}\`, ${plan.beats.length} scenes, ${pkg.script.segments.length} script segments, ${total} s of planned narration (145 words a minute plus silent holds; the final timings come from the measured narration).`,
     "",
-    "Generated by `npx tsx scripts/build-timeline.ts` from `scene-plan.json` and the `visualIntent` and `onScreenText` of each segment in `lesson-package.json`. Change those, not this file. Every word on screen comes from a segment's `onScreenText`. Examples with invented people, tools and rules are marked \"Sample data\" while visible.",
+    "Generated by `npx tsx scripts/build-timeline.ts` from `scene-plan.json` and the `visualIntent` and `onScreenText` of each segment in `lesson-package.json`. Change those, not this file. Every word on screen, section labels included, comes from a segment's `onScreenText`. Examples with invented people, tools and rules are marked \"Sample data\" while visible. Each graphic scene has a section label and a background tone chosen as a rhythm by part: dark marks the three questions (opening, recall, closing), light carries the three rings.",
     "",
     "## Overview",
     "",
-    "| # | Scene | Starts | Seconds | Treatment | Segments | On screen |",
-    "| ---: | --- | ---: | ---: | --- | --- | --- |",
+    "| # | Scene | Starts | Seconds | Treatment | Tone | Segments | On screen |",
+    "| ---: | --- | ---: | ---: | --- | --- | --- | --- |",
   ];
   let clock = 0;
   const starts = plan.beats.map((beat) => {
@@ -552,7 +581,7 @@ export function renderStoryboard(pkg: LessonPackage, plan: ScenePlan): string {
   plan.beats.forEach((beat, index) => {
     const first = beat.segmentIds[0] ?? "";
     const last = beat.segmentIds[beat.segmentIds.length - 1] ?? "";
-    out.push(`| ${index + 1} | \`${beat.beatId}\` | ${stamp(starts[index] ?? 0)} | ${beatSeconds(pkg, beat).toFixed(1)} | ${ROLE_LABELS[beat.role]} | ${first === last ? first : `${first} to ${last}`} | ${cell(summaryOf(beat))} |`);
+    out.push(`| ${index + 1} | \`${beat.beatId}\` | ${stamp(starts[index] ?? 0)} | ${beatSeconds(pkg, beat).toFixed(1)} | ${ROLE_LABELS[beat.role]} | ${beat.tone ?? "-"} | ${first === last ? first : `${first} to ${last}`} | ${cell(summaryOf(beat))} |`);
   });
   out.push("", "## Scenes");
   plan.beats.forEach((beat, index) => {

@@ -55,22 +55,15 @@
           "kind": "graphic",
           "source": {
             "type": "component",
-            "componentId": "cards-row",
+            "componentId": "statement-lines",
             "props": {
-              "cards": [
-                {
-                  "title": "Spam filter",
-                  "icon": "mail"
-                },
-                {
-                  "title": "Approval rule",
-                  "icon": "clipboard-check"
-                },
-                {
-                  "title": "Chat assistant",
-                  "icon": "message-square"
-                }
-              ]
+              "lines": [
+                "Spam filter",
+                "Approval rule",
+                "Chat assistant"
+              ],
+              "tone": "dark",
+              "kicker": "The question"
             }
           },
           "startFrame": 0,
@@ -94,7 +87,9 @@
                 "What does **AI** really cover?",
                 "What does it leave out?"
               ],
-              "avoidCorner": "bottom-left"
+              "avoidCorner": "bottom-left",
+              "tone": "dark",
+              "kicker": "The question"
             }
           },
           "startFrame": 0,
@@ -133,7 +128,9 @@
             "componentId": "title-kinetic",
             "props": {
               "text": "**AI**, **machine learning** and **generative AI**",
-              "subtitle": "In plain language"
+              "subtitle": "In plain language",
+              "tone": "blue",
+              "kicker": "This lesson"
             }
           },
           "startFrame": 0,
@@ -159,9 +156,12 @@
             "props": {
               "heading": "Not covered today",
               "lines": [
-                "How a chat assistant builds its answers"
+                "How a **chat assistant** builds its answers",
+                "Next lesson"
               ],
-              "avoidCorner": "top-right"
+              "avoidCorner": "top-right",
+              "tone": "blue",
+              "kicker": "This lesson"
             }
           },
           "startFrame": 0,
@@ -213,7 +213,9 @@
                   "title": "No special tools",
                   "icon": "wrench"
                 }
-              ]
+              ],
+              "tone": "blue",
+              "kicker": "This lesson"
             }
           },
           "startFrame": 0,
@@ -238,7 +240,9 @@
             "componentId": "title-kinetic",
             "props": {
               "text": "Meet **Priya**",
-              "subtitle": "Sample data: supplier invoices team"
+              "subtitle": "Supplier invoices team",
+              "tone": "sand",
+              "kicker": "Sample data: made-up example"
             }
           },
           "startFrame": 0,
@@ -258,10 +262,12 @@
             "type": "component",
             "componentId": "statement-lines",
             "props": {
-              "heading": "Sample data: approval rule",
               "lines": [
-                "Over 10,000 USD: director approves"
-              ]
+                "Over 10,000 USD: director approves",
+                "Written by a person"
+              ],
+              "tone": "sand",
+              "kicker": "Sample data: approvals"
             }
           },
           "startFrame": 0,
@@ -304,12 +310,13 @@
             "type": "component",
             "componentId": "statement-lines",
             "props": {
-              "heading": "Sample data: spam filter",
               "lines": [
                 "Reminder moved to spam",
                 "Nobody wrote a rule"
               ],
-              "avoidCorner": "top-right"
+              "avoidCorner": "top-right",
+              "tone": "sand",
+              "kicker": "Sample data: spam filter"
             }
           },
           "startFrame": 0,
@@ -347,7 +354,7 @@
             "type": "component",
             "componentId": "cards-row",
             "props": {
-              "heading": "Sample data: spam filter",
+              "heading": "Learned, then checked",
               "cards": [
                 {
                   "title": "Learned from examples",
@@ -358,7 +365,9 @@
                   "icon": "search"
                 }
               ],
-              "avoidCorner": "top-right"
+              "avoidCorner": "top-right",
+              "tone": "sand",
+              "kicker": "Sample data: spam filter"
             }
           },
           "startFrame": 0,
@@ -396,12 +405,13 @@
             "type": "component",
             "componentId": "statement-lines",
             "props": {
-              "heading": "Sample data: tax tool",
               "lines": [
                 "Picks a tax code",
                 "Expert rules and facts"
               ],
-              "avoidCorner": "top-right"
+              "avoidCorner": "top-right",
+              "tone": "sand",
+              "kicker": "Sample data: tax tool"
             }
           },
           "startFrame": 0,
@@ -439,12 +449,13 @@
             "type": "component",
             "componentId": "statement-lines",
             "props": {
-              "heading": "Sample data: tax rules",
               "lines": [
                 "New supplier, based abroad",
                 "Based abroad means foreign"
               ],
-              "avoidCorner": "bottom-right"
+              "avoidCorner": "bottom-right",
+              "tone": "sand",
+              "kicker": "Sample data: tax rules"
             }
           },
           "startFrame": 0,
@@ -486,12 +497,13 @@
             "type": "component",
             "componentId": "statement-lines",
             "props": {
-              "heading": "Sample data: tax rules",
               "lines": [
                 "Foreign supplier: imported services",
                 "Imported services: code B"
               ],
-              "avoidCorner": "bottom-right"
+              "avoidCorner": "bottom-right",
+              "tone": "sand",
+              "kicker": "Sample data: tax rules"
             }
           },
           "startFrame": 0,
@@ -530,8 +542,10 @@
             "componentId": "title-kinetic",
             "props": {
               "text": "Chained rules give **code B**",
-              "subtitle": "Sample data: supplier never entered",
-              "avoidCorner": "bottom-right"
+              "subtitle": "Supplier never entered",
+              "avoidCorner": "bottom-right",
+              "tone": "sand",
+              "kicker": "Sample data: tax rules"
             }
           },
           "startFrame": 0,
@@ -569,7 +583,7 @@
             "type": "component",
             "componentId": "cards-row",
             "props": {
-              "heading": "Sample data: tax tool",
+              "heading": "Written, not learned",
               "cards": [
                 {
                   "title": "Learned nothing from data",
@@ -579,7 +593,9 @@
                   "title": "Priya confirms the code",
                   "icon": "badge-check"
                 }
-              ]
+              ],
+              "tone": "sand",
+              "kicker": "Sample data: tax tool"
             }
           },
           "startFrame": 0,
@@ -599,12 +615,13 @@
             "type": "component",
             "componentId": "statement-lines",
             "props": {
-              "heading": "Sample data: chat assistant",
               "lines": [
                 "Asked for an email",
                 "Writes a new draft"
               ],
-              "avoidCorner": "bottom-right"
+              "avoidCorner": "bottom-right",
+              "tone": "sand",
+              "kicker": "Sample data: chat assistant"
             }
           },
           "startFrame": 0,
@@ -642,7 +659,7 @@
             "type": "component",
             "componentId": "cards-row",
             "props": {
-              "heading": "Sample data: Priya's check",
+              "heading": "Priya checks the draft",
               "cards": [
                 {
                   "title": "Reads every line",
@@ -653,7 +670,9 @@
                   "icon": "calendar-check"
                 }
               ],
-              "avoidCorner": "bottom-right"
+              "avoidCorner": "bottom-right",
+              "tone": "sand",
+              "kicker": "Sample data: chat assistant"
             }
           },
           "startFrame": 0,
@@ -691,7 +710,7 @@
             "type": "component",
             "componentId": "nested-rings",
             "props": {
-              "heading": "Sample data: Priya's tools",
+              "heading": "The widest ring: AI",
               "rings": [
                 {
                   "id": "ai",
@@ -744,7 +763,9 @@
                   "focus": "ai",
                   "note": "Works out outputs from what it receives"
                 }
-              ]
+              ],
+              "tone": "light",
+              "kicker": "Sample data: Priya's tools"
             }
           },
           "startFrame": 0,
@@ -768,7 +789,7 @@
             "type": "component",
             "componentId": "nested-rings",
             "props": {
-              "heading": "Sample data: Priya's tools",
+              "heading": "Three tools inside AI",
               "rings": [
                 {
                   "id": "ai",
@@ -838,7 +859,9 @@
                     "chat"
                   ]
                 }
-              ]
+              ],
+              "tone": "light",
+              "kicker": "Sample data: Priya's tools"
             }
           },
           "startFrame": 0,
@@ -858,7 +881,7 @@
             "type": "component",
             "componentId": "nested-rings",
             "props": {
-              "heading": "Sample data: Priya's tools",
+              "heading": "The next ring: machine learning",
               "rings": [
                 {
                   "id": "ai",
@@ -918,7 +941,9 @@
                   "focus": "ml",
                   "note": "Typically learns patterns from examples"
                 }
-              ]
+              ],
+              "tone": "light",
+              "kicker": "Sample data: Priya's tools"
             }
           },
           "startFrame": 0,
@@ -938,7 +963,7 @@
             "type": "component",
             "componentId": "nested-rings",
             "props": {
-              "heading": "Sample data: Priya's tools",
+              "heading": "What is a model?",
               "rings": [
                 {
                   "id": "ai",
@@ -1000,7 +1025,9 @@
                   ],
                   "note": "Spam filter learned from examples"
                 }
-              ]
+              ],
+              "tone": "light",
+              "kicker": "Sample data: Priya's tools"
             }
           },
           "startFrame": 0,
@@ -1020,7 +1047,7 @@
             "type": "component",
             "componentId": "nested-rings",
             "props": {
-              "heading": "Sample data: Priya's tools",
+              "heading": "The smallest ring: generative AI",
               "rings": [
                 {
                   "id": "ai",
@@ -1088,7 +1115,9 @@
                   ],
                   "note": "Chat assistant: generative AI"
                 }
-              ]
+              ],
+              "tone": "light",
+              "kicker": "Sample data: Priya's tools"
             }
           },
           "startFrame": 0,
@@ -1108,7 +1137,7 @@
             "type": "component",
             "componentId": "nested-rings",
             "props": {
-              "heading": "Sample data: Priya's tools",
+              "heading": "AI without machine learning",
               "rings": [
                 {
                   "id": "ai",
@@ -1186,7 +1215,9 @@
                   ],
                   "note": "Where does it go?"
                 }
-              ]
+              ],
+              "tone": "light",
+              "kicker": "Sample data: Priya's tools"
             }
           },
           "startFrame": 0,
@@ -1197,7 +1228,7 @@
     },
     {
       "sceneId": "s25-b24-recall-q",
-      "durationInFrames": 306,
+      "durationInFrames": 394,
       "layers": [
         {
           "layerId": "s25-b24-recall-q-graphic",
@@ -1207,11 +1238,13 @@
             "componentId": "title-kinetic",
             "props": {
               "text": "Why is the tax tool **AI**, but not machine learning?",
-              "subtitle": "Sample data"
+              "subtitle": "Your turn",
+              "tone": "dark",
+              "kicker": "Sample data: check yourself"
             }
           },
           "startFrame": 0,
-          "durationInFrames": 306,
+          "durationInFrames": 394,
           "zIndex": 1
         }
       ],
@@ -1221,53 +1254,31 @@
       }
     },
     {
-      "sceneId": "s26-b24-recall-q-p2",
-      "durationInFrames": 92,
+      "sceneId": "s26-b25-recall-a",
+      "durationInFrames": 243,
       "layers": [
         {
-          "layerId": "s26-b24-recall-q-p2-presenter",
-          "kind": "presenter",
-          "source": {
-            "type": "component",
-            "componentId": "presenter",
-            "props": {
-              "mode": "placeholder",
-              "framing": "full",
-              "narrationOffsetMs": 240767,
-              "label": "Placeholder presenter - not a real person"
-            }
-          },
-          "startFrame": 0,
-          "durationInFrames": 92,
-          "zIndex": 1
-        }
-      ]
-    },
-    {
-      "sceneId": "s27-b25-recall-a",
-      "durationInFrames": 251,
-      "layers": [
-        {
-          "layerId": "s27-b25-recall-a-graphic",
+          "layerId": "s26-b25-recall-a-graphic",
           "kind": "graphic",
           "source": {
             "type": "component",
             "componentId": "statement-lines",
             "props": {
-              "heading": "Sample data: tax tool",
               "lines": [
                 "Expert rules and facts",
                 "No learning from data"
               ],
-              "avoidCorner": "top-right"
+              "avoidCorner": "top-right",
+              "tone": "green",
+              "kicker": "Sample data: check yourself"
             }
           },
           "startFrame": 0,
-          "durationInFrames": 251,
+          "durationInFrames": 243,
           "zIndex": 1
         },
         {
-          "layerId": "s27-b25-recall-a-presenter",
+          "layerId": "s26-b25-recall-a-presenter",
           "kind": "presenter",
           "source": {
             "type": "component",
@@ -1276,32 +1287,28 @@
               "mode": "placeholder",
               "framing": "bubble",
               "bubbleCorner": "top-right",
-              "narrationOffsetMs": 243600,
+              "narrationOffsetMs": 243700,
               "label": "Placeholder presenter - not a real person"
             }
           },
           "startFrame": 0,
-          "durationInFrames": 251,
+          "durationInFrames": 243,
           "zIndex": 10
         }
-      ],
-      "transitionIn": {
-        "type": "crossfade",
-        "durationInFrames": 7
-      }
+      ]
     },
     {
-      "sceneId": "s28-b26-both-rules",
-      "durationInFrames": 296,
+      "sceneId": "s27-b26-both-rules",
+      "durationInFrames": 300,
       "layers": [
         {
-          "layerId": "s28-b26-both-rules-graphic",
+          "layerId": "s27-b26-both-rules-graphic",
           "kind": "graphic",
           "source": {
             "type": "component",
             "componentId": "cards-row",
             "props": {
-              "heading": "Sample data: both use rules people wrote",
+              "heading": "Both use rules people wrote",
               "cards": [
                 {
                   "title": "Approval rule",
@@ -1312,15 +1319,17 @@
                   "icon": "calculator"
                 }
               ],
-              "avoidCorner": "top-right"
+              "avoidCorner": "top-right",
+              "tone": "green",
+              "kicker": "Sample data: two tools"
             }
           },
           "startFrame": 0,
-          "durationInFrames": 296,
+          "durationInFrames": 300,
           "zIndex": 1
         },
         {
-          "layerId": "s28-b26-both-rules-presenter",
+          "layerId": "s27-b26-both-rules-presenter",
           "kind": "presenter",
           "source": {
             "type": "component",
@@ -1329,12 +1338,60 @@
               "mode": "placeholder",
               "framing": "bubble",
               "bubbleCorner": "top-right",
-              "narrationOffsetMs": 251400,
+              "narrationOffsetMs": 251567,
               "label": "Placeholder presenter - not a real person"
             }
           },
           "startFrame": 0,
-          "durationInFrames": 296,
+          "durationInFrames": 300,
+          "zIndex": 10
+        }
+      ],
+      "transitionIn": {
+        "type": "crossfade",
+        "durationInFrames": 7
+      }
+    },
+    {
+      "sceneId": "s28-b27-approval-fixed",
+      "durationInFrames": 173,
+      "layers": [
+        {
+          "layerId": "s28-b27-approval-fixed-graphic",
+          "kind": "graphic",
+          "source": {
+            "type": "component",
+            "componentId": "statement-lines",
+            "props": {
+              "heading": "Approval rule",
+              "lines": [
+                "Same fixed check on every invoice"
+              ],
+              "avoidCorner": "top-right",
+              "tone": "green",
+              "kicker": "Sample data: two tools"
+            }
+          },
+          "startFrame": 0,
+          "durationInFrames": 173,
+          "zIndex": 1
+        },
+        {
+          "layerId": "s28-b27-approval-fixed-presenter",
+          "kind": "presenter",
+          "source": {
+            "type": "component",
+            "componentId": "presenter",
+            "props": {
+              "mode": "placeholder",
+              "framing": "bubble",
+              "bubbleCorner": "top-right",
+              "narrationOffsetMs": 261000,
+              "label": "Placeholder presenter - not a real person"
+            }
+          },
+          "startFrame": 0,
+          "durationInFrames": 173,
           "zIndex": 10
         }
       ],
@@ -1344,63 +1401,23 @@
       }
     },
     {
-      "sceneId": "s29-b27-approval-fixed",
-      "durationInFrames": 165,
-      "layers": [
-        {
-          "layerId": "s29-b27-approval-fixed-graphic",
-          "kind": "graphic",
-          "source": {
-            "type": "component",
-            "componentId": "statement-lines",
-            "props": {
-              "heading": "Sample data: approval rule",
-              "lines": [
-                "Same fixed check on every invoice"
-              ],
-              "avoidCorner": "top-right"
-            }
-          },
-          "startFrame": 0,
-          "durationInFrames": 165,
-          "zIndex": 1
-        },
-        {
-          "layerId": "s29-b27-approval-fixed-presenter",
-          "kind": "presenter",
-          "source": {
-            "type": "component",
-            "componentId": "presenter",
-            "props": {
-              "mode": "placeholder",
-              "framing": "bubble",
-              "bubbleCorner": "top-right",
-              "narrationOffsetMs": 261267,
-              "label": "Placeholder presenter - not a real person"
-            }
-          },
-          "startFrame": 0,
-          "durationInFrames": 165,
-          "zIndex": 10
-        }
-      ]
-    },
-    {
-      "sceneId": "s30-b28-tax-works-out",
+      "sceneId": "s29-b28-tax-works-out",
       "durationInFrames": 252,
       "layers": [
         {
-          "layerId": "s30-b28-tax-works-out-graphic",
+          "layerId": "s29-b28-tax-works-out-graphic",
           "kind": "graphic",
           "source": {
             "type": "component",
             "componentId": "statement-lines",
             "props": {
-              "heading": "Sample data: tax tool",
+              "heading": "Tax tool",
               "lines": [
                 "Works out answers for new cases"
               ],
-              "avoidCorner": "top-right"
+              "avoidCorner": "top-right",
+              "tone": "green",
+              "kicker": "Sample data: two tools"
             }
           },
           "startFrame": 0,
@@ -1408,7 +1425,7 @@
           "zIndex": 1
         },
         {
-          "layerId": "s30-b28-tax-works-out-presenter",
+          "layerId": "s29-b28-tax-works-out-presenter",
           "kind": "presenter",
           "source": {
             "type": "component",
@@ -1428,22 +1445,23 @@
       ]
     },
     {
-      "sceneId": "s31-b29-where-ends",
+      "sceneId": "s30-b29-where-ends",
       "durationInFrames": 213,
       "layers": [
         {
-          "layerId": "s31-b29-where-ends-graphic",
+          "layerId": "s30-b29-where-ends-graphic",
           "kind": "graphic",
           "source": {
             "type": "component",
             "componentId": "statement-lines",
             "props": {
-              "heading": "Where does **AI** end?",
               "lines": [
                 "Official sources differ",
                 "We use the Commission's line"
               ],
-              "avoidCorner": "top-right"
+              "avoidCorner": "top-right",
+              "tone": "green",
+              "kicker": "Where AI ends"
             }
           },
           "startFrame": 0,
@@ -1451,7 +1469,7 @@
           "zIndex": 1
         },
         {
-          "layerId": "s31-b29-where-ends-presenter",
+          "layerId": "s30-b29-where-ends-presenter",
           "kind": "presenter",
           "source": {
             "type": "component",
@@ -1471,11 +1489,11 @@
       ]
     },
     {
-      "sceneId": "s32-b30-commission-line",
-      "durationInFrames": 237,
+      "sceneId": "s31-b30-commission-line",
+      "durationInFrames": 228,
       "layers": [
         {
-          "layerId": "s32-b30-commission-line-graphic",
+          "layerId": "s31-b30-commission-line-graphic",
           "kind": "graphic",
           "source": {
             "type": "component",
@@ -1486,15 +1504,17 @@
                 "European Commission guidelines",
                 "Fixed rules only: outside AI"
               ],
-              "avoidCorner": "top-right"
+              "avoidCorner": "top-right",
+              "tone": "green",
+              "kicker": "Where AI ends"
             }
           },
           "startFrame": 0,
-          "durationInFrames": 237,
+          "durationInFrames": 228,
           "zIndex": 1
         },
         {
-          "layerId": "s32-b30-commission-line-presenter",
+          "layerId": "s31-b30-commission-line-presenter",
           "kind": "presenter",
           "source": {
             "type": "component",
@@ -1508,17 +1528,17 @@
             }
           },
           "startFrame": 0,
-          "durationInFrames": 237,
+          "durationInFrames": 228,
           "zIndex": 10
         }
       ]
     },
     {
-      "sceneId": "s33-b30-commission-line-p2",
-      "durationInFrames": 179,
+      "sceneId": "s32-b30-commission-line-p2",
+      "durationInFrames": 180,
       "layers": [
         {
-          "layerId": "s33-b30-commission-line-p2-presenter",
+          "layerId": "s32-b30-commission-line-p2-presenter",
           "kind": "presenter",
           "source": {
             "type": "component",
@@ -1526,32 +1546,28 @@
             "props": {
               "mode": "placeholder",
               "framing": "full",
-              "narrationOffsetMs": 289600,
+              "narrationOffsetMs": 289867,
               "label": "Placeholder presenter - not a real person"
             }
           },
           "startFrame": 0,
-          "durationInFrames": 179,
+          "durationInFrames": 180,
           "zIndex": 1
         }
-      ],
-      "transitionIn": {
-        "type": "slide",
-        "durationInFrames": 17
-      }
+      ]
     },
     {
-      "sceneId": "s34-b31-outside-vendor",
-      "durationInFrames": 336,
+      "sceneId": "s33-b31-outside-vendor",
+      "durationInFrames": 344,
       "layers": [
         {
-          "layerId": "s34-b31-outside-vendor-graphic",
+          "layerId": "s33-b31-outside-vendor-graphic",
           "kind": "graphic",
           "source": {
             "type": "component",
             "componentId": "nested-rings",
             "props": {
-              "heading": "Sample data: Priya's tools",
+              "heading": "When a vendor says AI",
               "rings": [
                 {
                   "id": "ai",
@@ -1611,25 +1627,31 @@
                   "note": "Approval rule stays outside"
                 },
                 {
-                  "atMs": 5427,
+                  "atMs": 5694,
                   "focus": "all",
                   "note": "Ask what it learns from"
                 }
-              ]
+              ],
+              "tone": "green",
+              "kicker": "Sample data: Priya's tools"
             }
           },
           "startFrame": 0,
-          "durationInFrames": 336,
+          "durationInFrames": 344,
           "zIndex": 1
         }
-      ]
+      ],
+      "transitionIn": {
+        "type": "slide",
+        "durationInFrames": 17
+      }
     },
     {
-      "sceneId": "s35-b32-confident-false",
+      "sceneId": "s34-b32-confident-false",
       "durationInFrames": 201,
       "layers": [
         {
-          "layerId": "s35-b32-confident-false-graphic",
+          "layerId": "s34-b32-confident-false-graphic",
           "kind": "graphic",
           "source": {
             "type": "component",
@@ -1637,7 +1659,9 @@
             "props": {
               "text": "Confident but **false**",
               "subtitle": "Generative AI output can be both",
-              "avoidCorner": "top-right"
+              "avoidCorner": "top-right",
+              "tone": "green",
+              "kicker": "Where AI ends"
             }
           },
           "startFrame": 0,
@@ -1645,7 +1669,7 @@
           "zIndex": 1
         },
         {
-          "layerId": "s35-b32-confident-false-presenter",
+          "layerId": "s34-b32-confident-false-presenter",
           "kind": "presenter",
           "source": {
             "type": "component",
@@ -1665,11 +1689,11 @@
       ]
     },
     {
-      "sceneId": "s36-b33-responsible",
-      "durationInFrames": 169,
+      "sceneId": "s35-b33-responsible",
+      "durationInFrames": 165,
       "layers": [
         {
-          "layerId": "s36-b33-responsible-graphic",
+          "layerId": "s35-b33-responsible-graphic",
           "kind": "graphic",
           "source": {
             "type": "component",
@@ -1677,15 +1701,17 @@
             "props": {
               "text": "You stay **responsible**",
               "subtitle": "For anything you send or decide",
-              "avoidCorner": "top-right"
+              "avoidCorner": "top-right",
+              "tone": "blue",
+              "kicker": "Use it responsibly"
             }
           },
           "startFrame": 0,
-          "durationInFrames": 169,
+          "durationInFrames": 165,
           "zIndex": 1
         },
         {
-          "layerId": "s36-b33-responsible-presenter",
+          "layerId": "s35-b33-responsible-presenter",
           "kind": "presenter",
           "source": {
             "type": "component",
@@ -1699,17 +1725,17 @@
             }
           },
           "startFrame": 0,
-          "durationInFrames": 169,
+          "durationInFrames": 165,
           "zIndex": 10
         }
       ]
     },
     {
-      "sceneId": "s37-b34-verify",
-      "durationInFrames": 264,
+      "sceneId": "s36-b34-verify",
+      "durationInFrames": 256,
       "layers": [
         {
-          "layerId": "s37-b34-verify-graphic",
+          "layerId": "s36-b34-verify-graphic",
           "kind": "graphic",
           "source": {
             "type": "component",
@@ -1726,15 +1752,17 @@
                   "icon": "calendar-check"
                 }
               ],
-              "avoidCorner": "bottom-right"
+              "avoidCorner": "top-right",
+              "tone": "blue",
+              "kicker": "Use it responsibly"
             }
           },
           "startFrame": 0,
-          "durationInFrames": 264,
+          "durationInFrames": 256,
           "zIndex": 1
         },
         {
-          "layerId": "s37-b34-verify-presenter",
+          "layerId": "s36-b34-verify-presenter",
           "kind": "presenter",
           "source": {
             "type": "component",
@@ -1742,27 +1770,23 @@
             "props": {
               "mode": "placeholder",
               "framing": "bubble",
-              "bubbleCorner": "bottom-right",
-              "narrationOffsetMs": 318867,
+              "bubbleCorner": "top-right",
+              "narrationOffsetMs": 318967,
               "label": "Placeholder presenter - not a real person"
             }
           },
           "startFrame": 0,
-          "durationInFrames": 264,
+          "durationInFrames": 256,
           "zIndex": 10
         }
-      ],
-      "transitionIn": {
-        "type": "crossfade",
-        "durationInFrames": 7
-      }
+      ]
     },
     {
-      "sceneId": "s38-b35-data",
+      "sceneId": "s37-b35-data",
       "durationInFrames": 312,
       "layers": [
         {
-          "layerId": "s38-b35-data-graphic",
+          "layerId": "s37-b35-data-graphic",
           "kind": "graphic",
           "source": {
             "type": "component",
@@ -1772,11 +1796,59 @@
               "lines": [
                 "No personal, customer or confidential data",
                 "Ask your policy owner"
-              ]
+              ],
+              "avoidCorner": "bottom-right",
+              "tone": "blue",
+              "kicker": "Use it responsibly"
             }
           },
           "startFrame": 0,
           "durationInFrames": 312,
+          "zIndex": 1
+        },
+        {
+          "layerId": "s37-b35-data-presenter",
+          "kind": "presenter",
+          "source": {
+            "type": "component",
+            "componentId": "presenter",
+            "props": {
+              "mode": "placeholder",
+              "framing": "bubble",
+              "bubbleCorner": "bottom-right",
+              "narrationOffsetMs": 327267,
+              "label": "Placeholder presenter - not a real person"
+            }
+          },
+          "startFrame": 0,
+          "durationInFrames": 312,
+          "zIndex": 10
+        }
+      ],
+      "transitionIn": {
+        "type": "crossfade",
+        "durationInFrames": 7
+      }
+    },
+    {
+      "sceneId": "s38-b36-try-title",
+      "durationInFrames": 177,
+      "layers": [
+        {
+          "layerId": "s38-b36-try-title-graphic",
+          "kind": "graphic",
+          "source": {
+            "type": "component",
+            "componentId": "title-kinetic",
+            "props": {
+              "text": "Five short cases",
+              "subtitle": "In the handout",
+              "tone": "blue",
+              "kicker": "Try it"
+            }
+          },
+          "startFrame": 0,
+          "durationInFrames": 177,
           "zIndex": 1
         }
       ],
@@ -1786,75 +1858,33 @@
       }
     },
     {
-      "sceneId": "s39-b36-try-labels",
-      "durationInFrames": 453,
+      "sceneId": "s39-b37-label",
+      "durationInFrames": 303,
       "layers": [
         {
-          "layerId": "s39-b36-try-labels-graphic",
+          "layerId": "s39-b37-label-graphic",
           "kind": "graphic",
           "source": {
             "type": "component",
-            "componentId": "nested-rings",
+            "componentId": "cards-row",
             "props": {
-              "rings": [
+              "heading": "Label each case",
+              "cards": [
                 {
-                  "id": "ai",
-                  "label": "AI"
+                  "title": "Fixed rules",
+                  "icon": "clipboard-check"
                 },
                 {
-                  "id": "ml",
-                  "label": "Machine learning"
-                },
-                {
-                  "id": "genai",
-                  "label": "Generative AI"
+                  "title": "AI, machine learning, generative AI",
+                  "icon": "cpu"
                 }
               ],
-              "chips": [
-                {
-                  "id": "fixed",
-                  "label": "Fixed rules",
-                  "at": "outside"
-                }
-              ],
-              "steps": [
-                {
-                  "atMs": 0,
-                  "focus": "all",
-                  "hide": [
-                    "fixed"
-                  ],
-                  "note": "Five short cases in the handout"
-                },
-                {
-                  "atMs": 6671,
-                  "focus": "none",
-                  "show": [
-                    "fixed"
-                  ]
-                },
-                {
-                  "atMs": 7605,
-                  "focus": "ai"
-                },
-                {
-                  "atMs": 7957,
-                  "focus": "ml"
-                },
-                {
-                  "atMs": 9295,
-                  "focus": "genai"
-                },
-                {
-                  "atMs": 10526,
-                  "focus": "all",
-                  "note": "Some cases fit several labels"
-                }
-              ]
+              "tone": "blue",
+              "kicker": "Try it"
             }
           },
           "startFrame": 0,
-          "durationInFrames": 453,
+          "durationInFrames": 303,
           "zIndex": 1
         }
       ],
@@ -1864,72 +1894,32 @@
       }
     },
     {
-      "sceneId": "s40-b37-questions",
+      "sceneId": "s40-b38-questions",
       "durationInFrames": 237,
       "layers": [
         {
-          "layerId": "s40-b37-questions-graphic",
+          "layerId": "s40-b38-questions-graphic",
           "kind": "graphic",
           "source": {
             "type": "component",
-            "componentId": "cards-row",
+            "componentId": "statement-lines",
             "props": {
-              "cards": [
-                {
-                  "index": "1",
-                  "title": "Learned from what?",
-                  "icon": "book-open"
-                },
-                {
-                  "index": "2",
-                  "title": "Who wrote the rules?",
-                  "icon": "users"
-                },
-                {
-                  "index": "3",
-                  "title": "Creates new content?",
-                  "icon": "sparkles"
-                }
-              ]
+              "lines": [
+                "Learned from what?",
+                "Who wrote the rules?",
+                "Creates new content?"
+              ],
+              "avoidCorner": "top-right",
+              "tone": "blue",
+              "kicker": "Try it"
             }
           },
           "startFrame": 0,
           "durationInFrames": 237,
           "zIndex": 1
-        }
-      ]
-    },
-    {
-      "sceneId": "s41-b38-time-cases",
-      "durationInFrames": 213,
-      "layers": [
-        {
-          "layerId": "s41-b38-time-cases-graphic",
-          "kind": "graphic",
-          "source": {
-            "type": "component",
-            "componentId": "cards-row",
-            "props": {
-              "cards": [
-                {
-                  "title": "10 minutes at most",
-                  "icon": "clock"
-                },
-                {
-                  "title": "Invented cases",
-                  "body": "No confidential data",
-                  "icon": "file-text"
-                }
-              ],
-              "avoidCorner": "top-right"
-            }
-          },
-          "startFrame": 0,
-          "durationInFrames": 213,
-          "zIndex": 1
         },
         {
-          "layerId": "s41-b38-time-cases-presenter",
+          "layerId": "s40-b38-questions-presenter",
           "kind": "presenter",
           "source": {
             "type": "component",
@@ -1938,7 +1928,58 @@
               "mode": "placeholder",
               "framing": "bubble",
               "bubbleCorner": "top-right",
-              "narrationOffsetMs": 360267,
+              "narrationOffsetMs": 352867,
+              "label": "Placeholder presenter - not a real person"
+            }
+          },
+          "startFrame": 0,
+          "durationInFrames": 237,
+          "zIndex": 10
+        }
+      ]
+    },
+    {
+      "sceneId": "s41-b39-time-cases",
+      "durationInFrames": 213,
+      "layers": [
+        {
+          "layerId": "s41-b39-time-cases-graphic",
+          "kind": "graphic",
+          "source": {
+            "type": "component",
+            "componentId": "cards-row",
+            "props": {
+              "heading": "10 minutes at most",
+              "cards": [
+                {
+                  "title": "Invented cases",
+                  "icon": "file-text"
+                },
+                {
+                  "title": "No confidential data",
+                  "icon": "ban"
+                }
+              ],
+              "avoidCorner": "top-right",
+              "tone": "blue",
+              "kicker": "Try it"
+            }
+          },
+          "startFrame": 0,
+          "durationInFrames": 213,
+          "zIndex": 1
+        },
+        {
+          "layerId": "s41-b39-time-cases-presenter",
+          "kind": "presenter",
+          "source": {
+            "type": "component",
+            "componentId": "presenter",
+            "props": {
+              "mode": "placeholder",
+              "framing": "bubble",
+              "bubbleCorner": "top-right",
+              "narrationOffsetMs": 360767,
               "label": "Placeholder presenter - not a real person"
             }
           },
@@ -1949,11 +1990,11 @@
       ]
     },
     {
-      "sceneId": "s42-b39-done-when",
+      "sceneId": "s42-b40-done-when",
       "durationInFrames": 234,
       "layers": [
         {
-          "layerId": "s42-b39-done-when-graphic",
+          "layerId": "s42-b40-done-when-graphic",
           "kind": "graphic",
           "source": {
             "type": "component",
@@ -1964,7 +2005,9 @@
                 "Every case has a label",
                 "You can say why"
               ],
-              "avoidCorner": "bottom-right"
+              "avoidCorner": "bottom-right",
+              "tone": "blue",
+              "kicker": "Try it"
             }
           },
           "startFrame": 0,
@@ -1972,7 +2015,7 @@
           "zIndex": 1
         },
         {
-          "layerId": "s42-b39-done-when-presenter",
+          "layerId": "s42-b40-done-when-presenter",
           "kind": "presenter",
           "source": {
             "type": "component",
@@ -1981,7 +2024,7 @@
               "mode": "placeholder",
               "framing": "bubble",
               "bubbleCorner": "bottom-right",
-              "narrationOffsetMs": 367367,
+              "narrationOffsetMs": 367867,
               "label": "Placeholder presenter - not a real person"
             }
           },
@@ -1992,16 +2035,17 @@
       ]
     },
     {
-      "sceneId": "s43-b40-check-tools",
-      "durationInFrames": 380,
+      "sceneId": "s43-b41-check-tools",
+      "durationInFrames": 375,
       "layers": [
         {
-          "layerId": "s43-b40-check-tools-graphic",
+          "layerId": "s43-b41-check-tools-graphic",
           "kind": "graphic",
           "source": {
             "type": "component",
             "componentId": "cards-row",
             "props": {
+              "heading": "Check your work",
               "cards": [
                 {
                   "title": "Compare with the answer key",
@@ -2012,11 +2056,13 @@
                   "body": "No AI tool needed",
                   "icon": "pencil"
                 }
-              ]
+              ],
+              "tone": "blue",
+              "kicker": "Try it"
             }
           },
           "startFrame": 0,
-          "durationInFrames": 380,
+          "durationInFrames": 375,
           "zIndex": 1
         }
       ],
@@ -2026,248 +2072,31 @@
       }
     },
     {
-      "sceneId": "s44-b41-recap-rings-1",
-      "durationInFrames": 545,
+      "sceneId": "s44-b42-recap-ai",
+      "durationInFrames": 225,
       "layers": [
         {
-          "layerId": "s44-b41-recap-rings-1-graphic",
-          "kind": "graphic",
-          "source": {
-            "type": "component",
-            "componentId": "nested-rings",
-            "props": {
-              "heading": "Sample data: Priya's tools",
-              "rings": [
-                {
-                  "id": "ai",
-                  "label": "AI"
-                },
-                {
-                  "id": "ml",
-                  "label": "Machine learning"
-                },
-                {
-                  "id": "genai",
-                  "label": "Generative AI"
-                }
-              ],
-              "chips": [
-                {
-                  "id": "tax",
-                  "label": "Tax tool",
-                  "at": "ai"
-                },
-                {
-                  "id": "approval",
-                  "label": "Approval rule",
-                  "at": "outside"
-                }
-              ],
-              "steps": [
-                {
-                  "atMs": 0,
-                  "focus": "ai",
-                  "hide": [
-                    "tax",
-                    "approval"
-                  ],
-                  "note": "Works out outputs from what it receives"
-                },
-                {
-                  "atMs": 7100,
-                  "focus": "ml",
-                  "note": "A technique inside AI that typically learns from examples"
-                },
-                {
-                  "atMs": 12100,
-                  "focus": "genai",
-                  "note": "Typically creates new content"
-                }
-              ]
-            }
-          },
-          "startFrame": 0,
-          "durationInFrames": 545,
-          "zIndex": 1
-        }
-      ],
-      "transitionIn": {
-        "type": "slide",
-        "durationInFrames": 17
-      }
-    },
-    {
-      "sceneId": "s45-b42-recap-rings-2",
-      "durationInFrames": 486,
-      "layers": [
-        {
-          "layerId": "s45-b42-recap-rings-2-graphic",
-          "kind": "graphic",
-          "source": {
-            "type": "component",
-            "componentId": "nested-rings",
-            "props": {
-              "heading": "Sample data: Priya's tools",
-              "rings": [
-                {
-                  "id": "ai",
-                  "label": "AI"
-                },
-                {
-                  "id": "ml",
-                  "label": "Machine learning"
-                },
-                {
-                  "id": "genai",
-                  "label": "Generative AI"
-                }
-              ],
-              "chips": [
-                {
-                  "id": "tax",
-                  "label": "Tax tool",
-                  "at": "ai"
-                },
-                {
-                  "id": "approval",
-                  "label": "Approval rule",
-                  "at": "outside"
-                }
-              ],
-              "steps": [
-                {
-                  "atMs": 0,
-                  "focus": "all",
-                  "show": [
-                    "tax"
-                  ],
-                  "hide": [
-                    "approval"
-                  ]
-                },
-                {
-                  "atMs": 1606,
-                  "focus": "ai",
-                  "note": "Expert rules and facts: AI too"
-                },
-                {
-                  "atMs": 7233,
-                  "focus": "none",
-                  "show": [
-                    "approval"
-                  ],
-                  "note": "Commission's line, November 2026: fixed rules sit outside"
-                }
-              ]
-            }
-          },
-          "startFrame": 0,
-          "durationInFrames": 486,
-          "zIndex": 1
-        }
-      ]
-    },
-    {
-      "sceneId": "s46-b43-recap-question",
-      "durationInFrames": 334,
-      "layers": [
-        {
-          "layerId": "s46-b43-recap-question-graphic",
-          "kind": "graphic",
-          "source": {
-            "type": "component",
-            "componentId": "cards-row",
-            "props": {
-              "pill": "Recap",
-              "cards": [
-                {
-                  "title": "AI",
-                  "icon": "cpu"
-                },
-                {
-                  "title": "Machine learning",
-                  "icon": "brain"
-                },
-                {
-                  "title": "Generative AI",
-                  "icon": "sparkles"
-                }
-              ]
-            }
-          },
-          "startFrame": 0,
-          "durationInFrames": 334,
-          "zIndex": 1
-        }
-      ]
-    },
-    {
-      "sceneId": "s47-b44-close-keep",
-      "durationInFrames": 286,
-      "layers": [
-        {
-          "layerId": "s47-b44-close-keep-graphic",
+          "layerId": "s44-b42-recap-ai-graphic",
           "kind": "graphic",
           "source": {
             "type": "component",
             "componentId": "statement-lines",
             "props": {
-              "heading": "Keep the rings in mind",
               "lines": [
-                "Try the handout exercise"
+                "AI: the widest ring",
+                "Works out outputs from what it receives"
               ],
-              "avoidCorner": "bottom-left"
+              "avoidCorner": "bottom-right",
+              "tone": "light",
+              "kicker": "Recap"
             }
           },
           "startFrame": 0,
-          "durationInFrames": 286,
+          "durationInFrames": 225,
           "zIndex": 1
         },
         {
-          "layerId": "s47-b44-close-keep-presenter",
-          "kind": "presenter",
-          "source": {
-            "type": "component",
-            "componentId": "presenter",
-            "props": {
-              "mode": "placeholder",
-              "framing": "bubble",
-              "bubbleCorner": "bottom-left",
-              "narrationOffsetMs": 431633,
-              "label": "Placeholder presenter - not a real person"
-            }
-          },
-          "startFrame": 0,
-          "durationInFrames": 286,
-          "zIndex": 10
-        }
-      ],
-      "transitionIn": {
-        "type": "slide",
-        "durationInFrames": 17
-      }
-    },
-    {
-      "sceneId": "s48-b45-next-lesson",
-      "durationInFrames": 193,
-      "layers": [
-        {
-          "layerId": "s48-b45-next-lesson-graphic",
-          "kind": "graphic",
-          "source": {
-            "type": "component",
-            "componentId": "title-kinetic",
-            "props": {
-              "text": "Next: how a **chat assistant** writes its answers",
-              "avoidCorner": "bottom-right"
-            }
-          },
-          "startFrame": 0,
-          "durationInFrames": 193,
-          "zIndex": 1
-        },
-        {
-          "layerId": "s48-b45-next-lesson-presenter",
+          "layerId": "s44-b42-recap-ai-presenter",
           "kind": "presenter",
           "source": {
             "type": "component",
@@ -2276,7 +2105,259 @@
               "mode": "placeholder",
               "framing": "bubble",
               "bubbleCorner": "bottom-right",
-              "narrationOffsetMs": 441167,
+              "narrationOffsetMs": 387367,
+              "label": "Placeholder presenter - not a real person"
+            }
+          },
+          "startFrame": 0,
+          "durationInFrames": 225,
+          "zIndex": 10
+        }
+      ],
+      "transitionIn": {
+        "type": "crossfade",
+        "durationInFrames": 7
+      }
+    },
+    {
+      "sceneId": "s45-b43-recap-inside",
+      "durationInFrames": 347,
+      "layers": [
+        {
+          "layerId": "s45-b43-recap-inside-graphic",
+          "kind": "graphic",
+          "source": {
+            "type": "component",
+            "componentId": "cards-row",
+            "props": {
+              "heading": "Two rings inside AI",
+              "cards": [
+                {
+                  "title": "Machine learning",
+                  "body": "Typically learns from examples",
+                  "icon": "brain"
+                },
+                {
+                  "title": "Generative AI",
+                  "body": "Typically creates new content",
+                  "icon": "sparkles"
+                }
+              ],
+              "tone": "light",
+              "kicker": "Recap"
+            }
+          },
+          "startFrame": 0,
+          "durationInFrames": 347,
+          "zIndex": 1
+        }
+      ],
+      "transitionIn": {
+        "type": "slide",
+        "durationInFrames": 17
+      }
+    },
+    {
+      "sceneId": "s46-b44-recap-rules",
+      "durationInFrames": 234,
+      "layers": [
+        {
+          "layerId": "s46-b44-recap-rules-graphic",
+          "kind": "graphic",
+          "source": {
+            "type": "component",
+            "componentId": "statement-lines",
+            "props": {
+              "lines": [
+                "Expert rules and facts",
+                "AI too, not machine learning"
+              ],
+              "avoidCorner": "top-right",
+              "tone": "light",
+              "kicker": "Recap"
+            }
+          },
+          "startFrame": 0,
+          "durationInFrames": 234,
+          "zIndex": 1
+        },
+        {
+          "layerId": "s46-b44-recap-rules-presenter",
+          "kind": "presenter",
+          "source": {
+            "type": "component",
+            "componentId": "presenter",
+            "props": {
+              "mode": "placeholder",
+              "framing": "bubble",
+              "bubbleCorner": "top-right",
+              "narrationOffsetMs": 405867,
+              "label": "Placeholder presenter - not a real person"
+            }
+          },
+          "startFrame": 0,
+          "durationInFrames": 234,
+          "zIndex": 10
+        }
+      ]
+    },
+    {
+      "sceneId": "s47-b45-recap-line",
+      "durationInFrames": 284,
+      "layers": [
+        {
+          "layerId": "s47-b45-recap-line-graphic",
+          "kind": "graphic",
+          "source": {
+            "type": "component",
+            "componentId": "statement-lines",
+            "props": {
+              "lines": [
+                "Commission's line, November 2026",
+                "Fixed rules sit outside AI"
+              ],
+              "avoidCorner": "bottom-left",
+              "tone": "light",
+              "kicker": "Recap"
+            }
+          },
+          "startFrame": 0,
+          "durationInFrames": 284,
+          "zIndex": 1
+        },
+        {
+          "layerId": "s47-b45-recap-line-presenter",
+          "kind": "presenter",
+          "source": {
+            "type": "component",
+            "componentId": "presenter",
+            "props": {
+              "mode": "placeholder",
+              "framing": "bubble",
+              "bubbleCorner": "bottom-left",
+              "narrationOffsetMs": 413100,
+              "label": "Placeholder presenter - not a real person"
+            }
+          },
+          "startFrame": 0,
+          "durationInFrames": 284,
+          "zIndex": 10
+        }
+      ],
+      "transitionIn": {
+        "type": "slide",
+        "durationInFrames": 17
+      }
+    },
+    {
+      "sceneId": "s48-b46-recap-question",
+      "durationInFrames": 329,
+      "layers": [
+        {
+          "layerId": "s48-b46-recap-question-graphic",
+          "kind": "graphic",
+          "source": {
+            "type": "component",
+            "componentId": "statement-lines",
+            "props": {
+              "lines": [
+                "AI",
+                "Machine learning",
+                "Generative AI"
+              ],
+              "tone": "dark",
+              "kicker": "Recap"
+            }
+          },
+          "startFrame": 0,
+          "durationInFrames": 329,
+          "zIndex": 1
+        }
+      ]
+    },
+    {
+      "sceneId": "s49-b47-close-keep",
+      "durationInFrames": 281,
+      "layers": [
+        {
+          "layerId": "s49-b47-close-keep-graphic",
+          "kind": "graphic",
+          "source": {
+            "type": "component",
+            "componentId": "statement-lines",
+            "props": {
+              "lines": [
+                "Keep the rings in mind",
+                "Try the handout exercise"
+              ],
+              "avoidCorner": "top-right",
+              "tone": "sand",
+              "kicker": "Before you go"
+            }
+          },
+          "startFrame": 0,
+          "durationInFrames": 281,
+          "zIndex": 1
+        },
+        {
+          "layerId": "s49-b47-close-keep-presenter",
+          "kind": "presenter",
+          "source": {
+            "type": "component",
+            "componentId": "presenter",
+            "props": {
+              "mode": "placeholder",
+              "framing": "bubble",
+              "bubbleCorner": "top-right",
+              "narrationOffsetMs": 433300,
+              "label": "Placeholder presenter - not a real person"
+            }
+          },
+          "startFrame": 0,
+          "durationInFrames": 281,
+          "zIndex": 10
+        }
+      ],
+      "transitionIn": {
+        "type": "crossfade",
+        "durationInFrames": 7
+      }
+    },
+    {
+      "sceneId": "s50-b48-next-lesson",
+      "durationInFrames": 193,
+      "layers": [
+        {
+          "layerId": "s50-b48-next-lesson-graphic",
+          "kind": "graphic",
+          "source": {
+            "type": "component",
+            "componentId": "statement-lines",
+            "props": {
+              "lines": [
+                "How a **chat assistant**",
+                "writes its answers"
+              ],
+              "avoidCorner": "top-right",
+              "tone": "sand",
+              "kicker": "Next lesson"
+            }
+          },
+          "startFrame": 0,
+          "durationInFrames": 193,
+          "zIndex": 1
+        },
+        {
+          "layerId": "s50-b48-next-lesson-presenter",
+          "kind": "presenter",
+          "source": {
+            "type": "component",
+            "componentId": "presenter",
+            "props": {
+              "mode": "placeholder",
+              "framing": "bubble",
+              "bubbleCorner": "top-right",
+              "narrationOffsetMs": 442667,
               "label": "Placeholder presenter - not a real person"
             }
           },
@@ -2287,11 +2368,11 @@
       ]
     },
     {
-      "sceneId": "s49-b46-thanks",
+      "sceneId": "s51-b49-thanks",
       "durationInFrames": 154,
       "layers": [
         {
-          "layerId": "s49-b46-thanks-presenter",
+          "layerId": "s51-b49-thanks-presenter",
           "kind": "presenter",
           "source": {
             "type": "component",
@@ -2299,7 +2380,7 @@
             "props": {
               "mode": "placeholder",
               "framing": "full",
-              "narrationOffsetMs": 447367,
+              "narrationOffsetMs": 448867,
               "label": "Placeholder presenter - not a real person"
             }
           },

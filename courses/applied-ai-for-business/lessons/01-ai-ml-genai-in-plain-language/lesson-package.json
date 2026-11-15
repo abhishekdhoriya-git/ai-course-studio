@@ -99,28 +99,28 @@
         "segmentId": "s01-hook-b",
         "narration": "A spam filter, a fixed approval rule, a chat assistant: which of these are AI?",
         "onScreenText": "Spam filter\nApproval rule\nChat assistant",
-        "visualIntent": "Show: three everyday tools side by side, each named | Job: compare | Spoken: A spam filter, a fixed approval rule, a chat assistant: which of these are AI?",
+        "visualIntent": "Show: the three everyday tools as three large lines, one at a time: spam filter, approval rule, chat assistant | Job: compare | Spoken: A spam filter, a fixed approval rule, a chat assistant: which of these are AI?",
         "targetSeconds": 6.2
       },
       {
         "segmentId": "s01-hook-c",
         "narration": "So what does the word AI really cover, and what does it leave out?",
-        "onScreenText": "What does AI really cover?\nWhat does it leave out?",
-        "visualIntent": "Show: the lesson question in large type, one line at a time | Job: highlight | Spoken: So what does the word AI really cover, and what does it leave out?",
+        "onScreenText": "The question\nWhat does AI really cover?\nWhat does it leave out?",
+        "visualIntent": "Show: the lesson question in large type on a dark background, one line at a time | Job: highlight | Spoken: So what does the word AI really cover, and what does it leave out?",
         "targetSeconds": 5.8
       },
       {
         "segmentId": "s02-outcome-a",
         "narration": "By the end, you can explain what AI, machine learning and generative AI each mean, and how they fit together.",
-        "onScreenText": "AI, machine learning and generative AI\nIn plain language",
+        "onScreenText": "This lesson\nAI, machine learning and generative AI\nIn plain language",
         "visualIntent": "Show: the lesson title naming the three terms | Job: label | Spoken: By the end, you can explain what AI, machine learning and generative AI each mean, and how they fit together.",
         "targetSeconds": 8.3
       },
       {
         "segmentId": "s02-outcome-b",
         "narration": "We will not cover how a chat assistant builds its answers. That is the next lesson.",
-        "onScreenText": "Not covered today\nHow a chat assistant builds its answers",
-        "visualIntent": "Show: a heading for what this lesson leaves out, then the one topic kept for next time | Job: label | Spoken: We will not cover how a chat assistant builds its answers. That is the next lesson.",
+        "onScreenText": "Not covered today\nHow a chat assistant builds its answers\nNext lesson",
+        "visualIntent": "Show: a heading for what this lesson leaves out, the one topic kept for next time, and a label saying it comes next lesson | Job: label | Spoken: We will not cover how a chat assistant builds its answers. That is the next lesson.",
         "targetSeconds": 6.6
       },
       {
@@ -133,15 +133,15 @@
       {
         "segmentId": "s03-example-a",
         "narration": "Here is a made-up example, with invented names, tools and rules. Priya leads the team that pays supplier invoices at a distribution company.",
-        "onScreenText": "Meet Priya\nSample data: supplier invoices team",
-        "visualIntent": "Show: the invented character's name as a title, marked as sample data | Job: label | Spoken: Here is a made-up example with invented names, tools and rules. Priya leads the team that pays supplier invoices.",
+        "onScreenText": "Sample data: made-up example\nMeet Priya\nSupplier invoices team",
+        "visualIntent": "Show: the invented character's name as a title with her team below it, marked as sample data | Job: label | Spoken: Here is a made-up example with invented names, tools and rules. Priya leads the team that pays supplier invoices.",
         "targetSeconds": 9.9
       },
       {
         "segmentId": "s03-example-b",
         "narration": "On Monday, four things happen. First, the finance system sends every invoice above ten thousand US dollars to the director for approval. A person wrote that rule, and it treats every invoice the same way.",
-        "onScreenText": "Sample data: approval rule\nOver 10,000 USD: director approves",
-        "visualIntent": "Show: the first Monday event as a rule: invoices over ten thousand US dollars go to the director | Job: sequence | Spoken: On Monday, four things happen. First, the finance system sends large invoices to the director for approval.",
+        "onScreenText": "Sample data: approvals\nOver 10,000 USD: director approves\nWritten by a person",
+        "visualIntent": "Show: the first Monday event as a rule: invoices over ten thousand US dollars go to the director, and a person wrote the rule | Job: sequence | Spoken: On Monday, four things happen. First, the finance system sends large invoices to the director for approval.",
         "targetSeconds": 14.5
       },
       {
@@ -154,8 +154,8 @@
       {
         "segmentId": "s03-example-d",
         "narration": "The filter was shown many messages that people had marked as spam, and it picked up the patterns. Priya opens the spam folder to check the move was right.",
-        "onScreenText": "Sample data: spam filter\nLearned from examples\nPriya checks the move",
-        "visualIntent": "Show: two cards: the filter learned from messages people marked as spam, and Priya checks the move | Job: sequence | Spoken: The filter was shown many messages marked as spam and picked up the patterns. Priya checks the move was right.",
+        "onScreenText": "Learned, then checked\nLearned from examples\nPriya checks the move",
+        "visualIntent": "Show: two cards under a short heading: the filter learned from messages people marked as spam, and Priya checks the move | Job: sequence | Spoken: The filter was shown many messages marked as spam and picked up the patterns. Priya checks the move was right.",
         "targetSeconds": 12
       },
       {
@@ -182,15 +182,15 @@
       {
         "segmentId": "s03-example-h",
         "narration": "Chained together, the rules give code B, even though nobody entered this supplier in advance.",
-        "onScreenText": "Chained rules give code B\nSample data: supplier never entered",
-        "visualIntent": "Show: the result of the three rules chained together: code B | Job: highlight | Spoken: Chained together, the rules give code B, even though nobody entered this supplier in advance.",
+        "onScreenText": "Sample data: tax rules\nChained rules give code B\nSupplier never entered",
+        "visualIntent": "Show: the result of the three rules chained together: code B, for a supplier nobody entered in advance | Job: highlight | Spoken: Chained together, the rules give code B, even though nobody entered this supplier in advance.",
         "targetSeconds": 6.2
       },
       {
         "segmentId": "s03-example-i",
         "narration": "The tool learned nothing from data, because experts wrote every rule. Priya still confirms the code with her tax team.",
-        "onScreenText": "Sample data: tax tool\nLearned nothing from data\nPriya confirms the code",
-        "visualIntent": "Show: two cards: the tool learned nothing from data, and Priya still confirms the code with her tax team | Job: compare | Spoken: The tool learned nothing from data, because experts wrote every rule. Priya still confirms the code.",
+        "onScreenText": "Written, not learned\nLearned nothing from data\nPriya confirms the code",
+        "visualIntent": "Show: two cards under a short heading: the tool learned nothing from data, and Priya still confirms the code with her tax team | Job: compare | Spoken: The tool learned nothing from data, because experts wrote every rule. Priya still confirms the code.",
         "targetSeconds": 8.3
       },
       {
@@ -203,15 +203,15 @@
       {
         "segmentId": "s03-example-k",
         "narration": "She reads every line and checks the amounts and dates before sending. Later, her manager asks which of these tools is AI.",
-        "onScreenText": "Sample data: Priya's check\nReads every line\nChecks amounts and dates",
-        "visualIntent": "Show: two cards for what Priya does before sending: reads every line, checks amounts and dates | Job: sequence | Spoken: She reads every line and checks the amounts and dates before sending. Later, her manager asks which tool is AI.",
+        "onScreenText": "Priya checks the draft\nReads every line\nChecks amounts and dates",
+        "visualIntent": "Show: two cards under a short heading for what Priya does before sending: reads every line, checks amounts and dates | Job: sequence | Spoken: She reads every line and checks the amounts and dates before sending. Later, her manager asks which tool is AI.",
         "targetSeconds": 9.1
       },
       {
         "segmentId": "s04-idea-a",
         "narration": "Priya draws rings, each inside the next. The widest ring is AI.",
-        "onScreenText": "Sample data: Priya's tools\nAI",
-        "visualIntent": "Show: the widest ring appears and is named AI, under a sample-data heading | Job: show | Spoken: Priya draws rings, each inside the next. The widest ring is AI.",
+        "onScreenText": "Sample data: Priya's tools\nThe widest ring: AI",
+        "visualIntent": "Show: the widest ring appears and is named AI, under a heading and a sample-data label | Job: show | Spoken: Priya draws rings, each inside the next. The widest ring is AI.",
         "targetSeconds": 5
       },
       {
@@ -227,8 +227,8 @@
       {
         "segmentId": "s04-idea-c",
         "narration": "The Organisation for Economic Co-operation and Development, or OECD, defines AI in this way.",
-        "onScreenText": "OECD definition",
-        "visualIntent": "Show: the AI ring with a note crediting the definition's source | Job: label | Spoken: The Organisation for Economic Co-operation and Development, or OECD, defines AI in this way.",
+        "onScreenText": "Three tools inside AI\nOECD definition",
+        "visualIntent": "Show: the AI ring under a heading about three tools, with a note crediting the definition's source | Job: label | Spoken: The Organisation for Economic Co-operation and Development, or OECD, defines AI in this way.",
         "targetSeconds": 6.2,
         "claimIds": [
           "c-01"
@@ -244,8 +244,8 @@
       {
         "segmentId": "s04-idea-e",
         "narration": "The OECD lists machine learning as a technique within AI, so it gets the next ring.",
-        "onScreenText": "Machine learning\nA technique within AI",
-        "visualIntent": "Show: a second ring appears inside the first and is named machine learning | Job: show | Spoken: The OECD lists machine learning as a technique within AI, so it gets the next ring.",
+        "onScreenText": "The next ring: machine learning\nA technique within AI",
+        "visualIntent": "Show: a second ring appears inside the first and is named machine learning, under its own heading | Job: show | Spoken: The OECD lists machine learning as a technique within AI, so it gets the next ring.",
         "targetSeconds": 6.6,
         "claimIds": [
           "c-03"
@@ -264,8 +264,8 @@
       {
         "segmentId": "s04-idea-g",
         "narration": "The software that has learned from the examples is typically called a model.",
-        "onScreenText": "Typically called a model",
-        "visualIntent": "Show: a note naming the software that learned from examples: a model | Job: label | Spoken: The software that has learned from the examples is typically called a model.",
+        "onScreenText": "What is a model?\nTypically called a model",
+        "visualIntent": "Show: a heading asking what a model is, and a note naming the software that learned from examples: a model | Job: label | Spoken: The software that has learned from the examples is typically called a model.",
         "targetSeconds": 5.4,
         "claimIds": [
           "c-04"
@@ -281,8 +281,8 @@
       {
         "segmentId": "s04-idea-i",
         "narration": "Generative AI is typically machine learning that creates new content, such as a draft, by imitating patterns in its examples.",
-        "onScreenText": "Generative AI\nTypically creates new content",
-        "visualIntent": "Show: a third ring appears inside the second and is named generative AI | Job: show | Spoken: Generative AI is typically machine learning that creates new content, such as a draft, by imitating patterns in its examples.",
+        "onScreenText": "The smallest ring: generative AI\nTypically creates new content",
+        "visualIntent": "Show: a third ring appears inside the second and is named generative AI, under its own heading | Job: show | Spoken: Generative AI is typically machine learning that creates new content, such as a draft, by imitating patterns in its examples.",
         "targetSeconds": 8.3,
         "claimIds": [
           "c-05"
@@ -298,8 +298,8 @@
       {
         "segmentId": "s04-idea-k",
         "narration": "Another technique within AI works out answers from rules and facts that experts wrote.",
-        "onScreenText": "Expert rules and facts",
-        "visualIntent": "Show: the AI ring lit again, with a note on the other technique: expert rules and facts | Job: label | Spoken: Another technique within AI works out answers from rules and facts that experts wrote.",
+        "onScreenText": "AI without machine learning\nExpert rules and facts",
+        "visualIntent": "Show: the AI ring lit again under a heading about AI without machine learning, with a note on expert rules and facts | Job: label | Spoken: Another technique within AI works out answers from rules and facts that experts wrote.",
         "targetSeconds": 5.8,
         "claimIds": [
           "c-03"
@@ -322,14 +322,14 @@
       {
         "segmentId": "s05-recall-a",
         "narration": "Pause and try this question. Why is the tax-check tool AI, but not machine learning?",
-        "onScreenText": "Why is the tax tool AI, but not machine learning?\nSample data",
-        "visualIntent": "Show: the recall question in large type, held still while the viewer thinks; hold 6 s | Job: highlight | Spoken: Pause and try this question. Why is the tax-check tool AI, but not machine learning? Then silence.",
+        "onScreenText": "Why is the tax tool AI, but not machine learning?\nYour turn",
+        "visualIntent": "Show: the recall question in large type on a dark background, held still while the viewer thinks; hold 6 s | Job: highlight | Spoken: Pause and try this question. Why is the tax-check tool AI, but not machine learning? Then silence.",
         "targetSeconds": 12.6
       },
       {
         "segmentId": "s05-recall-b",
         "narration": "It works out answers from rules and facts that experts wrote, and it did not learn from data.",
-        "onScreenText": "Sample data: tax tool\nExpert rules and facts\nNo learning from data",
+        "onScreenText": "Sample data: check yourself\nExpert rules and facts\nNo learning from data",
         "visualIntent": "Show: the answer in two short lines: expert rules and facts, no learning from data | Job: label | Spoken: It works out answers from rules and facts that experts wrote, and it did not learn from data.",
         "targetSeconds": 7.4,
         "claimIds": [
@@ -339,29 +339,29 @@
       {
         "segmentId": "s06-limits-a",
         "narration": "The approval rule and the tax tool both run on rules that people wrote. So why is only the tax tool AI?",
-        "onScreenText": "Sample data: both use rules people wrote\nApproval rule\nTax tool",
+        "onScreenText": "Both use rules people wrote\nApproval rule\nTax tool",
         "visualIntent": "Show: two cards, approval rule and tax tool, under a heading that both run on rules people wrote | Job: compare | Spoken: The approval rule and the tax tool both run on rules that people wrote. So why is only the tax tool AI?",
         "targetSeconds": 9.1
       },
       {
         "segmentId": "s06-limits-b",
         "narration": "The approval rule only runs the same fixed check on every invoice.",
-        "onScreenText": "Sample data: approval rule\nSame fixed check on every invoice",
-        "visualIntent": "Show: the approval rule as one fixed check applied the same way to every invoice | Job: show | Spoken: The approval rule only runs the same fixed check on every invoice.",
+        "onScreenText": "Sample data: two tools\nApproval rule\nSame fixed check on every invoice",
+        "visualIntent": "Show: the approval rule named, then one fixed check applied the same way to every invoice | Job: show | Spoken: The approval rule only runs the same fixed check on every invoice.",
         "targetSeconds": 5
       },
       {
         "segmentId": "s06-limits-c",
         "narration": "The tax tool works out an answer for a new case, by combining facts and rules that experts wrote.",
-        "onScreenText": "Sample data: tax tool\nWorks out answers for new cases",
-        "visualIntent": "Show: the tax tool working out an answer for a new case from expert facts and rules | Job: compare | Spoken: The tax tool works out an answer for a new case, by combining facts and rules that experts wrote.",
+        "onScreenText": "Sample data: two tools\nTax tool\nWorks out answers for new cases",
+        "visualIntent": "Show: the tax tool named, then working out an answer for a new case from expert facts and rules | Job: compare | Spoken: The tax tool works out an answer for a new case, by combining facts and rules that experts wrote.",
         "targetSeconds": 7.9
       },
       {
         "segmentId": "s06-limits-d",
         "narration": "Where exactly does AI end? Official sources differ, so this lesson uses the European Commission's line.",
-        "onScreenText": "Where does AI end?\nOfficial sources differ\nWe use the Commission's line",
-        "visualIntent": "Show: the question where AI ends, then two plain lines: sources differ, this lesson uses the Commission's line | Job: sequence | Spoken: Where exactly does AI end? Official sources differ, so this lesson uses the European Commission's line.",
+        "onScreenText": "Where AI ends\nOfficial sources differ\nWe use the Commission's line",
+        "visualIntent": "Show: a label for where AI ends, then two plain lines: sources differ, this lesson uses the Commission's line | Job: sequence | Spoken: Where exactly does AI end? Official sources differ, so this lesson uses the European Commission's line.",
         "targetSeconds": 6.6,
         "claimIds": [
           "c-06"
@@ -387,14 +387,14 @@
       {
         "segmentId": "s06-limits-g",
         "narration": "When a vendor says AI, ask what the tool learns from, or whether it only follows fixed rules.",
-        "onScreenText": "Ask what it learns from",
-        "visualIntent": "Show: the same rings with one test for a vendor's AI claim: ask what the tool learns from | Job: show | Spoken: When a vendor says AI, ask what the tool learns from, or whether it only follows fixed rules.",
+        "onScreenText": "When a vendor says AI\nAsk what it learns from",
+        "visualIntent": "Show: the same rings under a heading about a vendor's AI claim, with one test: ask what the tool learns from | Job: show | Spoken: When a vendor says AI, ask what the tool learns from, or whether it only follows fixed rules.",
         "targetSeconds": 7.4
       },
       {
         "segmentId": "s06-limits-i",
         "narration": "United States guidance describes how generative AI can give output that is confident but false.",
-        "onScreenText": "Confident but false\nGenerative AI output can be both",
+        "onScreenText": "Where AI ends\nConfident but false\nGenerative AI output can be both",
         "visualIntent": "Show: the phrase confident but false as a warning label for generative AI output | Job: highlight | Spoken: United States guidance describes how generative AI can give output that is confident but false.",
         "targetSeconds": 6.2,
         "claimIds": [
@@ -404,7 +404,7 @@
       {
         "segmentId": "s07-responsible-a",
         "narration": "You stay responsible for anything you send or decide with AI help.",
-        "onScreenText": "You stay responsible\nFor anything you send or decide",
+        "onScreenText": "Use it responsibly\nYou stay responsible\nFor anything you send or decide",
         "visualIntent": "Show: the accountability message as a bold title: you stay responsible | Job: highlight | Spoken: You stay responsible for anything you send or decide with AI help.",
         "targetSeconds": 5
       },
@@ -425,43 +425,43 @@
       {
         "segmentId": "s08-tryit-a",
         "narration": "Now try it at your desk. The handout lists five short cases.",
-        "onScreenText": "Five short cases in the handout",
-        "visualIntent": "Show: the three rings with a note that the handout holds five short cases | Job: show | Spoken: Now try it at your desk. The handout lists five short cases.",
+        "onScreenText": "Try it\nFive short cases\nIn the handout",
+        "visualIntent": "Show: a title for the try-it task: five short cases, in the handout | Job: label | Spoken: Now try it at your desk. The handout lists five short cases.",
         "targetSeconds": 5
       },
       {
         "segmentId": "s08-tryit-b",
         "narration": "Label each case as fixed rules, AI, machine learning or generative AI. Some cases fit several labels, so write every label that fits.",
-        "onScreenText": "Fixed rules\nSome cases fit several labels",
-        "visualIntent": "Show: the label choices lit one at a time, fixed rules outside then each ring, then all lit to show several labels can fit | Job: sequence | Spoken: Label each case as fixed rules, AI, machine learning or generative AI. Some cases fit several labels.",
+        "onScreenText": "Label each case\nFixed rules\nAI, machine learning, generative AI",
+        "visualIntent": "Show: two cards under a heading to label each case: fixed rules, and AI with machine learning and generative AI | Job: compare | Spoken: Label each case as fixed rules, AI, machine learning or generative AI. Some cases fit several labels.",
         "targetSeconds": 9.5
       },
       {
         "segmentId": "s08-tryit-c",
         "narration": "For each case, ask what it learned from, who wrote its rules, and whether it creates new content.",
         "onScreenText": "Learned from what?\nWho wrote the rules?\nCreates new content?",
-        "visualIntent": "Show: three numbered question cards to ask of each case | Job: sequence | Spoken: For each case, ask what it learned from, who wrote its rules, and whether it creates new content.",
+        "visualIntent": "Show: three plain questions to ask of each case, one large line each | Job: sequence | Spoken: For each case, ask what it learned from, who wrote its rules, and whether it creates new content.",
         "targetSeconds": 7.4
       },
       {
         "segmentId": "s08-tryit-d",
         "narration": "The cases are invented, so no confidential data is involved. Give yourself ten minutes at most.",
         "onScreenText": "10 minutes at most\nInvented cases\nNo confidential data",
-        "visualIntent": "Show: two cards: a ten-minute limit, and invented cases with no confidential data | Job: compare | Spoken: The cases are invented, so no confidential data is involved. Give yourself ten minutes at most.",
+        "visualIntent": "Show: two cards under a ten-minute limit: invented cases, and no confidential data | Job: compare | Spoken: The cases are invented, so no confidential data is involved. Give yourself ten minutes at most.",
         "targetSeconds": 6.6
       },
       {
         "segmentId": "s08-tryit-e",
         "narration": "You are done when every case has a label and you can say why in a sentence.",
         "onScreenText": "Done when\nEvery case has a label\nYou can say why",
-        "visualIntent": "Show: the done-when check as two short lines: every case has a label, you can say why | Job: label | Spoken: You are done when every case has a label and you can say why in a sentence.",
+        "visualIntent": "Show: a done-when heading and two short lines: every case has a label, you can say why | Job: label | Spoken: You are done when every case has a label and you can say why in a sentence.",
         "targetSeconds": 7
       },
       {
         "segmentId": "s08-tryit-f",
         "narration": "Then compare your labels with the answer key at the end of the handout.",
-        "onScreenText": "Compare with the answer key",
-        "visualIntent": "Show: a card for comparing labels with the answer key at the end of the handout | Job: show | Spoken: Then compare your labels with the answer key at the end of the handout.",
+        "onScreenText": "Check your work\nCompare with the answer key",
+        "visualIntent": "Show: a heading to check your work, with a card for comparing labels with the answer key at the end of the handout | Job: show | Spoken: Then compare your labels with the answer key at the end of the handout.",
         "targetSeconds": 5.8
       },
       {
@@ -474,8 +474,8 @@
       {
         "segmentId": "s09-recap-a",
         "narration": "AI is the widest ring: a system that works out its outputs from what it receives.",
-        "onScreenText": "Works out outputs from what it receives",
-        "visualIntent": "Show: the widest ring lit and named AI, with a note on what it does | Job: show | Spoken: AI is the widest ring: a system that works out its outputs from what it receives.",
+        "onScreenText": "Recap\nAI: the widest ring\nWorks out outputs from what it receives",
+        "visualIntent": "Show: the widest ring named in one large line, with a line on what it does | Job: show | Spoken: AI is the widest ring: a system that works out its outputs from what it receives.",
         "targetSeconds": 6.6,
         "claimIds": [
           "c-01"
@@ -484,8 +484,8 @@
       {
         "segmentId": "s09-recap-b",
         "narration": "Machine learning is a technique inside it.",
-        "onScreenText": "A technique inside AI that typically learns from examples",
-        "visualIntent": "Show: the machine learning ring appears inside the first, with a note on what it is and how it typically learns | Job: show | Spoken: Machine learning is a technique inside it.",
+        "onScreenText": "Two rings inside AI\nMachine learning",
+        "visualIntent": "Show: two cards under a heading about rings inside AI, the first one machine learning | Job: show | Spoken: Machine learning is a technique inside it.",
         "targetSeconds": 2.9,
         "claimIds": [
           "c-03"
@@ -494,7 +494,8 @@
       {
         "segmentId": "s09-recap-c",
         "narration": "It typically learns from examples.",
-        "visualIntent": "Show: the machine learning ring and its note stay in place | Job: highlight | Spoken: It typically learns from examples.",
+        "onScreenText": "Typically learns from examples",
+        "visualIntent": "Show: the machine learning card gains its note on how it typically learns | Job: highlight | Spoken: It typically learns from examples.",
         "targetSeconds": 2.1,
         "claimIds": [
           "c-04"
@@ -503,8 +504,8 @@
       {
         "segmentId": "s09-recap-d",
         "narration": "Generative AI is typically a kind of machine learning, one that creates new content.",
-        "onScreenText": "Typically creates new content",
-        "visualIntent": "Show: the generative AI ring appears inside machine learning, with a note on what it typically does | Job: show | Spoken: Generative AI is typically a kind of machine learning, one that creates new content.",
+        "onScreenText": "Generative AI\nTypically creates new content",
+        "visualIntent": "Show: the second card, generative AI, with a note on what it typically does | Job: show | Spoken: Generative AI is typically a kind of machine learning, one that creates new content.",
         "targetSeconds": 5.8,
         "claimIds": [
           "c-05"
@@ -513,8 +514,8 @@
       {
         "segmentId": "s09-recap-e",
         "narration": "Tools that work out answers from expert rules and facts are AI too, without being machine learning.",
-        "onScreenText": "Expert rules and facts: AI too",
-        "visualIntent": "Show: the tax tool inside the AI ring but outside machine learning, with a short note | Job: highlight | Spoken: Tools that work out answers from expert rules and facts are AI too, without being machine learning.",
+        "onScreenText": "Expert rules and facts\nAI too, not machine learning",
+        "visualIntent": "Show: two short lines: expert rules and facts, AI too but not machine learning | Job: highlight | Spoken: Tools that work out answers from expert rules and facts are AI too, without being machine learning.",
         "targetSeconds": 7,
         "claimIds": [
           "c-03"
@@ -523,8 +524,8 @@
       {
         "segmentId": "s09-recap-f",
         "narration": "But on the Commission's line, as of November twenty twenty-six, software that only follows fixed rules sits outside every ring.",
-        "onScreenText": "Commission's line, November 2026: fixed rules sit outside",
-        "visualIntent": "Show: the approval rule outside every ring, with a dated note naming the Commission's line | Job: highlight | Spoken: But on the Commission's line, as of November twenty twenty-six, software that only follows fixed rules sits outside every ring.",
+        "onScreenText": "Commission's line, November 2026\nFixed rules sit outside AI",
+        "visualIntent": "Show: a dated line naming the Commission's line, and fixed rules sitting outside AI | Job: highlight | Spoken: But on the Commission's line, as of November twenty twenty-six, software that only follows fixed rules sits outside every ring.",
         "targetSeconds": 8.7,
         "claimIds": [
           "c-02"
@@ -534,13 +535,13 @@
         "segmentId": "s09-recap-g",
         "narration": "Can you now explain what AI, machine learning and generative AI each mean, and how they fit together?",
         "onScreenText": "AI\nMachine learning\nGenerative AI",
-        "visualIntent": "Show: three terms side by side while the closing question is asked, then a silent hold; hold 3 s | Job: label | Spoken: Can you now explain what AI, machine learning and generative AI each mean, and how they fit together?",
+        "visualIntent": "Show: the three terms in large type on a dark background, one per line, while the closing question is asked, then a silent hold; hold 3 s | Job: label | Spoken: Can you now explain what AI, machine learning and generative AI each mean, and how they fit together?",
         "targetSeconds": 10.4
       },
       {
         "segmentId": "s10-close-a",
         "narration": "Keep the rings in mind whenever someone says a tool uses AI.",
-        "onScreenText": "Keep the rings in mind",
+        "onScreenText": "Before you go\nKeep the rings in mind",
         "visualIntent": "Show: a closing reminder to keep the rings in mind | Job: highlight | Spoken: Keep the rings in mind whenever someone says a tool uses AI.",
         "targetSeconds": 5
       },
@@ -554,8 +555,8 @@
       {
         "segmentId": "s10-close-c",
         "narration": "In the next lesson, we look at how a chat assistant writes its answers.",
-        "onScreenText": "Next: how a chat assistant writes its answers",
-        "visualIntent": "Show: the next lesson's topic as a closing title | Job: label | Spoken: In the next lesson, we look at how a chat assistant writes its answers.",
+        "onScreenText": "Next lesson\nHow a chat assistant\nwrites its answers",
+        "visualIntent": "Show: the next lesson's topic in two large lines | Job: label | Spoken: In the next lesson, we look at how a chat assistant writes its answers.",
         "targetSeconds": 5.8
       },
       {
