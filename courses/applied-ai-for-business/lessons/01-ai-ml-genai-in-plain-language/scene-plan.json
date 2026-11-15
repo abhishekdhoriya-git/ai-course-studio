@@ -67,54 +67,88 @@
     {
       "beatId": "b08-approval",
       "segmentIds": ["s03-example-b"],
-      "role": "statement",
+      "role": "diagram",
       "tone": "sand",
-      "kicker": "Sample data: approvals",
-      "lines": ["Over 10,000 USD: director approves", "Written by a person"]
+      "kicker": "Sample data: made-up example",
+      "diagram": {
+        "nodes": [
+          { "id": "invoice", "label": "Invoice over 10,000 USD", "icon": "file-text" },
+          { "id": "director", "label": "Director approves", "icon": "user-check" }
+        ],
+        "edges": [{ "from": "invoice", "to": "director", "label": "Written by a person" }]
+      }
     },
     {
       "beatId": "b09-spam-rule",
       "segmentIds": ["s03-example-c"],
-      "role": "statement",
+      "role": "diagram",
       "tone": "sand",
-      "kicker": "Sample data: spam filter",
-      "lines": ["Reminder moved to spam", "Nobody wrote a rule"]
+      "kicker": "Sample data: made-up example",
+      "diagram": {
+        "nodes": [
+          { "id": "reminder", "label": "Supplier reminder", "icon": "mail" },
+          { "id": "spam", "label": "Spam folder", "icon": "folder" }
+        ],
+        "edges": [{ "from": "reminder", "to": "spam", "label": "Nobody wrote a rule" }]
+      }
     },
     {
       "beatId": "b10-spam-learned",
       "segmentIds": ["s03-example-d"],
-      "role": "list",
+      "role": "diagram",
       "tone": "sand",
-      "kicker": "Sample data: spam filter",
-      "headline": "Learned, then checked",
-      "cards": [
-        { "title": "Learned from examples", "icon": "brain" },
-        { "title": "Priya checks the move", "icon": "search" }
-      ]
+      "kicker": "Sample data: made-up example",
+      "diagram": {
+        "nodes": [
+          { "id": "marked", "label": "Messages marked as spam", "icon": "mail" },
+          { "id": "learns", "label": "Filter learns patterns", "icon": "brain" },
+          { "id": "checks", "label": "Priya checks the move", "icon": "search" }
+        ],
+        "edges": [{ "from": "marked", "to": "learns" }, { "from": "learns", "to": "checks" }]
+      }
     },
     {
       "beatId": "b11-tax-tool",
       "segmentIds": ["s03-example-e"],
-      "role": "statement",
+      "role": "diagram",
       "tone": "sand",
-      "kicker": "Sample data: tax tool",
-      "lines": ["Picks a tax code", "Expert rules and facts"]
+      "kicker": "Sample data: made-up example",
+      "diagram": {
+        "nodes": [
+          { "id": "tool", "label": "Tax-check tool", "sub": "Expert rules and facts", "icon": "calculator" },
+          { "id": "code", "label": "Tax code, new supplier", "icon": "tag" }
+        ],
+        "edges": [{ "from": "tool", "to": "code" }]
+      }
     },
     {
       "beatId": "b12-rule-1",
       "segmentIds": ["s03-example-f"],
-      "role": "statement",
+      "role": "diagram",
       "tone": "sand",
-      "kicker": "Sample data: tax rules",
-      "lines": ["New supplier, based abroad", "Based abroad means foreign"]
+      "kicker": "Sample data: made-up example",
+      "diagram": {
+        "nodes": [
+          { "id": "abroad", "label": "Based abroad", "icon": "globe" },
+          { "id": "foreign", "label": "Foreign supplier", "icon": "badge-check" }
+        ],
+        "edges": [{ "from": "abroad", "to": "foreign", "label": "Rule 1" }]
+      }
     },
     {
       "beatId": "b13-rules-2-3",
       "segmentIds": ["s03-example-g"],
-      "role": "statement",
+      "role": "diagram",
       "tone": "sand",
-      "kicker": "Sample data: tax rules",
-      "lines": ["Foreign supplier: imported services", "Imported services: code B"]
+      "kicker": "Sample data: made-up example",
+      "diagram": {
+        "nodes": [
+          { "id": "foreign", "label": "Foreign supplier", "icon": "globe" },
+          { "id": "imported", "label": "Imported services", "icon": "package" },
+          { "id": "code", "label": "Code B", "icon": "tag" }
+        ],
+        "edges": [{ "from": "foreign", "to": "imported" }, { "from": "imported", "to": "code" }]
+      }
     },
     {
       "beatId": "b14-code-b",
@@ -130,7 +164,7 @@
       "segmentIds": ["s03-example-i"],
       "role": "list",
       "tone": "sand",
-      "kicker": "Sample data: tax tool",
+      "kicker": "Sample data: made-up example",
       "headline": "Written, not learned",
       "cards": [
         { "title": "Learned nothing from data", "icon": "ban" },
@@ -140,17 +174,23 @@
     {
       "beatId": "b16-assistant",
       "segmentIds": ["s03-example-j"],
-      "role": "statement",
+      "role": "diagram",
       "tone": "sand",
-      "kicker": "Sample data: chat assistant",
-      "lines": ["Asked for an email", "Writes a new draft"]
+      "kicker": "Sample data: made-up example",
+      "diagram": {
+        "nodes": [
+          { "id": "ask", "label": "Priya asks for an email", "icon": "message-square" },
+          { "id": "draft", "label": "Assistant drafts it", "icon": "pencil" }
+        ],
+        "edges": [{ "from": "ask", "to": "draft", "label": "New content" }]
+      }
     },
     {
       "beatId": "b17-priya-checks",
       "segmentIds": ["s03-example-k"],
       "role": "list",
       "tone": "sand",
-      "kicker": "Sample data: chat assistant",
+      "kicker": "Sample data: made-up example",
       "headline": "Priya checks the draft",
       "cards": [
         { "title": "Reads every line", "icon": "eye" },

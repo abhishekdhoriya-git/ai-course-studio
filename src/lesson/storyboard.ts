@@ -14,10 +14,10 @@ export const SCENE_PLAN_VERSION = "scene-plan.v1";
 export const EDIT_INPUT_VERSION = "edit-input.v2";
 export const CAPTION_WORDS_VERSION = "caption-words.v1";
 
-export const SCENE_ROLES = ["hook", "explain", "section-title", "outro", "statement", "list", "recap", "rings"] as const;
+export const SCENE_ROLES = ["hook", "explain", "section-title", "outro", "statement", "list", "recap", "rings", "diagram"] as const;
 export type SceneRole = (typeof SCENE_ROLES)[number];
 /** Roles that draw a graphic scene; the others show the presenter full frame. */
-export const GRAPHIC_ROLES: readonly SceneRole[] = ["section-title", "outro", "statement", "list", "recap", "rings"];
+export const GRAPHIC_ROLES: readonly SceneRole[] = ["section-title", "outro", "statement", "list", "recap", "rings", "diagram"];
 
 /** Guidelines 6.3 and 6.4. */
 export const MAX_SCREEN_WORDS = 12;
@@ -90,6 +90,25 @@ const RingsSchema = z
     });
   });
 
+const NodeId = z.string().regex(/^[a-z0-9][a-z0-9._-]{0,31}$/);
+/** An illustrated flow (the kit's node-diagram): 2 to 7 icon tiles joined by arrows, shown in `nodes` order. */
+const DiagramSchema = z
+  .strictObject({
+    heading: AccentText.optional(),
+    style: z.enum(["clean", "sketch"]).optional(),
+    center: NodeId.optional(),
+    nodes: z.array(z.strictObject({ id: NodeId, label: z.string().min(1).max(32), sub: z.string().min(1).max(60).optional(), icon: z.string().regex(/^[a-z0-9-]{1,40}$/).optional() })).min(2).max(7),
+    edges: z.array(z.strictObject({ from: NodeId, to: NodeId, label: z.string().min(1).max(24).optional() })).max(12),
+  })
+  .superRefine((value, ctx) => {
+    const ids = new Set(value.nodes.map((node) => node.id));
+    if (ids.size !== value.nodes.length) ctx.addIssue({ code: "custom", message: "duplicate node id", path: ["nodes"] });
+    value.edges.forEach((edge, index) => {
+      if (!ids.has(edge.from) || !ids.has(edge.to)) ctx.addIssue({ code: "custom", message: "an arrow joins an unknown node", path: ["edges", index] });
+    });
+    if (value.center !== undefined && !ids.has(value.center)) ctx.addIssue({ code: "custom", message: `center names unknown node "${value.center}"`, path: ["center"] });
+  });
+
 const SceneBeatSchema = z.strictObject({
   beatId: BeatId,
   segmentIds: z.array(Id).min(1).max(20),
@@ -99,6 +118,7 @@ const SceneBeatSchema = z.strictObject({
   lines: z.array(z.string().min(1).max(120)).min(1).max(6).optional(),
   cards: z.array(CardSchema).min(2).max(6).optional(),
   rings: RingsSchema.optional(),
+  diagram: DiagramSchema.optional(),
   /** Silence after the beat's last word, in ms; it must equal the segment-classes hold of the beat's last segment. */
   holdMs: z.int().min(0).max(10000).optional(),
   bubble: z.enum(["auto", "none"]).optional(),
@@ -110,7 +130,7 @@ const SceneBeatSchema = z.strictObject({
   lowerThird: z.strictObject({ title: z.string().min(1).max(60), subtitle: z.string().min(1).max(80).optional() }).optional(),
 });
 
-const FIELDS = ["headline", "subtitle", "lines", "cards", "rings"] as const;
+const FIELDS = ["headline", "subtitle", "lines", "cards", "rings", "diagram"] as const;
 type Field = (typeof FIELDS)[number];
 /** Which content fields each role needs and may use, as in the kit: anything else is rejected rather than silently ignored. */
 const ROLE_FIELDS: Record<SceneRole, { required: readonly Field[]; optional: readonly Field[] }> = {
@@ -122,6 +142,7 @@ const ROLE_FIELDS: Record<SceneRole, { required: readonly Field[]; optional: rea
   list: { required: ["cards"], optional: ["headline"] },
   recap: { required: ["cards"], optional: ["headline"] },
   rings: { required: ["rings"], optional: [] },
+  diagram: { required: ["diagram"], optional: [] },
 };
 
 export const ScenePlanSchema = z
@@ -232,6 +253,15 @@ function screenStrings(beat: SceneBeat): ScreenString[] {
     });
     rings.chips?.forEach((chip, index) => add(chip.label, "vocabulary", `rings.chips[${index}].label`));
     rings.steps.forEach((step, index) => add(step.note, "beat", `rings.steps[${index}].note`));
+  }
+  const diagram = beat.diagram;
+  if (diagram !== undefined) {
+    add(diagram.heading, "beat", "diagram.heading");
+    diagram.nodes.forEach((node, index) => {
+      add(node.label, "beat", `diagram.nodes[${index}].label`);
+      add(node.sub, "beat", `diagram.nodes[${index}].sub`);
+    });
+    diagram.edges.forEach((edge, index) => add(edge.label, "beat", `diagram.edges[${index}].label`));
   }
   return out;
 }
@@ -417,6 +447,7 @@ export function buildEditInput(pkg: LessonPackage, plan: ScenePlan, options: Edi
         ...(beat.lines === undefined ? {} : { lines: beat.lines }),
         ...(beat.cards === undefined ? {} : { cards: beat.cards }),
         ...(beat.rings === undefined ? {} : { rings: beat.rings }),
+        ...(beat.diagram === undefined ? {} : { diagram: beat.diagram }),
         ...(beat.holdMs === undefined ? {} : { holdMs: beat.holdMs }),
         ...(beat.bubble === undefined ? {} : { bubble: beat.bubble }),
         ...(beat.lowerThird === undefined ? {} : { lowerThird: beat.lowerThird }),
@@ -499,6 +530,7 @@ const ROLE_LABELS: Record<SceneRole, string> = {
   list: "cards",
   recap: "recap cards",
   rings: "nested rings",
+  diagram: "illustrated flow",
 };
 
 const TONE_LABELS: Record<SceneTone, string> = {
@@ -540,6 +572,14 @@ function describeBeat(beat: SceneBeat): string[] {
       out.push(`Step ${index + 1} (${step.cue === undefined ? "at the start" : `at "${step.cue}"`}): ${parts.join("; ")}.`);
     });
   }
+  const diagram = beat.diagram;
+  if (diagram !== undefined) {
+    if (diagram.heading !== undefined) out.push(`Heading: "${plain(diagram.heading)}".`);
+    out.push(`Flow, in order: ${diagram.nodes.map((node) => `${node.label}${node.sub === undefined ? "" : ` (${node.sub})`}`).join(" > ")}.`);
+    diagram.edges.forEach((edge) => {
+      if (edge.label !== undefined) out.push(`Arrow label: "${edge.label}".`);
+    });
+  }
   if (beat.bubble === "none") out.push("No presenter bubble on this scene.");
   if (beat.holdMs !== undefined && beat.holdMs > 0) out.push(`Silent hold of ${beat.holdMs / 1000} s after the last word; the scene stays up through it.`);
   return out;
@@ -549,7 +589,7 @@ function summaryOf(beat: SceneBeat): string {
   const notes = beat.rings?.steps.flatMap((step) => (step.note === undefined ? [] : [step.note])) ?? [];
   const parts =
     beat.rings === undefined
-      ? [beat.headline, beat.subtitle, ...(beat.lines ?? []), ...(beat.cards ?? []).map((card) => card.title)]
+      ? [beat.headline, beat.subtitle, ...(beat.lines ?? []), ...(beat.cards ?? []).map((card) => card.title), ...(beat.diagram?.nodes.map((node) => node.label) ?? [])]
       : [beat.rings.heading, ...(notes.length > 0 ? notes : [beat.rings.rings.map((ring) => ring.label).join(" > ")])];
   const text = parts.flatMap((part) => (part === undefined ? [] : [plain(part)])).join(" / ");
   if (text === "") return beat.lowerThird === undefined ? "Presenter" : `Presenter, name plate "${beat.lowerThird.title}"`;

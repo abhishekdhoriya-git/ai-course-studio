@@ -260,14 +260,29 @@
           "kind": "graphic",
           "source": {
             "type": "component",
-            "componentId": "statement-lines",
+            "componentId": "node-diagram",
             "props": {
-              "lines": [
-                "Over 10,000 USD: director approves",
-                "Written by a person"
+              "nodes": [
+                {
+                  "id": "invoice",
+                  "label": "Invoice over 10,000 USD",
+                  "icon": "file-text"
+                },
+                {
+                  "id": "director",
+                  "label": "Director approves",
+                  "icon": "user-check"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "invoice",
+                  "to": "director",
+                  "label": "Written by a person"
+                }
               ],
               "tone": "sand",
-              "kicker": "Sample data: approvals"
+              "kicker": "Sample data: made-up example"
             }
           },
           "startFrame": 0,
@@ -308,15 +323,30 @@
           "kind": "graphic",
           "source": {
             "type": "component",
-            "componentId": "statement-lines",
+            "componentId": "node-diagram",
             "props": {
-              "lines": [
-                "Reminder moved to spam",
-                "Nobody wrote a rule"
+              "nodes": [
+                {
+                  "id": "reminder",
+                  "label": "Supplier reminder",
+                  "icon": "mail"
+                },
+                {
+                  "id": "spam",
+                  "label": "Spam folder",
+                  "icon": "folder"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "reminder",
+                  "to": "spam",
+                  "label": "Nobody wrote a rule"
+                }
               ],
               "avoidCorner": "top-right",
               "tone": "sand",
-              "kicker": "Sample data: spam filter"
+              "kicker": "Sample data: made-up example"
             }
           },
           "startFrame": 0,
@@ -352,22 +382,38 @@
           "kind": "graphic",
           "source": {
             "type": "component",
-            "componentId": "cards-row",
+            "componentId": "node-diagram",
             "props": {
-              "heading": "Learned, then checked",
-              "cards": [
+              "nodes": [
                 {
-                  "title": "Learned from examples",
+                  "id": "marked",
+                  "label": "Messages marked as spam",
+                  "icon": "mail"
+                },
+                {
+                  "id": "learns",
+                  "label": "Filter learns patterns",
                   "icon": "brain"
                 },
                 {
-                  "title": "Priya checks the move",
+                  "id": "checks",
+                  "label": "Priya checks the move",
                   "icon": "search"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "marked",
+                  "to": "learns"
+                },
+                {
+                  "from": "learns",
+                  "to": "checks"
                 }
               ],
               "avoidCorner": "top-right",
               "tone": "sand",
-              "kicker": "Sample data: spam filter"
+              "kicker": "Sample data: made-up example"
             }
           },
           "startFrame": 0,
@@ -403,15 +449,30 @@
           "kind": "graphic",
           "source": {
             "type": "component",
-            "componentId": "statement-lines",
+            "componentId": "node-diagram",
             "props": {
-              "lines": [
-                "Picks a tax code",
-                "Expert rules and facts"
+              "nodes": [
+                {
+                  "id": "tool",
+                  "label": "Tax-check tool",
+                  "sub": "Expert rules and facts",
+                  "icon": "calculator"
+                },
+                {
+                  "id": "code",
+                  "label": "Tax code, new supplier",
+                  "icon": "tag"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "tool",
+                  "to": "code"
+                }
               ],
               "avoidCorner": "top-right",
               "tone": "sand",
-              "kicker": "Sample data: tax tool"
+              "kicker": "Sample data: made-up example"
             }
           },
           "startFrame": 0,
@@ -447,15 +508,30 @@
           "kind": "graphic",
           "source": {
             "type": "component",
-            "componentId": "statement-lines",
+            "componentId": "node-diagram",
             "props": {
-              "lines": [
-                "New supplier, based abroad",
-                "Based abroad means foreign"
+              "nodes": [
+                {
+                  "id": "abroad",
+                  "label": "Based abroad",
+                  "icon": "globe"
+                },
+                {
+                  "id": "foreign",
+                  "label": "Foreign supplier",
+                  "icon": "badge-check"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "abroad",
+                  "to": "foreign",
+                  "label": "Rule 1"
+                }
               ],
               "avoidCorner": "bottom-right",
               "tone": "sand",
-              "kicker": "Sample data: tax rules"
+              "kicker": "Sample data: made-up example"
             }
           },
           "startFrame": 0,
@@ -495,15 +571,38 @@
           "kind": "graphic",
           "source": {
             "type": "component",
-            "componentId": "statement-lines",
+            "componentId": "node-diagram",
             "props": {
-              "lines": [
-                "Foreign supplier: imported services",
-                "Imported services: code B"
+              "nodes": [
+                {
+                  "id": "foreign",
+                  "label": "Foreign supplier",
+                  "icon": "globe"
+                },
+                {
+                  "id": "imported",
+                  "label": "Imported services",
+                  "icon": "package"
+                },
+                {
+                  "id": "code",
+                  "label": "Code B",
+                  "icon": "tag"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "foreign",
+                  "to": "imported"
+                },
+                {
+                  "from": "imported",
+                  "to": "code"
+                }
               ],
               "avoidCorner": "bottom-right",
               "tone": "sand",
-              "kicker": "Sample data: tax rules"
+              "kicker": "Sample data: made-up example"
             }
           },
           "startFrame": 0,
@@ -595,7 +694,7 @@
                 }
               ],
               "tone": "sand",
-              "kicker": "Sample data: tax tool"
+              "kicker": "Sample data: made-up example"
             }
           },
           "startFrame": 0,
@@ -613,15 +712,30 @@
           "kind": "graphic",
           "source": {
             "type": "component",
-            "componentId": "statement-lines",
+            "componentId": "node-diagram",
             "props": {
-              "lines": [
-                "Asked for an email",
-                "Writes a new draft"
+              "nodes": [
+                {
+                  "id": "ask",
+                  "label": "Priya asks for an email",
+                  "icon": "message-square"
+                },
+                {
+                  "id": "draft",
+                  "label": "Assistant drafts it",
+                  "icon": "pencil"
+                }
+              ],
+              "edges": [
+                {
+                  "from": "ask",
+                  "to": "draft",
+                  "label": "New content"
+                }
               ],
               "avoidCorner": "bottom-right",
               "tone": "sand",
-              "kicker": "Sample data: chat assistant"
+              "kicker": "Sample data: made-up example"
             }
           },
           "startFrame": 0,
@@ -672,7 +786,7 @@
               ],
               "avoidCorner": "bottom-right",
               "tone": "sand",
-              "kicker": "Sample data: chat assistant"
+              "kicker": "Sample data: made-up example"
             }
           },
           "startFrame": 0,

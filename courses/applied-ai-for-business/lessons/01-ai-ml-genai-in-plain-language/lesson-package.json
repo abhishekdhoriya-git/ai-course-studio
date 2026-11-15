@@ -140,42 +140,42 @@
       {
         "segmentId": "s03-example-b",
         "narration": "On Monday, four things happen. First, the finance system sends every invoice above ten thousand US dollars to the director for approval. A person wrote that rule, and it treats every invoice the same way.",
-        "onScreenText": "Sample data: approvals\nOver 10,000 USD: director approves\nWritten by a person",
+        "onScreenText": "Invoice over 10,000 USD\nDirector approves\nWritten by a person",
         "visualIntent": "Show: the first Monday event as a rule: invoices over ten thousand US dollars go to the director, and a person wrote the rule | Job: sequence | Spoken: On Monday, four things happen. First, the finance system sends large invoices to the director for approval.",
         "targetSeconds": 14.5
       },
       {
         "segmentId": "s03-example-c",
         "narration": "Next, her email app moves a supplier's reminder into the spam folder. Nobody wrote a rule for that supplier.",
-        "onScreenText": "Sample data: spam filter\nReminder moved to spam\nNobody wrote a rule",
+        "onScreenText": "Supplier reminder\nSpam folder\nNobody wrote a rule",
         "visualIntent": "Show: the second Monday event: a supplier reminder lands in the spam folder and nobody wrote a rule for it | Job: sequence | Spoken: Her email app moves a supplier's reminder into the spam folder. Nobody wrote a rule for that supplier.",
         "targetSeconds": 7.9
       },
       {
         "segmentId": "s03-example-d",
         "narration": "The filter was shown many messages that people had marked as spam, and it picked up the patterns. Priya opens the spam folder to check the move was right.",
-        "onScreenText": "Learned, then checked\nLearned from examples\nPriya checks the move",
+        "onScreenText": "Messages marked as spam\nFilter learns patterns\nPriya checks the move",
         "visualIntent": "Show: two cards under a short heading: the filter learned from messages people marked as spam, and Priya checks the move | Job: sequence | Spoken: The filter was shown many messages marked as spam and picked up the patterns. Priya checks the move was right.",
         "targetSeconds": 12
       },
       {
         "segmentId": "s03-example-e",
         "narration": "Then a tax-check tool picks a tax code for a new supplier. Tax experts wrote it a library of rules and facts.",
-        "onScreenText": "Sample data: tax tool\nPicks a tax code\nExpert rules and facts",
+        "onScreenText": "Tax-check tool\nExpert rules and facts\nTax code, new supplier",
         "visualIntent": "Show: the third Monday event: a tax-check tool picks a code using a library of expert rules and facts | Job: sequence | Spoken: A tax-check tool picks a tax code for a new supplier. Tax experts wrote it a library of rules and facts.",
         "targetSeconds": 9.5
       },
       {
         "segmentId": "s03-example-f",
         "narration": "The new supplier is based abroad and sells design services. A rule says a supplier based abroad counts as foreign.",
-        "onScreenText": "Sample data: tax rules\nNew supplier, based abroad\nBased abroad means foreign",
+        "onScreenText": "Based abroad\nForeign supplier\nRule 1",
         "visualIntent": "Show: the new supplier's facts, then the first rule: based abroad means foreign | Job: sequence | Spoken: The new supplier is based abroad and sells design services. A rule says a supplier based abroad counts as foreign.",
         "targetSeconds": 8.3
       },
       {
         "segmentId": "s03-example-g",
         "narration": "Another rule says services bought from a foreign supplier are imported services. A final rule says imported services take code B.",
-        "onScreenText": "Sample data: tax rules\nForeign supplier: imported services\nImported services: code B",
+        "onScreenText": "Foreign supplier\nImported services\nCode B",
         "visualIntent": "Show: the second and third rules in order: foreign supplier gives imported services, imported services take code B | Job: sequence | Spoken: Another rule says services bought from a foreign supplier are imported services. A final rule says they take code B.",
         "targetSeconds": 8.7
       },
@@ -196,7 +196,7 @@
       {
         "segmentId": "s03-example-j",
         "narration": "Finally, Priya asks a chat assistant for a polite late-payment email. It writes a new draft for her.",
-        "onScreenText": "Sample data: chat assistant\nAsked for an email\nWrites a new draft",
+        "onScreenText": "Priya asks for an email\nAssistant drafts it\nNew content",
         "visualIntent": "Show: the fourth Monday event: Priya asks a chat assistant for a polite late-payment email and it writes a new draft | Job: sequence | Spoken: Priya asks a chat assistant for a polite late-payment email. It writes a new draft for her.",
         "targetSeconds": 7.9
       },

@@ -81,7 +81,7 @@ describe("the Lesson 1 scene plan", () => {
       assert.ok((beat.cards?.length ?? 0) >= 2 && (beat.cards?.length ?? 0) <= 4, `${beat.beatId} has ${beat.cards?.length ?? 0} cards`);
     }
     for (const beat of graphicBeats.filter((candidate) => candidate.role !== "rings")) {
-      assert.ok(beat.subtitle !== undefined || beat.lines !== undefined || beat.cards !== undefined, `${beat.beatId} shows nothing but a headline`);
+      assert.ok(beat.subtitle !== undefined || beat.lines !== undefined || beat.cards !== undefined || beat.diagram !== undefined, `${beat.beatId} shows nothing but a headline`);
     }
   });
 
@@ -97,7 +97,7 @@ describe("the Lesson 1 scene plan", () => {
     assert.deepEqual(input.presenter, { mode: "placeholder" });
     assert.equal(input.beats.length, plan.beats.length);
     assert.deepEqual(input.beats[0], { beatId: "b01-hook", role: "hook", lowerThird: { title: "Lesson 1", subtitle: "AI in plain language" } });
-    const allowed = new Set(["beatId", "role", "tone", "kicker", "headline", "subtitle", "lines", "cards", "rings", "holdMs", "bubble", "lowerThird"]);
+    const allowed = new Set(["beatId", "role", "tone", "kicker", "headline", "subtitle", "lines", "cards", "rings", "diagram", "holdMs", "bubble", "lowerThird"]);
     for (const beat of input.beats) for (const key of Object.keys(beat)) assert.ok(allowed.has(key), key);
     input.beats.forEach((built, index) => {
       const source = plan.beats[index];
@@ -117,7 +117,7 @@ describe("the Lesson 1 scene plan", () => {
     const markdown = renderStoryboard(pkg, plan);
     assert.equal(markdown, renderStoryboard(pkg, plan));
     plan.beats.forEach((beat, index) => assert.ok(markdown.includes(`### ${index + 1}. ${beat.beatId} `), beat.beatId));
-    assert.match(markdown, /Section label: "Sample data: approvals"/);
+    assert.match(markdown, /Section label: "Sample data: made-up example"/);
     assert.match(markdown, /Background tone: dark \(deep navy\)\./);
     if (existsSync(path.join(lessonDir, "storyboard.md"))) assert.equal(readFileSync(path.join(lessonDir, "storyboard.md"), "utf8").replace(/\r\n/g, "\n"), markdown);
 
