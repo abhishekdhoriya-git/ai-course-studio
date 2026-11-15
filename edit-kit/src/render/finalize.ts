@@ -14,8 +14,8 @@ export const AUDIO_SAMPLE_RATE = 48000;
 export const LOUDNESS_TOLERANCE_LU = 1;
 /** AAC encoding can overshoot loudnorm's true-peak ceiling a little; more than this (dB) counts as a miss. */
 export const TRUE_PEAK_ALLOWANCE_DB = 0.5;
-/** loudnorm is aimed this far under the true-peak ceiling because the AAC encode that follows can overshoot it by a few tenths of a dB. */
-export const AAC_HEADROOM_DB = 0.5;
+/** loudnorm is aimed this far under the true-peak ceiling because the AAC encode that follows can overshoot it (up to 0.7 dB was measured on a 7-minute lesson normalised in dynamic mode). */
+export const AAC_HEADROOM_DB = 1;
 
 export interface LoudnessTargets {
   targetLufs: number;

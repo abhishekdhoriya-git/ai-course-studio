@@ -281,10 +281,11 @@ export function planEdit(inputs: PlanInputs): PlanResult {
   };
 
   // A long graphic beat becomes a graphic part followed by presenter-full; nothing runs past the conservative p90. A rings beat is never split: the diagram is the scene.
+  // A beat with a silent hold is never split either: its graphic (for example a question) stays up through the hold.
   const segments: Segment[] = [];
   for (const spec of specs) {
     const base = TEMPLATE_BY_ROLE[(input.beats[spec.beatIndex] as Beat).role];
-    if (base === "nested-rings") {
+    if (base === "nested-rings" || (base !== "presenter" && ((input.beats[spec.beatIndex] as Beat).holdMs ?? 0) > 0)) {
       segments.push({ beatIndex: spec.beatIndex, part: 0, startMs: spec.startMs, endMs: spec.endMs, template: base });
       continue;
     }
