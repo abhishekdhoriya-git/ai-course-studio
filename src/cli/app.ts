@@ -6,6 +6,7 @@ import { ContractValidationError, EXIT, StudioError, UsageError, type ExitCode }
 import { errorMessage, redactSecrets } from "../core/redact.js";
 import { assessBriefText } from "../intake/assess.js";
 import { INTAKE_PROOF_KIND, createIntakeProofJob, intakeProofJob } from "../jobs/intake-proof.js";
+import { LESSON_RENDER_KIND, createLessonRenderJob, lessonRenderJob, newLessonRenderId, spawnRunner } from "../jobs/lesson-render.js";
 import type { JobDefinition } from "../ledger/job-types.js";
 import { decideReview, describeReview, type ReviewDecision } from "../ledger/review.js";
 import { runJob } from "../ledger/runner.js";
@@ -55,6 +56,11 @@ const OPTIONS = {
   decision: { type: "string" },
   reviewer: { type: "string" },
   note: { type: "string" },
+  lesson: { type: "string" },
+  kit: { type: "string" },
+  work: { type: "string" },
+  voice: { type: "string" },
+  rate: { type: "string" },
 } as const;
 
 type Flag = keyof typeof OPTIONS;
@@ -140,6 +146,7 @@ function definitionFor(kind: string, context: Context, ignoreAmbientAuth: boolea
       runtimeFactory: () => context.deps.createRuntime({ ignoreAmbientAuth }),
     });
   }
+  if (kind === LESSON_RENDER_KIND) return lessonRenderJob({ run: spawnRunner });
   throw new UsageError(`Unknown job kind "${kind}".`);
 }
 
@@ -250,6 +257,33 @@ const COMMANDS: Record<string, Command> = {
           ...(text(context.values, "id") === undefined ? {} : { jobId: text(context.values, "id") as string }),
         });
         emit(context, `Created job ${job.jobId} (${job.kind}).\nRun it with: job run ${job.jobId}`, { jobId: job.jobId, kind: job.kind, state: job.state });
+        return EXIT.ok;
+      }),
+  },
+
+  "job create-lesson-render": {
+    usage: "job create-lesson-render --lesson <dir> [--id <id>] [--kit <dir>] [--work <dir>] [--voice <name>] [--rate <n>]",
+    summary:
+      "Create a local lesson render job (plan, narrate, render, check) from a lesson folder. It runs only on this machine, and every output is an illustrative sample held for the owner.",
+    flags: ["lesson", "id", "kit", "work", "voice", "rate", "home", "json"],
+    args: { min: 0, max: 0 },
+    run: (context) =>
+      withStudio(context, (studio) => {
+        const { values, io } = context;
+        const jobId = text(values, "id") ?? newLessonRenderId();
+        const home = resolveHome(text(values, "home"), io.env, io.cwd);
+        const voice = text(values, "voice");
+        const rate = text(values, "rate");
+        const job = createLessonRenderJob(studio, {
+          lessonDir: path.resolve(io.cwd, required(values, "lesson", "job create-lesson-render")),
+          kitDir: path.resolve(io.cwd, text(values, "kit") ?? path.join(packageRoot(), "edit-kit")),
+          workDir: path.resolve(io.cwd, text(values, "work") ?? path.join(home, "work", jobId)),
+          jobId,
+          ...(voice === undefined ? {} : { voice }),
+          ...(rate === undefined ? {} : { rate: Number(rate) }),
+        });
+        const { kitDir, workDir } = job.input as { kitDir: string; workDir: string };
+        emit(context, `Created job ${job.jobId} (${job.kind}).\nEdit-kit: ${kitDir}\nWork folder: ${workDir}\nRun it with: job run ${job.jobId}`, { jobId: job.jobId, kind: job.kind, state: job.state, kitDir, workDir });
         return EXIT.ok;
       }),
   },

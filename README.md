@@ -56,7 +56,7 @@ resolution. Keep renders and other media in a local folder (`STUDIO_LOOP1_SCRATC
 | Copilot probe | `src/providers/copilot` | Asks the supported `@github/copilot-sdk` what this account can really do: auth, models and their policy, quota. Optionally makes one tiny tool-free call per named model. |
 | Ledger | `src/ledger` | SQLite job ledger plus content-addressed private artifact store, with leases, resume, reuse and an audit trail. |
 | Review gate | `src/ledger/review.ts` | Holds a finished job for the owner; an approval is bound to one exact revision. |
-| Job | `src/jobs/intake-proof.ts` | The one concrete pipeline: `intake` then `probe-copilot`. |
+| Jobs | `src/jobs/intake-proof.ts`, `src/jobs/lesson-render.ts` | `intake-proof`: `intake` then `probe-copilot`. `lesson-render`: `plan`, `narrate`, `render`, `check` drive the edit-kit on this machine for one lesson, then the review gate holds the result (see [Lesson render job](#lesson-render-job)). |
 | CLI | `src/cli` | `course-studio` commands (below). |
 
 ## Quick start
@@ -86,6 +86,7 @@ file, and none of it is an owner decision. Pilot niche, audience, language and r
 | `schema export --out <dir>` / `schema check --dir <dir>` | Write / verify the JSON Schemas (`npm run schemas:export`). |
 | `probe [--invoke <model>]... [--ignore-ambient-auth] [--timeout-ms n]` | Live Copilot capability probe. |
 | `job create --brief <file> [--id] [--invoke <model>]... [--allow-illustrative]` | Validate the brief, then create a job. Malformed or incomplete briefs create nothing. |
+| `job create-lesson-render --lesson <dir> [--id] [--kit <dir>] [--work <dir>] [--voice <name>] [--rate <n>]` | Validate a lesson folder and its scene plan, then create a local `lesson-render` job. Defaults: kit `edit-kit/`, work folder `<studio home>/work/<id>`, voice "Microsoft David Desktop", rate -1 (-5..5). A scene plan with errors creates nothing. `job run`, `job status` and `review show` work for it as for any job. |
 | `job run <id> [--refresh <step>]... [--allow-repeat <step>]...` | Run or resume. Finished steps are skipped; the first step needing setup or input stops the run. `--allow-repeat` confirms an external step may be repeated after you checked its earlier attempt. |
 | `job status [<id>] [--events]` | One job (steps, review, audit trail) or all jobs. |
 | `review show <id>` / `review decide <id> --revision … --decision approve\|reject\|request-changes --reviewer … [--note …]` | See exactly what would be approved; record the decision. |
@@ -93,6 +94,30 @@ file, and none of it is an owner decision. Pilot niche, audience, language and r
 Global: `--home <dir>` (or `STUDIO_HOME`; default `./.studio`), `--json`, `--help`.
 Exit codes: `0` ok · `1` failure · `2` invalid input or usage · `3` needs setup or owner input · `4` refused (stale revision,
 blocked review, busy job).
+
+## Lesson render job
+
+`job create-lesson-render` and `job run` turn a finished lesson folder into a captioned video. Every step runs on this machine and calls
+no paid or external service (`effects: none`); `src/` still holds no media code, the job drives the edit-kit's CLI. The job registers the
+lesson package, scene plan, `segment-classes.json` and the kit's style preset byte for byte, then runs `plan` (the kit's `edit-input.v2`,
+the narration beats and the storyboard; pure, so jobs with identical inputs share the result), `narrate` (Windows SAPI narration and a
+procedural music bed; it depends on this machine's installed voices, so it is never borrowed from another job), `render` (the kit's planner
+and renderer: captioned MP4, clean master, SRT, VTT, timeline, `render-result.v1`) and `check` (the kit's measured checks plus the lesson-level
+checks in `src/lesson/render-checks.ts`: runtime, caption timing against the narration words, on-screen text against the script, no claim or
+evidence ids, scene durations, silent holds). A failing check ends the job `failed` and opens no review; a missing kit or voice stops it as
+`needs-setup` before anything is synthesised. The review lists the plan, the captioned video and a manifest of every other artifact with its
+origin. **Every output is an `illustrative-sample`** (placeholder presenter, local placeholder voice, draft script), so the gate shows a
+warning, not a blocker, and nothing is released until the owner decides; automation never calls `review decide`.
+
+```powershell
+npm run studio -- job create-lesson-render --lesson courses\applied-ai-for-business\lessons\01-ai-ml-genai-in-plain-language --id lesson-01
+npm run studio -- job run lesson-01        # narrates and renders: takes minutes
+npm run studio -- review show lesson-01
+```
+
+The kit's working files live in the job's work folder (`source/`, `render/`). `check` only trusts rendered files that match what `render`
+recorded, and a kit preset that changed since the job was created fails the step instead of slipping in unreviewed. After changing the kit
+itself, re-run with `--refresh render`.
 
 ## How it behaves
 
