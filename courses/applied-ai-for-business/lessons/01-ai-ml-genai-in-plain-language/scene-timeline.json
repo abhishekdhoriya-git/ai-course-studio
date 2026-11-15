@@ -1,0 +1,2317 @@
+{
+  "schemaVersion": "scene-timeline.v1",
+  "timelineId": "lesson-01-planned",
+  "lessonId": "ai-ml-genai-in-plain-language",
+  "styleId": "ref-agents-course-v1",
+  "format": "long-form",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "scenes": [
+    {
+      "sceneId": "s01-b01-hook",
+      "durationInFrames": 230,
+      "layers": [
+        {
+          "layerId": "s01-b01-hook-presenter",
+          "kind": "presenter",
+          "source": {
+            "type": "component",
+            "componentId": "presenter",
+            "props": {
+              "mode": "placeholder",
+              "framing": "full",
+              "narrationOffsetMs": 0,
+              "label": "Placeholder presenter - not a real person"
+            }
+          },
+          "startFrame": 0,
+          "durationInFrames": 230,
+          "zIndex": 1
+        },
+        {
+          "layerId": "s01-b01-hook-lower-third",
+          "kind": "graphic",
+          "source": {
+            "type": "component",
+            "componentId": "lower-third",
+            "props": {
+              "title": "Lesson 1",
+              "subtitle": "AI in plain language"
+            }
+          },
+          "startFrame": 15,
+          "durationInFrames": 135,
+          "zIndex": 20
+        }
+      ]
+    },
+    {
+      "sceneId": "s02-b02-tools",
+      "durationInFrames": 201,
+      "layers": [
+        {
+          "layerId": "s02-b02-tools-graphic",
+          "kind": "graphic",
+          "source": {
+            "type": "component",
+            "componentId": "cards-row",
+            "props": {
+              "cards": [
+                {
+                  "title": "Spam filter",
+                  "icon": "mail"
+                },
+                {
+                  "title": "Approval rule",
+                  "icon": "clipboard-check"
+                },
+                {
+                  "title": "Chat assistant",
+                  "icon": "message-square"
+                }
+              ]
+            }
+          },
+          "startFrame": 0,
+          "durationInFrames": 201,
+          "zIndex": 1
+        }
+      ]
+    },
+    {
+      "sceneId": "s03-b03-question",
+      "durationInFrames": 193,
+      "layers": [
+        {
+          "layerId": "s03-b03-question-graphic",
+          "kind": "graphic",
+          "source": {
+            "type": "component",
+            "componentId": "statement-lines",
+            "props": {
+              "lines": [
+                "What does **AI** really cover?",
+                "What does it leave out?"
+              ],
+              "avoidCorner": "bottom-left"
+            }
+          },
+          "startFrame": 0,
+          "durationInFrames": 193,
+          "zIndex": 1
+        },
+        {
+          "layerId": "s03-b03-question-presenter",
+          "kind": "presenter",
+          "source": {
+            "type": "component",
+            "componentId": "presenter",
+            "props": {
+              "mode": "placeholder",
+              "framing": "bubble",
+              "bubbleCorner": "bottom-left",
+              "narrationOffsetMs": 14367,
+              "label": "Placeholder presenter - not a real person"
+            }
+          },
+          "startFrame": 0,
+          "durationInFrames": 193,
+          "zIndex": 10
+        }
+      ]
+    },
+    {
+      "sceneId": "s04-b04-title",
+      "durationInFrames": 276,
+      "layers": [
+        {
+          "layerId": "s04-b04-title-graphic",
+          "kind": "graphic",
+          "source": {
+            "type": "component",
+            "componentId": "title-kinetic",
+            "props": {
+              "text": "**AI**, **machine learning** and **generative AI**",
+              "subtitle": "In plain language"
+            }
+          },
+          "startFrame": 0,
+          "durationInFrames": 276,
+          "zIndex": 1
+        }
+      ],
+      "transitionIn": {
+        "type": "crossfade",
+        "durationInFrames": 7
+      }
+    },
+    {
+      "sceneId": "s05-b05-not-covered",
+      "durationInFrames": 230,
+      "layers": [
+        {
+          "layerId": "s05-b05-not-covered-graphic",
+          "kind": "graphic",
+          "source": {
+            "type": "component",
+            "componentId": "statement-lines",
+            "props": {
+              "heading": "Not covered today",
+              "lines": [
+                "How a chat assistant builds its answers"
+              ],
+              "avoidCorner": "top-right"
+            }
+          },
+          "startFrame": 0,
+          "durationInFrames": 230,
+          "zIndex": 1
+        },
+        {
+          "layerId": "s05-b05-not-covered-presenter",
+          "kind": "presenter",
+          "source": {
+            "type": "component",
+            "componentId": "presenter",
+            "props": {
+              "mode": "placeholder",
+              "framing": "bubble",
+              "bubbleCorner": "top-right",
+              "narrationOffsetMs": 29200,
+              "label": "Placeholder presenter - not a real person"
+            }
+          },
+          "startFrame": 0,
+          "durationInFrames": 230,
+          "zIndex": 10
+        }
+      ],
+      "transitionIn": {
+        "type": "slide",
+        "durationInFrames": 17
+      }
+    },
+    {
+      "sceneId": "s06-b06-exercise",
+      "durationInFrames": 209,
+      "layers": [
+        {
+          "layerId": "s06-b06-exercise-graphic",
+          "kind": "graphic",
+          "source": {
+            "type": "component",
+            "componentId": "cards-row",
+            "props": {
+              "heading": "A short exercise",
+              "cards": [
+                {
+                  "title": "No coding",
+                  "icon": "code"
+                },
+                {
+                  "title": "No special tools",
+                  "icon": "wrench"
+                }
+              ]
+            }
+          },
+          "startFrame": 0,
+          "durationInFrames": 209,
+          "zIndex": 1
+        }
+      ],
+      "transitionIn": {
+        "type": "slide",
+        "durationInFrames": 17
+      }
+    },
+    {
+      "sceneId": "s07-b07-priya",
+      "durationInFrames": 312,
+      "layers": [
+        {
+          "layerId": "s07-b07-priya-graphic",
+          "kind": "graphic",
+          "source": {
+            "type": "component",
+            "componentId": "title-kinetic",
+            "props": {
+              "text": "Meet **Priya**",
+              "subtitle": "Sample data: supplier invoices team"
+            }
+          },
+          "startFrame": 0,
+          "durationInFrames": 312,
+          "zIndex": 1
+        }
+      ]
+    },
+    {
+      "sceneId": "s08-b08-approval",
+      "durationInFrames": 297,
+      "layers": [
+        {
+          "layerId": "s08-b08-approval-graphic",
+          "kind": "graphic",
+          "source": {
+            "type": "component",
+            "componentId": "statement-lines",
+            "props": {
+              "heading": "Sample data: approval rule",
+              "lines": [
+                "Over 10,000 USD: director approves"
+              ]
+            }
+          },
+          "startFrame": 0,
+          "durationInFrames": 297,
+          "zIndex": 1
+        }
+      ]
+    },
+    {
+      "sceneId": "s09-b08-approval-p2",
+      "durationInFrames": 153,
+      "layers": [
+        {
+          "layerId": "s09-b08-approval-p2-presenter",
+          "kind": "presenter",
+          "source": {
+            "type": "component",
+            "componentId": "presenter",
+            "props": {
+              "mode": "placeholder",
+              "framing": "full",
+              "narrationOffsetMs": 63567,
+              "label": "Placeholder presenter - not a real person"
+            }
+          },
+          "startFrame": 0,
+          "durationInFrames": 153,
+          "zIndex": 1
+        }
+      ]
+    },
+    {
+      "sceneId": "s10-b09-spam-rule",
+      "durationInFrames": 252,
+      "layers": [
+        {
+          "layerId": "s10-b09-spam-rule-graphic",
+          "kind": "graphic",
+          "source": {
+            "type": "component",
+            "componentId": "statement-lines",
+            "props": {
+              "heading": "Sample data: spam filter",
+              "lines": [
+                "Reminder moved to spam",
+                "Nobody wrote a rule"
+              ],
+              "avoidCorner": "top-right"
+            }
+          },
+          "startFrame": 0,
+          "durationInFrames": 252,
+          "zIndex": 1
+        },
+        {
+          "layerId": "s10-b09-spam-rule-presenter",
+          "kind": "presenter",
+          "source": {
+            "type": "component",
+            "componentId": "presenter",
+            "props": {
+              "mode": "placeholder",
+              "framing": "bubble",
+              "bubbleCorner": "top-right",
+              "narrationOffsetMs": 68667,
+              "label": "Placeholder presenter - not a real person"
+            }
+          },
+          "startFrame": 0,
+          "durationInFrames": 252,
+          "zIndex": 10
+        }
+      ]
+    },
+    {
+      "sceneId": "s11-b10-spam-learned",
+      "durationInFrames": 375,
+      "layers": [
+        {
+          "layerId": "s11-b10-spam-learned-graphic",
+          "kind": "graphic",
+          "source": {
+            "type": "component",
+            "componentId": "cards-row",
+            "props": {
+              "heading": "Sample data: spam filter",
+              "cards": [
+                {
+                  "title": "Learned from examples",
+                  "icon": "brain"
+                },
+                {
+                  "title": "Priya checks the move",
+                  "icon": "search"
+                }
+              ],
+              "avoidCorner": "top-right"
+            }
+          },
+          "startFrame": 0,
+          "durationInFrames": 375,
+          "zIndex": 1
+        },
+        {
+          "layerId": "s11-b10-spam-learned-presenter",
+          "kind": "presenter",
+          "source": {
+            "type": "component",
+            "componentId": "presenter",
+            "props": {
+              "mode": "placeholder",
+              "framing": "bubble",
+              "bubbleCorner": "top-right",
+              "narrationOffsetMs": 77067,
+              "label": "Placeholder presenter - not a real person"
+            }
+          },
+          "startFrame": 0,
+          "durationInFrames": 375,
+          "zIndex": 10
+        }
+      ]
+    },
+    {
+      "sceneId": "s12-b11-tax-tool",
+      "durationInFrames": 309,
+      "layers": [
+        {
+          "layerId": "s12-b11-tax-tool-graphic",
+          "kind": "graphic",
+          "source": {
+            "type": "component",
+            "componentId": "statement-lines",
+            "props": {
+              "heading": "Sample data: tax tool",
+              "lines": [
+                "Picks a tax code",
+                "Expert rules and facts"
+              ],
+              "avoidCorner": "top-right"
+            }
+          },
+          "startFrame": 0,
+          "durationInFrames": 309,
+          "zIndex": 1
+        },
+        {
+          "layerId": "s12-b11-tax-tool-presenter",
+          "kind": "presenter",
+          "source": {
+            "type": "component",
+            "componentId": "presenter",
+            "props": {
+              "mode": "placeholder",
+              "framing": "bubble",
+              "bubbleCorner": "top-right",
+              "narrationOffsetMs": 89567,
+              "label": "Placeholder presenter - not a real person"
+            }
+          },
+          "startFrame": 0,
+          "durationInFrames": 309,
+          "zIndex": 10
+        }
+      ]
+    },
+    {
+      "sceneId": "s13-b12-rule-1",
+      "durationInFrames": 272,
+      "layers": [
+        {
+          "layerId": "s13-b12-rule-1-graphic",
+          "kind": "graphic",
+          "source": {
+            "type": "component",
+            "componentId": "statement-lines",
+            "props": {
+              "heading": "Sample data: tax rules",
+              "lines": [
+                "New supplier, based abroad",
+                "Based abroad means foreign"
+              ],
+              "avoidCorner": "bottom-right"
+            }
+          },
+          "startFrame": 0,
+          "durationInFrames": 272,
+          "zIndex": 1
+        },
+        {
+          "layerId": "s13-b12-rule-1-presenter",
+          "kind": "presenter",
+          "source": {
+            "type": "component",
+            "componentId": "presenter",
+            "props": {
+              "mode": "placeholder",
+              "framing": "bubble",
+              "bubbleCorner": "bottom-right",
+              "narrationOffsetMs": 99300,
+              "label": "Placeholder presenter - not a real person"
+            }
+          },
+          "startFrame": 0,
+          "durationInFrames": 272,
+          "zIndex": 10
+        }
+      ],
+      "transitionIn": {
+        "type": "slide",
+        "durationInFrames": 17
+      }
+    },
+    {
+      "sceneId": "s14-b13-rules-2-3",
+      "durationInFrames": 276,
+      "layers": [
+        {
+          "layerId": "s14-b13-rules-2-3-graphic",
+          "kind": "graphic",
+          "source": {
+            "type": "component",
+            "componentId": "statement-lines",
+            "props": {
+              "heading": "Sample data: tax rules",
+              "lines": [
+                "Foreign supplier: imported services",
+                "Imported services: code B"
+              ],
+              "avoidCorner": "bottom-right"
+            }
+          },
+          "startFrame": 0,
+          "durationInFrames": 276,
+          "zIndex": 1
+        },
+        {
+          "layerId": "s14-b13-rules-2-3-presenter",
+          "kind": "presenter",
+          "source": {
+            "type": "component",
+            "componentId": "presenter",
+            "props": {
+              "mode": "placeholder",
+              "framing": "bubble",
+              "bubbleCorner": "bottom-right",
+              "narrationOffsetMs": 108367,
+              "label": "Placeholder presenter - not a real person"
+            }
+          },
+          "startFrame": 0,
+          "durationInFrames": 276,
+          "zIndex": 10
+        }
+      ]
+    },
+    {
+      "sceneId": "s15-b14-code-b",
+      "durationInFrames": 201,
+      "layers": [
+        {
+          "layerId": "s15-b14-code-b-graphic",
+          "kind": "graphic",
+          "source": {
+            "type": "component",
+            "componentId": "title-kinetic",
+            "props": {
+              "text": "Chained rules give **code B**",
+              "subtitle": "Sample data: supplier never entered",
+              "avoidCorner": "bottom-right"
+            }
+          },
+          "startFrame": 0,
+          "durationInFrames": 201,
+          "zIndex": 1
+        },
+        {
+          "layerId": "s15-b14-code-b-presenter",
+          "kind": "presenter",
+          "source": {
+            "type": "component",
+            "componentId": "presenter",
+            "props": {
+              "mode": "placeholder",
+              "framing": "bubble",
+              "bubbleCorner": "bottom-right",
+              "narrationOffsetMs": 117567,
+              "label": "Placeholder presenter - not a real person"
+            }
+          },
+          "startFrame": 0,
+          "durationInFrames": 201,
+          "zIndex": 10
+        }
+      ]
+    },
+    {
+      "sceneId": "s16-b15-tax-check",
+      "durationInFrames": 264,
+      "layers": [
+        {
+          "layerId": "s16-b15-tax-check-graphic",
+          "kind": "graphic",
+          "source": {
+            "type": "component",
+            "componentId": "cards-row",
+            "props": {
+              "heading": "Sample data: tax tool",
+              "cards": [
+                {
+                  "title": "Learned nothing from data",
+                  "icon": "ban"
+                },
+                {
+                  "title": "Priya confirms the code",
+                  "icon": "badge-check"
+                }
+              ]
+            }
+          },
+          "startFrame": 0,
+          "durationInFrames": 264,
+          "zIndex": 1
+        }
+      ]
+    },
+    {
+      "sceneId": "s17-b16-assistant",
+      "durationInFrames": 252,
+      "layers": [
+        {
+          "layerId": "s17-b16-assistant-graphic",
+          "kind": "graphic",
+          "source": {
+            "type": "component",
+            "componentId": "statement-lines",
+            "props": {
+              "heading": "Sample data: chat assistant",
+              "lines": [
+                "Asked for an email",
+                "Writes a new draft"
+              ],
+              "avoidCorner": "bottom-right"
+            }
+          },
+          "startFrame": 0,
+          "durationInFrames": 252,
+          "zIndex": 1
+        },
+        {
+          "layerId": "s17-b16-assistant-presenter",
+          "kind": "presenter",
+          "source": {
+            "type": "component",
+            "componentId": "presenter",
+            "props": {
+              "mode": "placeholder",
+              "framing": "bubble",
+              "bubbleCorner": "bottom-right",
+              "narrationOffsetMs": 133067,
+              "label": "Placeholder presenter - not a real person"
+            }
+          },
+          "startFrame": 0,
+          "durationInFrames": 252,
+          "zIndex": 10
+        }
+      ]
+    },
+    {
+      "sceneId": "s18-b17-priya-checks",
+      "durationInFrames": 292,
+      "layers": [
+        {
+          "layerId": "s18-b17-priya-checks-graphic",
+          "kind": "graphic",
+          "source": {
+            "type": "component",
+            "componentId": "cards-row",
+            "props": {
+              "heading": "Sample data: Priya's check",
+              "cards": [
+                {
+                  "title": "Reads every line",
+                  "icon": "eye"
+                },
+                {
+                  "title": "Checks amounts and dates",
+                  "icon": "calendar-check"
+                }
+              ],
+              "avoidCorner": "bottom-right"
+            }
+          },
+          "startFrame": 0,
+          "durationInFrames": 292,
+          "zIndex": 1
+        },
+        {
+          "layerId": "s18-b17-priya-checks-presenter",
+          "kind": "presenter",
+          "source": {
+            "type": "component",
+            "componentId": "presenter",
+            "props": {
+              "mode": "placeholder",
+              "framing": "bubble",
+              "bubbleCorner": "bottom-right",
+              "narrationOffsetMs": 141467,
+              "label": "Placeholder presenter - not a real person"
+            }
+          },
+          "startFrame": 0,
+          "durationInFrames": 292,
+          "zIndex": 10
+        }
+      ]
+    },
+    {
+      "sceneId": "s19-b18-rings-ai",
+      "durationInFrames": 417,
+      "layers": [
+        {
+          "layerId": "s19-b18-rings-ai-graphic",
+          "kind": "graphic",
+          "source": {
+            "type": "component",
+            "componentId": "nested-rings",
+            "props": {
+              "heading": "Sample data: Priya's tools",
+              "rings": [
+                {
+                  "id": "ai",
+                  "label": "AI"
+                },
+                {
+                  "id": "ml",
+                  "label": "Machine learning"
+                },
+                {
+                  "id": "genai",
+                  "label": "Generative AI"
+                }
+              ],
+              "chips": [
+                {
+                  "id": "spam",
+                  "label": "Spam filter",
+                  "at": "ai"
+                },
+                {
+                  "id": "tax",
+                  "label": "Tax tool",
+                  "at": "ai"
+                },
+                {
+                  "id": "chat",
+                  "label": "Chat assistant",
+                  "at": "ai"
+                },
+                {
+                  "id": "approval",
+                  "label": "Approval rule",
+                  "at": "outside"
+                }
+              ],
+              "steps": [
+                {
+                  "atMs": 0,
+                  "focus": "ai",
+                  "hide": [
+                    "spam",
+                    "tax",
+                    "chat",
+                    "approval"
+                  ]
+                },
+                {
+                  "atMs": 5926,
+                  "focus": "ai",
+                  "note": "Works out outputs from what it receives"
+                }
+              ]
+            }
+          },
+          "startFrame": 0,
+          "durationInFrames": 417,
+          "zIndex": 1
+        }
+      ],
+      "transitionIn": {
+        "type": "crossfade",
+        "durationInFrames": 7
+      }
+    },
+    {
+      "sceneId": "s20-b19-rings-tools",
+      "durationInFrames": 387,
+      "layers": [
+        {
+          "layerId": "s20-b19-rings-tools-graphic",
+          "kind": "graphic",
+          "source": {
+            "type": "component",
+            "componentId": "nested-rings",
+            "props": {
+              "heading": "Sample data: Priya's tools",
+              "rings": [
+                {
+                  "id": "ai",
+                  "label": "AI"
+                },
+                {
+                  "id": "ml",
+                  "label": "Machine learning"
+                },
+                {
+                  "id": "genai",
+                  "label": "Generative AI"
+                }
+              ],
+              "chips": [
+                {
+                  "id": "spam",
+                  "label": "Spam filter",
+                  "at": "ai"
+                },
+                {
+                  "id": "tax",
+                  "label": "Tax tool",
+                  "at": "ai"
+                },
+                {
+                  "id": "chat",
+                  "label": "Chat assistant",
+                  "at": "ai"
+                },
+                {
+                  "id": "approval",
+                  "label": "Approval rule",
+                  "at": "outside"
+                }
+              ],
+              "steps": [
+                {
+                  "atMs": 0,
+                  "focus": "ai",
+                  "hide": [
+                    "spam",
+                    "tax",
+                    "chat",
+                    "approval"
+                  ],
+                  "note": "OECD definition"
+                },
+                {
+                  "atMs": 6708,
+                  "focus": "ai",
+                  "show": [
+                    "spam"
+                  ]
+                },
+                {
+                  "atMs": 8600,
+                  "focus": "ai",
+                  "show": [
+                    "tax"
+                  ]
+                },
+                {
+                  "atMs": 10931,
+                  "focus": "ai",
+                  "show": [
+                    "chat"
+                  ]
+                }
+              ]
+            }
+          },
+          "startFrame": 0,
+          "durationInFrames": 387,
+          "zIndex": 1
+        }
+      ]
+    },
+    {
+      "sceneId": "s21-b20-rings-ml",
+      "durationInFrames": 450,
+      "layers": [
+        {
+          "layerId": "s21-b20-rings-ml-graphic",
+          "kind": "graphic",
+          "source": {
+            "type": "component",
+            "componentId": "nested-rings",
+            "props": {
+              "heading": "Sample data: Priya's tools",
+              "rings": [
+                {
+                  "id": "ai",
+                  "label": "AI"
+                },
+                {
+                  "id": "ml",
+                  "label": "Machine learning"
+                },
+                {
+                  "id": "genai",
+                  "label": "Generative AI"
+                }
+              ],
+              "chips": [
+                {
+                  "id": "spam",
+                  "label": "Spam filter",
+                  "at": "ai"
+                },
+                {
+                  "id": "tax",
+                  "label": "Tax tool",
+                  "at": "ai"
+                },
+                {
+                  "id": "chat",
+                  "label": "Chat assistant",
+                  "at": "ai"
+                },
+                {
+                  "id": "approval",
+                  "label": "Approval rule",
+                  "at": "outside"
+                }
+              ],
+              "steps": [
+                {
+                  "atMs": 0,
+                  "focus": "ai",
+                  "show": [
+                    "spam",
+                    "tax",
+                    "chat"
+                  ],
+                  "hide": [
+                    "approval"
+                  ]
+                },
+                {
+                  "atMs": 1368,
+                  "focus": "ml",
+                  "note": "A technique within AI"
+                },
+                {
+                  "atMs": 7832,
+                  "focus": "ml",
+                  "note": "Typically learns patterns from examples"
+                }
+              ]
+            }
+          },
+          "startFrame": 0,
+          "durationInFrames": 450,
+          "zIndex": 1
+        }
+      ]
+    },
+    {
+      "sceneId": "s22-b21-rings-model",
+      "durationInFrames": 351,
+      "layers": [
+        {
+          "layerId": "s22-b21-rings-model-graphic",
+          "kind": "graphic",
+          "source": {
+            "type": "component",
+            "componentId": "nested-rings",
+            "props": {
+              "heading": "Sample data: Priya's tools",
+              "rings": [
+                {
+                  "id": "ai",
+                  "label": "AI"
+                },
+                {
+                  "id": "ml",
+                  "label": "Machine learning"
+                },
+                {
+                  "id": "genai",
+                  "label": "Generative AI"
+                }
+              ],
+              "chips": [
+                {
+                  "id": "spam",
+                  "label": "Spam filter",
+                  "at": "ai"
+                },
+                {
+                  "id": "tax",
+                  "label": "Tax tool",
+                  "at": "ai"
+                },
+                {
+                  "id": "chat",
+                  "label": "Chat assistant",
+                  "at": "ai"
+                },
+                {
+                  "id": "approval",
+                  "label": "Approval rule",
+                  "at": "outside"
+                }
+              ],
+              "steps": [
+                {
+                  "atMs": 0,
+                  "focus": "ml",
+                  "show": [
+                    "spam",
+                    "tax",
+                    "chat"
+                  ],
+                  "hide": [
+                    "approval"
+                  ],
+                  "note": "Typically called a model"
+                },
+                {
+                  "atMs": 6291,
+                  "focus": "ml",
+                  "move": [
+                    {
+                      "chip": "spam",
+                      "to": "ml"
+                    }
+                  ],
+                  "note": "Spam filter learned from examples"
+                }
+              ]
+            }
+          },
+          "startFrame": 0,
+          "durationInFrames": 351,
+          "zIndex": 1
+        }
+      ]
+    },
+    {
+      "sceneId": "s23-b22-rings-genai",
+      "durationInFrames": 387,
+      "layers": [
+        {
+          "layerId": "s23-b22-rings-genai-graphic",
+          "kind": "graphic",
+          "source": {
+            "type": "component",
+            "componentId": "nested-rings",
+            "props": {
+              "heading": "Sample data: Priya's tools",
+              "rings": [
+                {
+                  "id": "ai",
+                  "label": "AI"
+                },
+                {
+                  "id": "ml",
+                  "label": "Machine learning"
+                },
+                {
+                  "id": "genai",
+                  "label": "Generative AI"
+                }
+              ],
+              "chips": [
+                {
+                  "id": "spam",
+                  "label": "Spam filter",
+                  "at": "ai"
+                },
+                {
+                  "id": "tax",
+                  "label": "Tax tool",
+                  "at": "ai"
+                },
+                {
+                  "id": "chat",
+                  "label": "Chat assistant",
+                  "at": "ai"
+                },
+                {
+                  "id": "approval",
+                  "label": "Approval rule",
+                  "at": "outside"
+                }
+              ],
+              "steps": [
+                {
+                  "atMs": 0,
+                  "focus": "genai",
+                  "show": [
+                    "spam",
+                    "tax",
+                    "chat"
+                  ],
+                  "hide": [
+                    "approval"
+                  ],
+                  "move": [
+                    {
+                      "chip": "spam",
+                      "to": "ml"
+                    }
+                  ],
+                  "note": "Typically creates new content"
+                },
+                {
+                  "atMs": 8533,
+                  "focus": "genai",
+                  "move": [
+                    {
+                      "chip": "chat",
+                      "to": "genai"
+                    }
+                  ],
+                  "note": "Chat assistant: generative AI"
+                }
+              ]
+            }
+          },
+          "startFrame": 0,
+          "durationInFrames": 387,
+          "zIndex": 1
+        }
+      ]
+    },
+    {
+      "sceneId": "s24-b23-rings-rules",
+      "durationInFrames": 403,
+      "layers": [
+        {
+          "layerId": "s24-b23-rings-rules-graphic",
+          "kind": "graphic",
+          "source": {
+            "type": "component",
+            "componentId": "nested-rings",
+            "props": {
+              "heading": "Sample data: Priya's tools",
+              "rings": [
+                {
+                  "id": "ai",
+                  "label": "AI"
+                },
+                {
+                  "id": "ml",
+                  "label": "Machine learning"
+                },
+                {
+                  "id": "genai",
+                  "label": "Generative AI"
+                }
+              ],
+              "chips": [
+                {
+                  "id": "spam",
+                  "label": "Spam filter",
+                  "at": "ai"
+                },
+                {
+                  "id": "tax",
+                  "label": "Tax tool",
+                  "at": "ai"
+                },
+                {
+                  "id": "chat",
+                  "label": "Chat assistant",
+                  "at": "ai"
+                },
+                {
+                  "id": "approval",
+                  "label": "Approval rule",
+                  "at": "outside"
+                }
+              ],
+              "steps": [
+                {
+                  "atMs": 0,
+                  "focus": "all",
+                  "show": [
+                    "spam",
+                    "tax",
+                    "chat"
+                  ],
+                  "hide": [
+                    "approval"
+                  ],
+                  "move": [
+                    {
+                      "chip": "spam",
+                      "to": "ml"
+                    },
+                    {
+                      "chip": "chat",
+                      "to": "genai"
+                    }
+                  ]
+                },
+                {
+                  "atMs": 233,
+                  "focus": "ai",
+                  "note": "Expert rules and facts"
+                },
+                {
+                  "atMs": 6614,
+                  "focus": "ai",
+                  "note": "Tax tool: AI, not machine learning"
+                },
+                {
+                  "atMs": 10133,
+                  "focus": "none",
+                  "show": [
+                    "approval"
+                  ],
+                  "note": "Where does it go?"
+                }
+              ]
+            }
+          },
+          "startFrame": 0,
+          "durationInFrames": 403,
+          "zIndex": 1
+        }
+      ]
+    },
+    {
+      "sceneId": "s25-b24-recall-q",
+      "durationInFrames": 306,
+      "layers": [
+        {
+          "layerId": "s25-b24-recall-q-graphic",
+          "kind": "graphic",
+          "source": {
+            "type": "component",
+            "componentId": "title-kinetic",
+            "props": {
+              "text": "Why is the tax tool **AI**, but not machine learning?",
+              "subtitle": "Sample data"
+            }
+          },
+          "startFrame": 0,
+          "durationInFrames": 306,
+          "zIndex": 1
+        }
+      ],
+      "transitionIn": {
+        "type": "crossfade",
+        "durationInFrames": 7
+      }
+    },
+    {
+      "sceneId": "s26-b24-recall-q-p2",
+      "durationInFrames": 92,
+      "layers": [
+        {
+          "layerId": "s26-b24-recall-q-p2-presenter",
+          "kind": "presenter",
+          "source": {
+            "type": "component",
+            "componentId": "presenter",
+            "props": {
+              "mode": "placeholder",
+              "framing": "full",
+              "narrationOffsetMs": 240767,
+              "label": "Placeholder presenter - not a real person"
+            }
+          },
+          "startFrame": 0,
+          "durationInFrames": 92,
+          "zIndex": 1
+        }
+      ]
+    },
+    {
+      "sceneId": "s27-b25-recall-a",
+      "durationInFrames": 251,
+      "layers": [
+        {
+          "layerId": "s27-b25-recall-a-graphic",
+          "kind": "graphic",
+          "source": {
+            "type": "component",
+            "componentId": "statement-lines",
+            "props": {
+              "heading": "Sample data: tax tool",
+              "lines": [
+                "Expert rules and facts",
+                "No learning from data"
+              ],
+              "avoidCorner": "top-right"
+            }
+          },
+          "startFrame": 0,
+          "durationInFrames": 251,
+          "zIndex": 1
+        },
+        {
+          "layerId": "s27-b25-recall-a-presenter",
+          "kind": "presenter",
+          "source": {
+            "type": "component",
+            "componentId": "presenter",
+            "props": {
+              "mode": "placeholder",
+              "framing": "bubble",
+              "bubbleCorner": "top-right",
+              "narrationOffsetMs": 243600,
+              "label": "Placeholder presenter - not a real person"
+            }
+          },
+          "startFrame": 0,
+          "durationInFrames": 251,
+          "zIndex": 10
+        }
+      ],
+      "transitionIn": {
+        "type": "crossfade",
+        "durationInFrames": 7
+      }
+    },
+    {
+      "sceneId": "s28-b26-both-rules",
+      "durationInFrames": 296,
+      "layers": [
+        {
+          "layerId": "s28-b26-both-rules-graphic",
+          "kind": "graphic",
+          "source": {
+            "type": "component",
+            "componentId": "cards-row",
+            "props": {
+              "heading": "Sample data: both use rules people wrote",
+              "cards": [
+                {
+                  "title": "Approval rule",
+                  "icon": "clipboard-check"
+                },
+                {
+                  "title": "Tax tool",
+                  "icon": "calculator"
+                }
+              ],
+              "avoidCorner": "top-right"
+            }
+          },
+          "startFrame": 0,
+          "durationInFrames": 296,
+          "zIndex": 1
+        },
+        {
+          "layerId": "s28-b26-both-rules-presenter",
+          "kind": "presenter",
+          "source": {
+            "type": "component",
+            "componentId": "presenter",
+            "props": {
+              "mode": "placeholder",
+              "framing": "bubble",
+              "bubbleCorner": "top-right",
+              "narrationOffsetMs": 251400,
+              "label": "Placeholder presenter - not a real person"
+            }
+          },
+          "startFrame": 0,
+          "durationInFrames": 296,
+          "zIndex": 10
+        }
+      ],
+      "transitionIn": {
+        "type": "slide",
+        "durationInFrames": 17
+      }
+    },
+    {
+      "sceneId": "s29-b27-approval-fixed",
+      "durationInFrames": 165,
+      "layers": [
+        {
+          "layerId": "s29-b27-approval-fixed-graphic",
+          "kind": "graphic",
+          "source": {
+            "type": "component",
+            "componentId": "statement-lines",
+            "props": {
+              "heading": "Sample data: approval rule",
+              "lines": [
+                "Same fixed check on every invoice"
+              ],
+              "avoidCorner": "top-right"
+            }
+          },
+          "startFrame": 0,
+          "durationInFrames": 165,
+          "zIndex": 1
+        },
+        {
+          "layerId": "s29-b27-approval-fixed-presenter",
+          "kind": "presenter",
+          "source": {
+            "type": "component",
+            "componentId": "presenter",
+            "props": {
+              "mode": "placeholder",
+              "framing": "bubble",
+              "bubbleCorner": "top-right",
+              "narrationOffsetMs": 261267,
+              "label": "Placeholder presenter - not a real person"
+            }
+          },
+          "startFrame": 0,
+          "durationInFrames": 165,
+          "zIndex": 10
+        }
+      ]
+    },
+    {
+      "sceneId": "s30-b28-tax-works-out",
+      "durationInFrames": 252,
+      "layers": [
+        {
+          "layerId": "s30-b28-tax-works-out-graphic",
+          "kind": "graphic",
+          "source": {
+            "type": "component",
+            "componentId": "statement-lines",
+            "props": {
+              "heading": "Sample data: tax tool",
+              "lines": [
+                "Works out answers for new cases"
+              ],
+              "avoidCorner": "top-right"
+            }
+          },
+          "startFrame": 0,
+          "durationInFrames": 252,
+          "zIndex": 1
+        },
+        {
+          "layerId": "s30-b28-tax-works-out-presenter",
+          "kind": "presenter",
+          "source": {
+            "type": "component",
+            "componentId": "presenter",
+            "props": {
+              "mode": "placeholder",
+              "framing": "bubble",
+              "bubbleCorner": "top-right",
+              "narrationOffsetMs": 266767,
+              "label": "Placeholder presenter - not a real person"
+            }
+          },
+          "startFrame": 0,
+          "durationInFrames": 252,
+          "zIndex": 10
+        }
+      ]
+    },
+    {
+      "sceneId": "s31-b29-where-ends",
+      "durationInFrames": 213,
+      "layers": [
+        {
+          "layerId": "s31-b29-where-ends-graphic",
+          "kind": "graphic",
+          "source": {
+            "type": "component",
+            "componentId": "statement-lines",
+            "props": {
+              "heading": "Where does **AI** end?",
+              "lines": [
+                "Official sources differ",
+                "We use the Commission's line"
+              ],
+              "avoidCorner": "top-right"
+            }
+          },
+          "startFrame": 0,
+          "durationInFrames": 213,
+          "zIndex": 1
+        },
+        {
+          "layerId": "s31-b29-where-ends-presenter",
+          "kind": "presenter",
+          "source": {
+            "type": "component",
+            "componentId": "presenter",
+            "props": {
+              "mode": "placeholder",
+              "framing": "bubble",
+              "bubbleCorner": "top-right",
+              "narrationOffsetMs": 275167,
+              "label": "Placeholder presenter - not a real person"
+            }
+          },
+          "startFrame": 0,
+          "durationInFrames": 213,
+          "zIndex": 10
+        }
+      ]
+    },
+    {
+      "sceneId": "s32-b30-commission-line",
+      "durationInFrames": 237,
+      "layers": [
+        {
+          "layerId": "s32-b30-commission-line-graphic",
+          "kind": "graphic",
+          "source": {
+            "type": "component",
+            "componentId": "statement-lines",
+            "props": {
+              "heading": "As of November 2026",
+              "lines": [
+                "European Commission guidelines",
+                "Fixed rules only: outside AI"
+              ],
+              "avoidCorner": "top-right"
+            }
+          },
+          "startFrame": 0,
+          "durationInFrames": 237,
+          "zIndex": 1
+        },
+        {
+          "layerId": "s32-b30-commission-line-presenter",
+          "kind": "presenter",
+          "source": {
+            "type": "component",
+            "componentId": "presenter",
+            "props": {
+              "mode": "placeholder",
+              "framing": "bubble",
+              "bubbleCorner": "top-right",
+              "narrationOffsetMs": 282267,
+              "label": "Placeholder presenter - not a real person"
+            }
+          },
+          "startFrame": 0,
+          "durationInFrames": 237,
+          "zIndex": 10
+        }
+      ]
+    },
+    {
+      "sceneId": "s33-b30-commission-line-p2",
+      "durationInFrames": 179,
+      "layers": [
+        {
+          "layerId": "s33-b30-commission-line-p2-presenter",
+          "kind": "presenter",
+          "source": {
+            "type": "component",
+            "componentId": "presenter",
+            "props": {
+              "mode": "placeholder",
+              "framing": "full",
+              "narrationOffsetMs": 289600,
+              "label": "Placeholder presenter - not a real person"
+            }
+          },
+          "startFrame": 0,
+          "durationInFrames": 179,
+          "zIndex": 1
+        }
+      ],
+      "transitionIn": {
+        "type": "slide",
+        "durationInFrames": 17
+      }
+    },
+    {
+      "sceneId": "s34-b31-outside-vendor",
+      "durationInFrames": 336,
+      "layers": [
+        {
+          "layerId": "s34-b31-outside-vendor-graphic",
+          "kind": "graphic",
+          "source": {
+            "type": "component",
+            "componentId": "nested-rings",
+            "props": {
+              "heading": "Sample data: Priya's tools",
+              "rings": [
+                {
+                  "id": "ai",
+                  "label": "AI"
+                },
+                {
+                  "id": "ml",
+                  "label": "Machine learning"
+                },
+                {
+                  "id": "genai",
+                  "label": "Generative AI"
+                }
+              ],
+              "chips": [
+                {
+                  "id": "spam",
+                  "label": "Spam filter",
+                  "at": "ai"
+                },
+                {
+                  "id": "tax",
+                  "label": "Tax tool",
+                  "at": "ai"
+                },
+                {
+                  "id": "chat",
+                  "label": "Chat assistant",
+                  "at": "ai"
+                },
+                {
+                  "id": "approval",
+                  "label": "Approval rule",
+                  "at": "outside"
+                }
+              ],
+              "steps": [
+                {
+                  "atMs": 0,
+                  "focus": "all",
+                  "show": [
+                    "spam",
+                    "tax",
+                    "chat",
+                    "approval"
+                  ],
+                  "move": [
+                    {
+                      "chip": "spam",
+                      "to": "ml"
+                    },
+                    {
+                      "chip": "chat",
+                      "to": "genai"
+                    }
+                  ],
+                  "note": "Approval rule stays outside"
+                },
+                {
+                  "atMs": 5427,
+                  "focus": "all",
+                  "note": "Ask what it learns from"
+                }
+              ]
+            }
+          },
+          "startFrame": 0,
+          "durationInFrames": 336,
+          "zIndex": 1
+        }
+      ]
+    },
+    {
+      "sceneId": "s35-b32-confident-false",
+      "durationInFrames": 201,
+      "layers": [
+        {
+          "layerId": "s35-b32-confident-false-graphic",
+          "kind": "graphic",
+          "source": {
+            "type": "component",
+            "componentId": "title-kinetic",
+            "props": {
+              "text": "Confident but **false**",
+              "subtitle": "Generative AI output can be both",
+              "avoidCorner": "top-right"
+            }
+          },
+          "startFrame": 0,
+          "durationInFrames": 201,
+          "zIndex": 1
+        },
+        {
+          "layerId": "s35-b32-confident-false-presenter",
+          "kind": "presenter",
+          "source": {
+            "type": "component",
+            "componentId": "presenter",
+            "props": {
+              "mode": "placeholder",
+              "framing": "bubble",
+              "bubbleCorner": "top-right",
+              "narrationOffsetMs": 306767,
+              "label": "Placeholder presenter - not a real person"
+            }
+          },
+          "startFrame": 0,
+          "durationInFrames": 201,
+          "zIndex": 10
+        }
+      ]
+    },
+    {
+      "sceneId": "s36-b33-responsible",
+      "durationInFrames": 169,
+      "layers": [
+        {
+          "layerId": "s36-b33-responsible-graphic",
+          "kind": "graphic",
+          "source": {
+            "type": "component",
+            "componentId": "title-kinetic",
+            "props": {
+              "text": "You stay **responsible**",
+              "subtitle": "For anything you send or decide",
+              "avoidCorner": "top-right"
+            }
+          },
+          "startFrame": 0,
+          "durationInFrames": 169,
+          "zIndex": 1
+        },
+        {
+          "layerId": "s36-b33-responsible-presenter",
+          "kind": "presenter",
+          "source": {
+            "type": "component",
+            "componentId": "presenter",
+            "props": {
+              "mode": "placeholder",
+              "framing": "bubble",
+              "bubbleCorner": "top-right",
+              "narrationOffsetMs": 313467,
+              "label": "Placeholder presenter - not a real person"
+            }
+          },
+          "startFrame": 0,
+          "durationInFrames": 169,
+          "zIndex": 10
+        }
+      ]
+    },
+    {
+      "sceneId": "s37-b34-verify",
+      "durationInFrames": 264,
+      "layers": [
+        {
+          "layerId": "s37-b34-verify-graphic",
+          "kind": "graphic",
+          "source": {
+            "type": "component",
+            "componentId": "cards-row",
+            "props": {
+              "heading": "Check against a trusted record",
+              "cards": [
+                {
+                  "title": "Names",
+                  "icon": "user"
+                },
+                {
+                  "title": "Amounts and dates",
+                  "icon": "calendar-check"
+                }
+              ],
+              "avoidCorner": "bottom-right"
+            }
+          },
+          "startFrame": 0,
+          "durationInFrames": 264,
+          "zIndex": 1
+        },
+        {
+          "layerId": "s37-b34-verify-presenter",
+          "kind": "presenter",
+          "source": {
+            "type": "component",
+            "componentId": "presenter",
+            "props": {
+              "mode": "placeholder",
+              "framing": "bubble",
+              "bubbleCorner": "bottom-right",
+              "narrationOffsetMs": 318867,
+              "label": "Placeholder presenter - not a real person"
+            }
+          },
+          "startFrame": 0,
+          "durationInFrames": 264,
+          "zIndex": 10
+        }
+      ],
+      "transitionIn": {
+        "type": "crossfade",
+        "durationInFrames": 7
+      }
+    },
+    {
+      "sceneId": "s38-b35-data",
+      "durationInFrames": 312,
+      "layers": [
+        {
+          "layerId": "s38-b35-data-graphic",
+          "kind": "graphic",
+          "source": {
+            "type": "component",
+            "componentId": "statement-lines",
+            "props": {
+              "heading": "Unapproved tool?",
+              "lines": [
+                "No personal, customer or confidential data",
+                "Ask your policy owner"
+              ]
+            }
+          },
+          "startFrame": 0,
+          "durationInFrames": 312,
+          "zIndex": 1
+        }
+      ],
+      "transitionIn": {
+        "type": "slide",
+        "durationInFrames": 17
+      }
+    },
+    {
+      "sceneId": "s39-b36-try-labels",
+      "durationInFrames": 453,
+      "layers": [
+        {
+          "layerId": "s39-b36-try-labels-graphic",
+          "kind": "graphic",
+          "source": {
+            "type": "component",
+            "componentId": "nested-rings",
+            "props": {
+              "rings": [
+                {
+                  "id": "ai",
+                  "label": "AI"
+                },
+                {
+                  "id": "ml",
+                  "label": "Machine learning"
+                },
+                {
+                  "id": "genai",
+                  "label": "Generative AI"
+                }
+              ],
+              "chips": [
+                {
+                  "id": "fixed",
+                  "label": "Fixed rules",
+                  "at": "outside"
+                }
+              ],
+              "steps": [
+                {
+                  "atMs": 0,
+                  "focus": "all",
+                  "hide": [
+                    "fixed"
+                  ],
+                  "note": "Five short cases in the handout"
+                },
+                {
+                  "atMs": 6671,
+                  "focus": "none",
+                  "show": [
+                    "fixed"
+                  ]
+                },
+                {
+                  "atMs": 7605,
+                  "focus": "ai"
+                },
+                {
+                  "atMs": 7957,
+                  "focus": "ml"
+                },
+                {
+                  "atMs": 9295,
+                  "focus": "genai"
+                },
+                {
+                  "atMs": 10526,
+                  "focus": "all",
+                  "note": "Some cases fit several labels"
+                }
+              ]
+            }
+          },
+          "startFrame": 0,
+          "durationInFrames": 453,
+          "zIndex": 1
+        }
+      ],
+      "transitionIn": {
+        "type": "crossfade",
+        "durationInFrames": 7
+      }
+    },
+    {
+      "sceneId": "s40-b37-questions",
+      "durationInFrames": 237,
+      "layers": [
+        {
+          "layerId": "s40-b37-questions-graphic",
+          "kind": "graphic",
+          "source": {
+            "type": "component",
+            "componentId": "cards-row",
+            "props": {
+              "cards": [
+                {
+                  "index": "1",
+                  "title": "Learned from what?",
+                  "icon": "book-open"
+                },
+                {
+                  "index": "2",
+                  "title": "Who wrote the rules?",
+                  "icon": "users"
+                },
+                {
+                  "index": "3",
+                  "title": "Creates new content?",
+                  "icon": "sparkles"
+                }
+              ]
+            }
+          },
+          "startFrame": 0,
+          "durationInFrames": 237,
+          "zIndex": 1
+        }
+      ]
+    },
+    {
+      "sceneId": "s41-b38-time-cases",
+      "durationInFrames": 213,
+      "layers": [
+        {
+          "layerId": "s41-b38-time-cases-graphic",
+          "kind": "graphic",
+          "source": {
+            "type": "component",
+            "componentId": "cards-row",
+            "props": {
+              "cards": [
+                {
+                  "title": "10 minutes at most",
+                  "icon": "clock"
+                },
+                {
+                  "title": "Invented cases",
+                  "body": "No confidential data",
+                  "icon": "file-text"
+                }
+              ],
+              "avoidCorner": "top-right"
+            }
+          },
+          "startFrame": 0,
+          "durationInFrames": 213,
+          "zIndex": 1
+        },
+        {
+          "layerId": "s41-b38-time-cases-presenter",
+          "kind": "presenter",
+          "source": {
+            "type": "component",
+            "componentId": "presenter",
+            "props": {
+              "mode": "placeholder",
+              "framing": "bubble",
+              "bubbleCorner": "top-right",
+              "narrationOffsetMs": 360267,
+              "label": "Placeholder presenter - not a real person"
+            }
+          },
+          "startFrame": 0,
+          "durationInFrames": 213,
+          "zIndex": 10
+        }
+      ]
+    },
+    {
+      "sceneId": "s42-b39-done-when",
+      "durationInFrames": 234,
+      "layers": [
+        {
+          "layerId": "s42-b39-done-when-graphic",
+          "kind": "graphic",
+          "source": {
+            "type": "component",
+            "componentId": "statement-lines",
+            "props": {
+              "heading": "Done when",
+              "lines": [
+                "Every case has a label",
+                "You can say why"
+              ],
+              "avoidCorner": "bottom-right"
+            }
+          },
+          "startFrame": 0,
+          "durationInFrames": 234,
+          "zIndex": 1
+        },
+        {
+          "layerId": "s42-b39-done-when-presenter",
+          "kind": "presenter",
+          "source": {
+            "type": "component",
+            "componentId": "presenter",
+            "props": {
+              "mode": "placeholder",
+              "framing": "bubble",
+              "bubbleCorner": "bottom-right",
+              "narrationOffsetMs": 367367,
+              "label": "Placeholder presenter - not a real person"
+            }
+          },
+          "startFrame": 0,
+          "durationInFrames": 234,
+          "zIndex": 10
+        }
+      ]
+    },
+    {
+      "sceneId": "s43-b40-check-tools",
+      "durationInFrames": 380,
+      "layers": [
+        {
+          "layerId": "s43-b40-check-tools-graphic",
+          "kind": "graphic",
+          "source": {
+            "type": "component",
+            "componentId": "cards-row",
+            "props": {
+              "cards": [
+                {
+                  "title": "Compare with the answer key",
+                  "icon": "list-checks"
+                },
+                {
+                  "title": "Pen and handout",
+                  "body": "No AI tool needed",
+                  "icon": "pencil"
+                }
+              ]
+            }
+          },
+          "startFrame": 0,
+          "durationInFrames": 380,
+          "zIndex": 1
+        }
+      ],
+      "transitionIn": {
+        "type": "slide",
+        "durationInFrames": 17
+      }
+    },
+    {
+      "sceneId": "s44-b41-recap-rings-1",
+      "durationInFrames": 545,
+      "layers": [
+        {
+          "layerId": "s44-b41-recap-rings-1-graphic",
+          "kind": "graphic",
+          "source": {
+            "type": "component",
+            "componentId": "nested-rings",
+            "props": {
+              "heading": "Sample data: Priya's tools",
+              "rings": [
+                {
+                  "id": "ai",
+                  "label": "AI"
+                },
+                {
+                  "id": "ml",
+                  "label": "Machine learning"
+                },
+                {
+                  "id": "genai",
+                  "label": "Generative AI"
+                }
+              ],
+              "chips": [
+                {
+                  "id": "tax",
+                  "label": "Tax tool",
+                  "at": "ai"
+                },
+                {
+                  "id": "approval",
+                  "label": "Approval rule",
+                  "at": "outside"
+                }
+              ],
+              "steps": [
+                {
+                  "atMs": 0,
+                  "focus": "ai",
+                  "hide": [
+                    "tax",
+                    "approval"
+                  ],
+                  "note": "Works out outputs from what it receives"
+                },
+                {
+                  "atMs": 7100,
+                  "focus": "ml",
+                  "note": "A technique inside AI that typically learns from examples"
+                },
+                {
+                  "atMs": 12100,
+                  "focus": "genai",
+                  "note": "Typically creates new content"
+                }
+              ]
+            }
+          },
+          "startFrame": 0,
+          "durationInFrames": 545,
+          "zIndex": 1
+        }
+      ],
+      "transitionIn": {
+        "type": "slide",
+        "durationInFrames": 17
+      }
+    },
+    {
+      "sceneId": "s45-b42-recap-rings-2",
+      "durationInFrames": 486,
+      "layers": [
+        {
+          "layerId": "s45-b42-recap-rings-2-graphic",
+          "kind": "graphic",
+          "source": {
+            "type": "component",
+            "componentId": "nested-rings",
+            "props": {
+              "heading": "Sample data: Priya's tools",
+              "rings": [
+                {
+                  "id": "ai",
+                  "label": "AI"
+                },
+                {
+                  "id": "ml",
+                  "label": "Machine learning"
+                },
+                {
+                  "id": "genai",
+                  "label": "Generative AI"
+                }
+              ],
+              "chips": [
+                {
+                  "id": "tax",
+                  "label": "Tax tool",
+                  "at": "ai"
+                },
+                {
+                  "id": "approval",
+                  "label": "Approval rule",
+                  "at": "outside"
+                }
+              ],
+              "steps": [
+                {
+                  "atMs": 0,
+                  "focus": "all",
+                  "show": [
+                    "tax"
+                  ],
+                  "hide": [
+                    "approval"
+                  ]
+                },
+                {
+                  "atMs": 1606,
+                  "focus": "ai",
+                  "note": "Expert rules and facts: AI too"
+                },
+                {
+                  "atMs": 7233,
+                  "focus": "none",
+                  "show": [
+                    "approval"
+                  ],
+                  "note": "Commission's line, November 2026: fixed rules sit outside"
+                }
+              ]
+            }
+          },
+          "startFrame": 0,
+          "durationInFrames": 486,
+          "zIndex": 1
+        }
+      ]
+    },
+    {
+      "sceneId": "s46-b43-recap-question",
+      "durationInFrames": 334,
+      "layers": [
+        {
+          "layerId": "s46-b43-recap-question-graphic",
+          "kind": "graphic",
+          "source": {
+            "type": "component",
+            "componentId": "cards-row",
+            "props": {
+              "pill": "Recap",
+              "cards": [
+                {
+                  "title": "AI",
+                  "icon": "cpu"
+                },
+                {
+                  "title": "Machine learning",
+                  "icon": "brain"
+                },
+                {
+                  "title": "Generative AI",
+                  "icon": "sparkles"
+                }
+              ]
+            }
+          },
+          "startFrame": 0,
+          "durationInFrames": 334,
+          "zIndex": 1
+        }
+      ]
+    },
+    {
+      "sceneId": "s47-b44-close-keep",
+      "durationInFrames": 286,
+      "layers": [
+        {
+          "layerId": "s47-b44-close-keep-graphic",
+          "kind": "graphic",
+          "source": {
+            "type": "component",
+            "componentId": "statement-lines",
+            "props": {
+              "heading": "Keep the rings in mind",
+              "lines": [
+                "Try the handout exercise"
+              ],
+              "avoidCorner": "bottom-left"
+            }
+          },
+          "startFrame": 0,
+          "durationInFrames": 286,
+          "zIndex": 1
+        },
+        {
+          "layerId": "s47-b44-close-keep-presenter",
+          "kind": "presenter",
+          "source": {
+            "type": "component",
+            "componentId": "presenter",
+            "props": {
+              "mode": "placeholder",
+              "framing": "bubble",
+              "bubbleCorner": "bottom-left",
+              "narrationOffsetMs": 431633,
+              "label": "Placeholder presenter - not a real person"
+            }
+          },
+          "startFrame": 0,
+          "durationInFrames": 286,
+          "zIndex": 10
+        }
+      ],
+      "transitionIn": {
+        "type": "slide",
+        "durationInFrames": 17
+      }
+    },
+    {
+      "sceneId": "s48-b45-next-lesson",
+      "durationInFrames": 193,
+      "layers": [
+        {
+          "layerId": "s48-b45-next-lesson-graphic",
+          "kind": "graphic",
+          "source": {
+            "type": "component",
+            "componentId": "title-kinetic",
+            "props": {
+              "text": "Next: how a **chat assistant** writes its answers",
+              "avoidCorner": "bottom-right"
+            }
+          },
+          "startFrame": 0,
+          "durationInFrames": 193,
+          "zIndex": 1
+        },
+        {
+          "layerId": "s48-b45-next-lesson-presenter",
+          "kind": "presenter",
+          "source": {
+            "type": "component",
+            "componentId": "presenter",
+            "props": {
+              "mode": "placeholder",
+              "framing": "bubble",
+              "bubbleCorner": "bottom-right",
+              "narrationOffsetMs": 441167,
+              "label": "Placeholder presenter - not a real person"
+            }
+          },
+          "startFrame": 0,
+          "durationInFrames": 193,
+          "zIndex": 10
+        }
+      ]
+    },
+    {
+      "sceneId": "s49-b46-thanks",
+      "durationInFrames": 154,
+      "layers": [
+        {
+          "layerId": "s49-b46-thanks-presenter",
+          "kind": "presenter",
+          "source": {
+            "type": "component",
+            "componentId": "presenter",
+            "props": {
+              "mode": "placeholder",
+              "framing": "full",
+              "narrationOffsetMs": 447367,
+              "label": "Placeholder presenter - not a real person"
+            }
+          },
+          "startFrame": 0,
+          "durationInFrames": 154,
+          "zIndex": 1
+        }
+      ],
+      "transitionIn": {
+        "type": "crossfade",
+        "durationInFrames": 7
+      }
+    }
+  ]
+}

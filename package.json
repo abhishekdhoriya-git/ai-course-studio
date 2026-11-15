@@ -14,7 +14,8 @@
     "check": "npm run typecheck && npm test",
     "studio": "tsx src/cli/main.ts",
     "schemas:export": "tsx src/cli/main.ts schema export --out schemas",
-    "schemas:check": "tsx src/cli/main.ts schema check --dir schemas"
+    "schemas:check": "tsx src/cli/main.ts schema check --dir schemas",
+    "lesson:timeline": "tsx scripts/build-timeline.ts"
   },
   "dependencies": {
     "@github/copilot-sdk": "1.0.34",

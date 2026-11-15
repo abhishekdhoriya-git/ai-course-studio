@@ -33,6 +33,7 @@ npm run schemas:check                  # generated schemas match the contracts (
 npx tsx scripts/check-curriculum.ts    # course design: structure, coverage, prerequisites, evidence
 npx tsx scripts/check-lesson.ts        # Lesson 1: claims, spoken length, reading level (--stage script: script and research only)
 npx tsx scripts/build-lesson.ts        # after editing a lesson: re-derive timings, script.md, transcript.md and hashes
+npm run lesson:timeline                # Lesson 1 storyboard: checks scene-plan.json, rewrites storyboard.md and scene-timeline.json (planned timings; --words <words.json> for measured ones; needs the edit-kit installed)
 
 # edit-kit (the root npm ci is also needed, for the contracts)
 cd edit-kit

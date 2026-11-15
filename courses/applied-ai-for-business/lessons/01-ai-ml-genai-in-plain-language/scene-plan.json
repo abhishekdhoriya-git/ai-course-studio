@@ -1,0 +1,531 @@
+{
+  "schemaVersion": "scene-plan.v1",
+  "lessonId": "ai-ml-genai-in-plain-language",
+  "beats": [
+    {
+      "beatId": "b01-hook",
+      "segmentIds": ["s01-hook-a"],
+      "role": "hook",
+      "lowerThird": { "title": "Lesson 1", "subtitle": "AI in plain language" }
+    },
+    {
+      "beatId": "b02-tools",
+      "segmentIds": ["s01-hook-b"],
+      "role": "list",
+      "bubble": "none",
+      "cards": [
+        { "title": "Spam filter", "icon": "mail" },
+        { "title": "Approval rule", "icon": "clipboard-check" },
+        { "title": "Chat assistant", "icon": "message-square" }
+      ]
+    },
+    {
+      "beatId": "b03-question",
+      "segmentIds": ["s01-hook-c"],
+      "role": "statement",
+      "lines": ["What does **AI** really cover?", "What does it leave out?"]
+    },
+    {
+      "beatId": "b04-title",
+      "segmentIds": ["s02-outcome-a"],
+      "role": "section-title",
+      "headline": "**AI**, **machine learning** and **generative AI**",
+      "subtitle": "In plain language"
+    },
+    {
+      "beatId": "b05-not-covered",
+      "segmentIds": ["s02-outcome-b"],
+      "role": "statement",
+      "headline": "Not covered today",
+      "lines": ["How a chat assistant builds its answers"]
+    },
+    {
+      "beatId": "b06-exercise",
+      "segmentIds": ["s02-outcome-c"],
+      "role": "list",
+      "headline": "A short exercise",
+      "cards": [
+        { "title": "No coding", "icon": "code" },
+        { "title": "No special tools", "icon": "wrench" }
+      ]
+    },
+    {
+      "beatId": "b07-priya",
+      "segmentIds": ["s03-example-a"],
+      "role": "section-title",
+      "headline": "Meet **Priya**",
+      "subtitle": "Sample data: supplier invoices team"
+    },
+    {
+      "beatId": "b08-approval",
+      "segmentIds": ["s03-example-b"],
+      "role": "statement",
+      "headline": "Sample data: approval rule",
+      "lines": ["Over 10,000 USD: director approves"]
+    },
+    {
+      "beatId": "b09-spam-rule",
+      "segmentIds": ["s03-example-c"],
+      "role": "statement",
+      "headline": "Sample data: spam filter",
+      "lines": ["Reminder moved to spam", "Nobody wrote a rule"]
+    },
+    {
+      "beatId": "b10-spam-learned",
+      "segmentIds": ["s03-example-d"],
+      "role": "list",
+      "headline": "Sample data: spam filter",
+      "cards": [
+        { "title": "Learned from examples", "icon": "brain" },
+        { "title": "Priya checks the move", "icon": "search" }
+      ]
+    },
+    {
+      "beatId": "b11-tax-tool",
+      "segmentIds": ["s03-example-e"],
+      "role": "statement",
+      "headline": "Sample data: tax tool",
+      "lines": ["Picks a tax code", "Expert rules and facts"]
+    },
+    {
+      "beatId": "b12-rule-1",
+      "segmentIds": ["s03-example-f"],
+      "role": "statement",
+      "headline": "Sample data: tax rules",
+      "lines": ["New supplier, based abroad", "Based abroad means foreign"]
+    },
+    {
+      "beatId": "b13-rules-2-3",
+      "segmentIds": ["s03-example-g"],
+      "role": "statement",
+      "headline": "Sample data: tax rules",
+      "lines": ["Foreign supplier: imported services", "Imported services: code B"]
+    },
+    {
+      "beatId": "b14-code-b",
+      "segmentIds": ["s03-example-h"],
+      "role": "section-title",
+      "headline": "Chained rules give **code B**",
+      "subtitle": "Sample data: supplier never entered"
+    },
+    {
+      "beatId": "b15-tax-check",
+      "segmentIds": ["s03-example-i"],
+      "role": "list",
+      "headline": "Sample data: tax tool",
+      "cards": [
+        { "title": "Learned nothing from data", "icon": "ban" },
+        { "title": "Priya confirms the code", "icon": "badge-check" }
+      ]
+    },
+    {
+      "beatId": "b16-assistant",
+      "segmentIds": ["s03-example-j"],
+      "role": "statement",
+      "headline": "Sample data: chat assistant",
+      "lines": ["Asked for an email", "Writes a new draft"]
+    },
+    {
+      "beatId": "b17-priya-checks",
+      "segmentIds": ["s03-example-k"],
+      "role": "list",
+      "headline": "Sample data: Priya's check",
+      "cards": [
+        { "title": "Reads every line", "icon": "eye" },
+        { "title": "Checks amounts and dates", "icon": "calendar-check" }
+      ]
+    },
+    {
+      "beatId": "b18-rings-ai",
+      "segmentIds": ["s04-idea-a", "s04-idea-b"],
+      "role": "rings",
+      "bubble": "none",
+      "rings": {
+        "heading": "Sample data: Priya's tools",
+        "rings": [
+          { "id": "ai", "label": "AI" },
+          { "id": "ml", "label": "Machine learning" },
+          { "id": "genai", "label": "Generative AI" }
+        ],
+        "chips": [
+          { "id": "spam", "label": "Spam filter", "at": "ai" },
+          { "id": "tax", "label": "Tax tool", "at": "ai" },
+          { "id": "chat", "label": "Chat assistant", "at": "ai" },
+          { "id": "approval", "label": "Approval rule", "at": "outside" }
+        ],
+        "steps": [
+          { "focus": "ai", "hide": ["spam", "tax", "chat", "approval"] },
+          { "cue": "computer", "focus": "ai", "note": "Works out outputs from what it receives" }
+        ]
+      }
+    },
+    {
+      "beatId": "b19-rings-tools",
+      "segmentIds": ["s04-idea-c", "s04-idea-d"],
+      "role": "rings",
+      "bubble": "none",
+      "rings": {
+        "heading": "Sample data: Priya's tools",
+        "rings": [
+          { "id": "ai", "label": "AI" },
+          { "id": "ml", "label": "Machine learning" },
+          { "id": "genai", "label": "Generative AI" }
+        ],
+        "chips": [
+          { "id": "spam", "label": "Spam filter", "at": "ai" },
+          { "id": "tax", "label": "Tax tool", "at": "ai" },
+          { "id": "chat", "label": "Chat assistant", "at": "ai" },
+          { "id": "approval", "label": "Approval rule", "at": "outside" }
+        ],
+        "steps": [
+          { "focus": "ai", "hide": ["spam", "tax", "chat", "approval"], "note": "OECD definition" },
+          { "cue": "filter", "focus": "ai", "show": ["spam"] },
+          { "cue": "tax", "focus": "ai", "show": ["tax"] },
+          { "cue": "assistant", "focus": "ai", "show": ["chat"] }
+        ]
+      }
+    },
+    {
+      "beatId": "b20-rings-ml",
+      "segmentIds": ["s04-idea-e", "s04-idea-f"],
+      "role": "rings",
+      "bubble": "none",
+      "rings": {
+        "heading": "Sample data: Priya's tools",
+        "rings": [
+          { "id": "ai", "label": "AI" },
+          { "id": "ml", "label": "Machine learning" },
+          { "id": "genai", "label": "Generative AI" }
+        ],
+        "chips": [
+          { "id": "spam", "label": "Spam filter", "at": "ai" },
+          { "id": "tax", "label": "Tax tool", "at": "ai" },
+          { "id": "chat", "label": "Chat assistant", "at": "ai" },
+          { "id": "approval", "label": "Approval rule", "at": "outside" }
+        ],
+        "steps": [
+          { "focus": "ai", "show": ["spam", "tax", "chat"], "hide": ["approval"] },
+          { "cue": "machine", "focus": "ml", "note": "A technique within AI" },
+          { "cue": "typically", "focus": "ml", "note": "Typically learns patterns from examples" }
+        ]
+      }
+    },
+    {
+      "beatId": "b21-rings-model",
+      "segmentIds": ["s04-idea-g", "s04-idea-h"],
+      "role": "rings",
+      "bubble": "none",
+      "rings": {
+        "heading": "Sample data: Priya's tools",
+        "rings": [
+          { "id": "ai", "label": "AI" },
+          { "id": "ml", "label": "Machine learning" },
+          { "id": "genai", "label": "Generative AI" }
+        ],
+        "chips": [
+          { "id": "spam", "label": "Spam filter", "at": "ai" },
+          { "id": "tax", "label": "Tax tool", "at": "ai" },
+          { "id": "chat", "label": "Chat assistant", "at": "ai" },
+          { "id": "approval", "label": "Approval rule", "at": "outside" }
+        ],
+        "steps": [
+          { "focus": "ml", "show": ["spam", "tax", "chat"], "hide": ["approval"], "note": "Typically called a model" },
+          { "cue": "filter", "focus": "ml", "move": [{ "chip": "spam", "to": "ml" }], "note": "Spam filter learned from examples" }
+        ]
+      }
+    },
+    {
+      "beatId": "b22-rings-genai",
+      "segmentIds": ["s04-idea-i", "s04-idea-j"],
+      "role": "rings",
+      "bubble": "none",
+      "rings": {
+        "heading": "Sample data: Priya's tools",
+        "rings": [
+          { "id": "ai", "label": "AI" },
+          { "id": "ml", "label": "Machine learning" },
+          { "id": "genai", "label": "Generative AI" }
+        ],
+        "chips": [
+          { "id": "spam", "label": "Spam filter", "at": "ai" },
+          { "id": "tax", "label": "Tax tool", "at": "ai" },
+          { "id": "chat", "label": "Chat assistant", "at": "ai" },
+          { "id": "approval", "label": "Approval rule", "at": "outside" }
+        ],
+        "steps": [
+          { "focus": "genai", "show": ["spam", "tax", "chat"], "hide": ["approval"], "move": [{ "chip": "spam", "to": "ml" }], "note": "Typically creates new content" },
+          { "cue": "Her", "focus": "genai", "move": [{ "chip": "chat", "to": "genai" }], "note": "Chat assistant: generative AI" }
+        ]
+      }
+    },
+    {
+      "beatId": "b23-rings-rules",
+      "segmentIds": ["s04-idea-k", "s04-idea-l", "s04-idea-m"],
+      "role": "rings",
+      "bubble": "none",
+      "rings": {
+        "heading": "Sample data: Priya's tools",
+        "rings": [
+          { "id": "ai", "label": "AI" },
+          { "id": "ml", "label": "Machine learning" },
+          { "id": "genai", "label": "Generative AI" }
+        ],
+        "chips": [
+          { "id": "spam", "label": "Spam filter", "at": "ai" },
+          { "id": "tax", "label": "Tax tool", "at": "ai" },
+          { "id": "chat", "label": "Chat assistant", "at": "ai" },
+          { "id": "approval", "label": "Approval rule", "at": "outside" }
+        ],
+        "steps": [
+          { "focus": "all", "show": ["spam", "tax", "chat"], "hide": ["approval"], "move": [{ "chip": "spam", "to": "ml" }, { "chip": "chat", "to": "genai" }] },
+          { "cue": "Another", "focus": "ai", "note": "Expert rules and facts" },
+          { "cue": "tax", "focus": "ai", "note": "Tax tool: AI, not machine learning" },
+          { "cue": "And", "focus": "none", "show": ["approval"], "note": "Where does it go?" }
+        ]
+      }
+    },
+    {
+      "beatId": "b24-recall-q",
+      "segmentIds": ["s05-recall-a"],
+      "role": "section-title",
+      "bubble": "none",
+      "holdMs": 6000,
+      "headline": "Why is the tax tool **AI**, but not machine learning?",
+      "subtitle": "Sample data"
+    },
+    {
+      "beatId": "b25-recall-a",
+      "segmentIds": ["s05-recall-b"],
+      "role": "statement",
+      "headline": "Sample data: tax tool",
+      "lines": ["Expert rules and facts", "No learning from data"]
+    },
+    {
+      "beatId": "b26-both-rules",
+      "segmentIds": ["s06-limits-a"],
+      "role": "list",
+      "headline": "Sample data: both use rules people wrote",
+      "cards": [
+        { "title": "Approval rule", "icon": "clipboard-check" },
+        { "title": "Tax tool", "icon": "calculator" }
+      ]
+    },
+    {
+      "beatId": "b27-approval-fixed",
+      "segmentIds": ["s06-limits-b"],
+      "role": "statement",
+      "headline": "Sample data: approval rule",
+      "lines": ["Same fixed check on every invoice"]
+    },
+    {
+      "beatId": "b28-tax-works-out",
+      "segmentIds": ["s06-limits-c"],
+      "role": "statement",
+      "headline": "Sample data: tax tool",
+      "lines": ["Works out answers for new cases"]
+    },
+    {
+      "beatId": "b29-where-ends",
+      "segmentIds": ["s06-limits-d"],
+      "role": "statement",
+      "headline": "Where does **AI** end?",
+      "lines": ["Official sources differ", "We use the Commission's line"]
+    },
+    {
+      "beatId": "b30-commission-line",
+      "segmentIds": ["s06-limits-e"],
+      "role": "statement",
+      "headline": "As of November 2026",
+      "lines": ["European Commission guidelines", "Fixed rules only: outside AI"]
+    },
+    {
+      "beatId": "b31-outside-vendor",
+      "segmentIds": ["s06-limits-f", "s06-limits-g"],
+      "role": "rings",
+      "bubble": "none",
+      "rings": {
+        "heading": "Sample data: Priya's tools",
+        "rings": [
+          { "id": "ai", "label": "AI" },
+          { "id": "ml", "label": "Machine learning" },
+          { "id": "genai", "label": "Generative AI" }
+        ],
+        "chips": [
+          { "id": "spam", "label": "Spam filter", "at": "ai" },
+          { "id": "tax", "label": "Tax tool", "at": "ai" },
+          { "id": "chat", "label": "Chat assistant", "at": "ai" },
+          { "id": "approval", "label": "Approval rule", "at": "outside" }
+        ],
+        "steps": [
+          { "focus": "all", "show": ["spam", "tax", "chat", "approval"], "move": [{ "chip": "spam", "to": "ml" }, { "chip": "chat", "to": "genai" }], "note": "Approval rule stays outside" },
+          { "cue": "ask", "focus": "all", "note": "Ask what it learns from" }
+        ]
+      }
+    },
+    {
+      "beatId": "b32-confident-false",
+      "segmentIds": ["s06-limits-i"],
+      "role": "section-title",
+      "headline": "Confident but **false**",
+      "subtitle": "Generative AI output can be both"
+    },
+    {
+      "beatId": "b33-responsible",
+      "segmentIds": ["s07-responsible-a"],
+      "role": "section-title",
+      "headline": "You stay **responsible**",
+      "subtitle": "For anything you send or decide"
+    },
+    {
+      "beatId": "b34-verify",
+      "segmentIds": ["s07-responsible-b"],
+      "role": "list",
+      "headline": "Check against a trusted record",
+      "cards": [
+        { "title": "Names", "icon": "user" },
+        { "title": "Amounts and dates", "icon": "calendar-check" }
+      ]
+    },
+    {
+      "beatId": "b35-data",
+      "segmentIds": ["s07-responsible-c"],
+      "role": "statement",
+      "headline": "Unapproved tool?",
+      "lines": ["No personal, customer or confidential data", "Ask your policy owner"]
+    },
+    {
+      "beatId": "b36-try-labels",
+      "segmentIds": ["s08-tryit-a", "s08-tryit-b"],
+      "role": "rings",
+      "bubble": "none",
+      "rings": {
+        "rings": [
+          { "id": "ai", "label": "AI" },
+          { "id": "ml", "label": "Machine learning" },
+          { "id": "genai", "label": "Generative AI" }
+        ],
+        "chips": [{ "id": "fixed", "label": "Fixed rules", "at": "outside" }],
+        "steps": [
+          { "focus": "all", "hide": ["fixed"], "note": "Five short cases in the handout" },
+          { "cue": "fixed", "focus": "none", "show": ["fixed"] },
+          { "cue": "AI", "focus": "ai" },
+          { "cue": "machine", "focus": "ml" },
+          { "cue": "generative", "focus": "genai" },
+          { "cue": "Some", "focus": "all", "note": "Some cases fit several labels" }
+        ]
+      }
+    },
+    {
+      "beatId": "b37-questions",
+      "segmentIds": ["s08-tryit-c"],
+      "role": "list",
+      "bubble": "none",
+      "cards": [
+        { "index": "1", "title": "Learned from what?", "icon": "book-open" },
+        { "index": "2", "title": "Who wrote the rules?", "icon": "users" },
+        { "index": "3", "title": "Creates new content?", "icon": "sparkles" }
+      ]
+    },
+    {
+      "beatId": "b38-time-cases",
+      "segmentIds": ["s08-tryit-d"],
+      "role": "list",
+      "cards": [
+        { "title": "10 minutes at most", "icon": "clock" },
+        { "title": "Invented cases", "body": "No confidential data", "icon": "file-text" }
+      ]
+    },
+    {
+      "beatId": "b39-done-when",
+      "segmentIds": ["s08-tryit-e"],
+      "role": "statement",
+      "headline": "Done when",
+      "lines": ["Every case has a label", "You can say why"]
+    },
+    {
+      "beatId": "b40-check-tools",
+      "segmentIds": ["s08-tryit-f", "s08-tryit-g"],
+      "role": "list",
+      "cards": [
+        { "title": "Compare with the answer key", "icon": "list-checks" },
+        { "title": "Pen and handout", "body": "No AI tool needed", "icon": "pencil" }
+      ]
+    },
+    {
+      "beatId": "b41-recap-rings-1",
+      "segmentIds": ["s09-recap-a", "s09-recap-b", "s09-recap-c", "s09-recap-d"],
+      "role": "rings",
+      "bubble": "none",
+      "rings": {
+        "heading": "Sample data: Priya's tools",
+        "rings": [
+          { "id": "ai", "label": "AI" },
+          { "id": "ml", "label": "Machine learning" },
+          { "id": "genai", "label": "Generative AI" }
+        ],
+        "chips": [
+          { "id": "tax", "label": "Tax tool", "at": "ai" },
+          { "id": "approval", "label": "Approval rule", "at": "outside" }
+        ],
+        "steps": [
+          { "focus": "ai", "hide": ["tax", "approval"], "note": "Works out outputs from what it receives" },
+          { "cue": "Machine", "focus": "ml", "note": "A technique inside AI that typically learns from examples" },
+          { "cue": "Generative", "focus": "genai", "note": "Typically creates new content" }
+        ]
+      }
+    },
+    {
+      "beatId": "b42-recap-rings-2",
+      "segmentIds": ["s09-recap-e", "s09-recap-f"],
+      "role": "rings",
+      "bubble": "none",
+      "rings": {
+        "heading": "Sample data: Priya's tools",
+        "rings": [
+          { "id": "ai", "label": "AI" },
+          { "id": "ml", "label": "Machine learning" },
+          { "id": "genai", "label": "Generative AI" }
+        ],
+        "chips": [
+          { "id": "tax", "label": "Tax tool", "at": "ai" },
+          { "id": "approval", "label": "Approval rule", "at": "outside" }
+        ],
+        "steps": [
+          { "focus": "all", "show": ["tax"], "hide": ["approval"] },
+          { "cue": "answers", "focus": "ai", "note": "Expert rules and facts: AI too" },
+          { "cue": "But", "focus": "none", "show": ["approval"], "note": "Commission's line, November 2026: fixed rules sit outside" }
+        ]
+      }
+    },
+    {
+      "beatId": "b43-recap-question",
+      "segmentIds": ["s09-recap-g"],
+      "role": "recap",
+      "bubble": "none",
+      "holdMs": 3000,
+      "cards": [
+        { "title": "AI", "icon": "cpu" },
+        { "title": "Machine learning", "icon": "brain" },
+        { "title": "Generative AI", "icon": "sparkles" }
+      ]
+    },
+    {
+      "beatId": "b44-close-keep",
+      "segmentIds": ["s10-close-a", "s10-close-b"],
+      "role": "statement",
+      "headline": "Keep the rings in mind",
+      "lines": ["Try the handout exercise"]
+    },
+    {
+      "beatId": "b45-next-lesson",
+      "segmentIds": ["s10-close-c"],
+      "role": "outro",
+      "headline": "Next: how a **chat assistant** writes its answers"
+    },
+    {
+      "beatId": "b46-thanks",
+      "segmentIds": ["s10-close-d"],
+      "role": "explain"
+    }
+  ]
+}
