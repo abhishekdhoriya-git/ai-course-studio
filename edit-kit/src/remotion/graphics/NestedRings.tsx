@@ -22,7 +22,7 @@ const circlePath = (cx: number, cy: number, r: number): string => `M ${cx - r} $
  * Colour is never the only cue: the lit ring also has a heavier outline and a bolder label, and an outside chip a dashed outline and a hollow dot.
  */
 export function NestedRings(props: NestedRingsProps) {
-  const { tokens, gap, palette, kicker } = useScene(props);
+  const { tokens, gap, palette, kicker, reserve: kickerReserve } = useScene(props);
   const frame = useCurrentFrame();
   const { canvas, font, card, motion, headline, captions, safe } = tokens;
   const base = headline.fontSize;
@@ -42,12 +42,11 @@ export function NestedRings(props: NestedRingsProps) {
         area = { ...area, y, h: area.y + area.h - y };
       }
     }
-    if (kicker !== undefined) {
-      const y = Math.max(area.y, safe.rect.y + kicker.reserve);
-      area = { ...area, y, h: area.y + area.h - y };
-    }
+    // The kicker band is reserved in every scene, with or without a kicker, so the pinned heading starts at the same y everywhere.
+    const y = Math.max(area.y, safe.rect.y + kickerReserve);
+    area = { ...area, y, h: area.y + area.h - y };
     return planRings({ area, keepOut, baseFont: base, props });
-  }, [props, tokens, gap, safe, captions, canvas.height, base, kicker]);
+  }, [props, tokens, gap, safe, captions, canvas.height, base, kickerReserve]);
   const rm = useMemo(() => ringsMotion(motion, canvas.fps), [motion, canvas.fps]);
   const timeline = useMemo(() => ringsTimeline(props, rm), [props, rm]);
   const ease = useMemo(() => {

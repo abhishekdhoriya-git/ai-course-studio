@@ -17,13 +17,18 @@ export function useTonePalette(tone: string | undefined): TonePalette {
   return useMemo(() => tonePalette(isToneName(tone) ? tone : undefined, color), [tone, color]);
 }
 
-/** Clear regions (bubble avoided, kicker band reserved), the tone palette and the kicker sizes of one scene. */
+/**
+ * Clear regions (bubble avoided, kicker band reserved), the tone palette and the kicker sizes of one scene. The kicker band is reserved
+ * whether or not the scene has a kicker (`reserve`, the same for every scene), so a heading pinned at the top of the clear area starts
+ * at the same y in every scene.
+ */
 export function useScene({ tone, kicker, avoidCorner }: SceneLook) {
   const area = useClearArea(avoidCorner);
   const palette = useTonePalette(tone);
   const base = area.tokens.headline.fontSize;
   const metrics = useMemo(() => (kicker === undefined ? undefined : kickerMetrics(base, kicker)), [kicker, base]);
-  const trimmed = metrics === undefined ? area.regions : trimTop(area.regions, area.tokens.safe.rect.y + metrics.reserve);
+  const reserve = kickerMetrics(base, "X").reserve;
+  const trimmed = trimTop(area.regions, area.tokens.safe.rect.y + reserve);
   // The caption plate hangs from the bottom (or top) of the safe area: content keeps clear of it, as the rings diagram does.
   const { canvas, captions } = area.tokens;
   const band = captions.maxHeight + Math.round(base * 0.3);
@@ -31,7 +36,7 @@ export function useScene({ tone, kicker, avoidCorner }: SceneLook) {
   const plateBottom = captions.present && captions.anchor === "bottom" ? canvas.height - captions.offset - band : Number.POSITIVE_INFINITY;
   const clipped = trimmed.map((region) => ({ ...region, y: Math.max(region.y, plateTop), h: Math.min(region.y + region.h, plateBottom) - Math.max(region.y, plateTop) })).filter((region) => region.h >= 1);
   const regions = clipped.length > 0 ? clipped : trimmed;
-  return { ...area, regions, palette, kicker: metrics };
+  return { ...area, regions, palette, kicker: metrics, reserve };
 }
 
 /** The one kicker element: an accent bar and a small capitals label at the top-left safe margin (right of a top-left bubble). */

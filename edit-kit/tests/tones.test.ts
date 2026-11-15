@@ -22,31 +22,30 @@ const plate = canvas.height - captions.offset - captions.maxHeight - Math.round(
 const CLEAR: Rect = { x: safe.rect.x, y: safe.rect.y + KICKER.reserve, w: safe.rect.w, h: plate - safe.rect.y - KICKER.reserve };
 const grow = (rect: Rect, by: number): Rect => ({ x: rect.x - by, y: rect.y - by, w: rect.w + 2 * by, h: rect.h + 2 * by });
 
-test("tone and kicker: the four graphic components accept them; bad values, the node diagram and a lone card do not", () => {
+test("tone and kicker: the five graphic components accept them; bad values and a lone card do not", () => {
   const ok = (id: string, props: unknown): boolean => parseComponentProps(id, props).ok;
   const look = { tone: "dark", kicker: "The example" };
   assert.ok(ok("title-kinetic", { text: "Hello", ...look }));
   assert.ok(ok("statement-lines", { lines: ["One"], ...look }));
   assert.ok(ok("cards-row", { cards: [{ title: "A" }, { title: "B" }], ...look }));
   assert.ok(ok("nested-rings", { rings: [{ id: "a", label: "A" }, { id: "b", label: "B" }], steps: [{ atMs: 0 }], ...look }));
+  assert.ok(ok("node-diagram", { nodes: [{ id: "a", label: "A" }, { id: "b", label: "B" }], edges: [], ...look }));
   for (const tone of TONE_NAMES) assert.ok(ok("statement-lines", { lines: ["One"], tone }), tone);
   assert.equal(ok("statement-lines", { lines: ["One"], tone: "neon" }), false);
   assert.equal(ok("statement-lines", { lines: ["One"], kicker: "" }), false);
   assert.equal(ok("statement-lines", { lines: ["One"], kicker: "x".repeat(33) }), false);
-  assert.equal(ok("node-diagram", { nodes: [{ id: "a", label: "A" }, { id: "b", label: "B" }], edges: [], tone: "dark" }), false);
   assert.equal(ok("cards-row", { cards: [{ title: "Lonely" }] }), false);
 });
 
-test("edit-input.v2 takes tone and kicker on graphic roles only; v1, the presenter roles and the diagram refuse them", () => {
+test("edit-input.v2 takes tone and kicker on graphic roles only; v1 and the presenter roles refuse them", () => {
   const base = { inputId: "look-input", title: "Look", language: "en", origin: "fixture", presenter: { mode: "placeholder" }, narration: { wavPath: "n.wav", wordsPath: "n.words.json" } };
   const parse = (schema: string, beat: Record<string, unknown>) => parseEditInput({ ...base, schema, beats: [{ beatId: "b1", ...beat }] });
   const pair = [{ title: "A" }, { title: "B" }];
-  const graphic = [{ role: "statement", lines: ["One"] }, { role: "list", cards: pair }, { role: "recap", cards: pair }, { role: "section-title", headline: "Next" }, { role: "outro", headline: "Bye" }];
+  const graphic = [{ role: "statement", lines: ["One"] }, { role: "list", cards: pair }, { role: "recap", cards: pair }, { role: "section-title", headline: "Next" }, { role: "outro", headline: "Bye" }, { role: "diagram", diagram: { nodes: pair.map((card, index) => ({ id: `n${index}`, label: card.title })), edges: [] } }];
   for (const beat of graphic) assert.doesNotThrow(() => parse("edit-input.v2", { ...beat, tone: "sand", kicker: "Recap" }), beat.role);
   assert.doesNotThrow(() => parse("edit-input.v2", { role: "rings", rings: { rings: [{ id: "a", label: "A" }, { id: "b", label: "B" }], steps: [{ focus: "a" }] }, tone: "dark", kicker: "The rings" }));
   assert.throws(() => parse("edit-input.v2", { role: "hook", tone: "dark" }), /graphic roles/);
   assert.throws(() => parse("edit-input.v2", { role: "explain", kicker: "No" }), /graphic roles/);
-  assert.throws(() => parse("edit-input.v2", { role: "diagram", diagram: { nodes: [{ id: "a", label: "A" }, { id: "b", label: "B" }], edges: [] }, tone: "dark" }), /diagram/);
   assert.throws(() => parse("edit-input.v1", { role: "statement", lines: ["One"], tone: "dark" }), /needs schema/);
   assert.throws(() => parse("edit-input.v2", { role: "statement", lines: ["One"], tone: "neon" }));
 });

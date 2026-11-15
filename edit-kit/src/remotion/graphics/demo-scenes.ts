@@ -377,6 +377,159 @@ const LOOK_SCENES: DemoScene[] = [
 ];
 DEMO_SCENES.push(...LOOK_SCENES);
 
+/**
+ * Round-3 scenes (the illustrated node diagram, scale and fill of the title and the cards, pinned rings): `kit demo --sheet --only d-` tiles
+ * the stills each scene lists into one contact sheet. They sit after every older scene, so no earlier frame number moves.
+ */
+const DIAGRAM_SCENES: DemoScene[] = [
+  {
+    sceneId: "d-diagram-3",
+    seconds: 9,
+    stills: [0.1, 0.95],
+    graphic: {
+      componentId: "node-diagram",
+      props: {
+        tone: "light",
+        kicker: "An approval rule",
+        heading: "A **fixed rule** decides",
+        nodes: [
+          { id: "request", label: "Request", sub: "A new expense", icon: "receipt" },
+          { id: "rule", label: "Approval rule", sub: "Under 500 dollars?", icon: "scale" },
+          { id: "result", label: "Approved", sub: "Paid next day", icon: "badge-check" },
+        ],
+        edges: [{ from: "request", to: "rule" }, { from: "rule", to: "result", label: "yes" }],
+      },
+    },
+  },
+  {
+    sceneId: "d-diagram-4-dark",
+    seconds: 10,
+    stills: [0.95],
+    graphic: {
+      componentId: "node-diagram",
+      props: {
+        tone: "dark",
+        kicker: "Three tax rules",
+        heading: "A chain of **rules**",
+        nodes: [
+          { id: "income", label: "Income", sub: "For the year", icon: "wallet" },
+          { id: "r1", label: "Rule 1", sub: "Allowance", icon: "calculator" },
+          { id: "r2", label: "Rule 2", sub: "Tax rate", icon: "percent" },
+          { id: "r3", label: "Rule 3", sub: "Credits", icon: "badge-check" },
+        ],
+        edges: [{ from: "income", to: "r1", label: "apply" }, { from: "r1", to: "r2" }, { from: "r2", to: "r3", label: "then" }],
+      },
+    },
+  },
+  {
+    sceneId: "d-diagram-5-sand",
+    seconds: 12,
+    stills: [0.95],
+    graphic: {
+      componentId: "node-diagram",
+      props: {
+        tone: "sand",
+        kicker: "A chat assistant",
+        heading: "From question to **answer**",
+        nodes: [
+          { id: "question", label: "Question", icon: "user" },
+          { id: "lookup", label: "Look up", icon: "search" },
+          { id: "context", label: "Context", icon: "file-text" },
+          { id: "model", label: "Model", icon: "brain" },
+          { id: "answer", label: "Answer", icon: "message-square" },
+        ],
+        edges: [{ from: "question", to: "lookup" }, { from: "lookup", to: "context" }, { from: "context", to: "model" }, { from: "model", to: "answer" }],
+      },
+    },
+  },
+  {
+    sceneId: "d-diagram-hub-green",
+    seconds: 12,
+    stills: [0.95],
+    graphic: {
+      componentId: "node-diagram",
+      props: {
+        tone: "green",
+        kicker: "One assistant",
+        heading: "One **hub**, four tools",
+        center: "assistant",
+        nodes: [
+          { id: "assistant", label: "Chat assistant", sub: "Answers in one place", icon: "bot" },
+          { id: "docs", label: "Documents", icon: "file-text" },
+          { id: "calendar", label: "Calendar", icon: "calendar" },
+          { id: "search", label: "Web search", icon: "search" },
+          { id: "mail", label: "Email", icon: "mail" },
+        ],
+        edges: [{ from: "assistant", to: "docs", label: "asks" }, { from: "assistant", to: "calendar" }, { from: "assistant", to: "search" }, { from: "assistant", to: "mail" }],
+      },
+    },
+  },
+  { sceneId: "d-title", seconds: 6, stills: [0.9], graphic: { componentId: "title-kinetic", props: { tone: "light", kicker: "Why it matters", text: "Where does **AI** end?", subtitle: "A map of the terms you hear every day" } } },
+  {
+    sceneId: "d-cards-3",
+    seconds: 9,
+    stills: [0.9],
+    graphic: {
+      componentId: "cards-row",
+      props: {
+        tone: "blue",
+        kicker: "The example",
+        heading: "What an **agent** needs",
+        cards: [
+          { index: "01", title: "A model", body: "Reads the task and decides", icon: "brain" },
+          { index: "02", title: "Some tools", body: "Search, code and files", icon: "wrench" },
+          { index: "03", title: "A loop", body: "Act, check, repeat", icon: "repeat" },
+        ],
+      },
+    },
+  },
+  {
+    sceneId: "d-rings-a",
+    seconds: 12,
+    stills: [0.9],
+    graphic: {
+      componentId: "nested-rings",
+      props: {
+        tone: "light",
+        kicker: "Check yourself",
+        heading: "Is it **AI**?",
+        rings: LOOK_RINGS,
+        chips: [
+          { id: "spam", label: "Spam filter", at: "ml" },
+          { id: "rule", label: "Approval rule", at: "outside" },
+        ],
+        steps: [
+          { atMs: 0, focus: "all", note: "Where does each one sit?" },
+          { atMs: 5000, focus: "ml", show: ["spam", "rule"], note: "A fixed rule is not AI" },
+        ],
+      },
+    },
+  },
+  {
+    sceneId: "d-rings-b",
+    seconds: 12,
+    stills: [0.9],
+    graphic: {
+      componentId: "nested-rings",
+      props: {
+        tone: "light",
+        kicker: "Check yourself",
+        heading: "Where does **AI** end and **learning** begin?",
+        rings: LOOK_RINGS,
+        chips: [
+          { id: "spam", label: "Spam filter", at: "ml" },
+          { id: "rule", label: "Approval rule", at: "outside" },
+        ],
+        steps: [
+          { atMs: 0, focus: "all", note: "Machine learning finds patterns in data instead of following hand-made rules" },
+          { atMs: 5000, focus: "ml", show: ["spam", "rule"], note: "A spam filter learns from examples; an approval rule is written by a person" },
+        ],
+      },
+    },
+  },
+];
+DEMO_SCENES.push(...DIAGRAM_SCENES);
+
 /** A few caption pages (seconds on the demo timeline) so the overlay can be checked next to the graphics. */
 export const DEMO_CAPTIONS: Array<{ start: number; end: number; lines: string[] }> = [
   { start: 0.4, end: 4.4, lines: ["Most agents fail", "long before launch."] },

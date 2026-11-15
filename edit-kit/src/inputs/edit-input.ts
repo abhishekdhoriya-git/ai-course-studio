@@ -41,7 +41,7 @@ const BeatSchema = z.strictObject({
   holdMs: z.int().min(0).max(10000).optional(),
   /** edit-input.v2, graphic roles: "none" draws no presenter bubble on this beat's scene(s). */
   bubble: z.enum(["auto", "none"]).optional(),
-  /** edit-input.v2, graphic roles except "diagram": the scene tone ("light" when omitted) and a short section label (drawn in capitals). */
+  /** edit-input.v2, graphic roles (the diagram too): the scene tone ("light" when omitted) and a short section label (drawn in capitals); both are copied into the scene's props. */
   tone: CardsRowPropsSchema.shape.tone,
   kicker: CardsRowPropsSchema.shape.kicker,
   /** Only on the first beat; shown on the very first scene. */
@@ -103,7 +103,6 @@ export const EditInputSchema = z
         if (beat[field] === undefined) continue;
         if (input.schema === EDIT_INPUT_SCHEMA) ctx.addIssue({ code: "custom", message: `"${field}" needs schema "${EDIT_INPUT_SCHEMA_V2}"`, path: [...path, field] });
         else if (!GRAPHIC_ROLES.includes(beat.role)) ctx.addIssue({ code: "custom", message: `"${field}" only applies to graphic roles, not "${beat.role}"`, path: [...path, field] });
-        else if (beat.role === "diagram") ctx.addIssue({ code: "custom", message: `"${field}" is not supported on role "diagram" yet (the node diagram has no ${field})`, path: [...path, field] });
       }
     });
     if (input.presenter.mode === "clip" && input.presenter.clipPath === undefined) {

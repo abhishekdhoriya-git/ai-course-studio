@@ -109,52 +109,31 @@ test("rings grow in from the outside, focus and chips move with eased transition
   assert.equal(at(6000 + motion.enterMs).notes[0]?.text, "Three tools");
 });
 
-test.skip("the rings layout keeps to the design rules for every bubble corner: type sizes, chips inside their band, clear of the bubble and the caption plate", async () => {
+test("the rings layout is pinned: scenes with different headings and notes share the heading's top-left, the panel's x, y and width and the diagram", async () => {
+  const { kickerMetrics } = await import("../src/remotion/graphics/tones.js");
   const preset = await loadPreset(PRESET_FILE);
   const tokens = resolveTokens(preset, { width: 1920, height: 1080, fps: 30 });
   const { canvas, captions, headline, safe } = tokens;
-  const gap = Math.round(canvas.width * 0.02);
-  const plate = canvas.height - captions.offset - captions.maxHeight;
-  const area = { ...safe.rect, h: plate - Math.round(headline.fontSize * 0.3) - safe.rect.y };
-  const props = NestedRingsPropsSchema.parse(
-    propsOf([
-      { atMs: 0, focus: "ai", note: "AI is the big umbrella" },
-      { atMs: 3000, focus: "genai", show: ["tax", "spam", "chat", "rule"], note: "Machine learning finds patterns in data, not rules" },
-    ]),
-  );
-  for (const corner of [undefined, "topRight", "bottomRight"] as const) {
-    const bubble = corner === undefined ? undefined : tokens.pipRect(corner);
-    const keepOut = bubble === undefined ? undefined : { x: bubble.x - gap, y: bubble.y - gap, w: bubble.w + 2 * gap, h: bubble.h + 2 * gap };
-    const plan = planRings({ area, keepOut, baseFont: headline.fontSize, props });
-    const where = `corner ${corner ?? "none"}`;
-    assert.deepEqual(plan.problems, [], where);
-    assert.ok(plan.labels.every((label) => label.font >= 30), `${where}: ring labels are at least 30 px`);
-    assert.ok((plan.note?.font ?? 0) >= 44, `${where}: the note is at least 44 px`);
-    assert.ok(plan.note?.lines.every((lines) => (lines?.length ?? 0) <= 3), `${where}: the note takes at most three lines`);
-    const { center, radii } = plan;
-    assert.ok(center.y - (radii[0] ?? 0) >= safe.rect.y && center.y + (radii[0] ?? 0) <= plate, `${where}: the diagram stays above the caption plate`);
-    if (plan.note !== undefined) {
-      const box = { x: plan.note.rect.x - plan.note.barWidth - plan.note.barGap, y: plan.note.rect.y, w: plan.note.rect.w + plan.note.barWidth + plan.note.barGap, h: plan.note.rect.h };
-      assert.ok(keepOut === undefined || !rectsOverlap(box, keepOut), `${where}: the note keeps clear of the bubble`);
-      assert.ok(box.y + box.h <= plate, `${where}: the note keeps clear of the caption plate`);
-    }
-    for (const chip of props.chips ?? []) {
-      const placed = plan.chips[chip.id];
-      assert.ok(placed !== undefined, `${where}: ${chip.id} has a slot`);
-      for (const [band, slot] of Object.entries(placed.slots)) {
-        const rect = { x: slot.x - placed.w / 2, y: slot.y - placed.h / 2, w: placed.w, h: placed.h };
-        const farthest = Math.hypot(Math.max(Math.abs(rect.x - center.x), Math.abs(rect.x + rect.w - center.x)), Math.max(Math.abs(rect.y - center.y), Math.abs(rect.y + rect.h - center.y)));
-        const nearest = Math.hypot(Math.min(Math.max(center.x, rect.x), rect.x + rect.w) - center.x, Math.min(Math.max(center.y, rect.y), rect.y + rect.h) - center.y);
-        const k = props.rings.findIndex((ring) => ring.id === band);
-        if (k < 0) assert.ok(nearest >= (radii[0] ?? 0), `${where}: ${chip.id} is outside every ring`);
-        else {
-          assert.ok(farthest <= (radii[k] ?? 0), `${where}: ${chip.id} stays inside the outline of ${band}`);
-          if (k + 1 < radii.length) assert.ok(nearest >= (radii[k + 1] ?? 0), `${where}: ${chip.id} stays outside the next ring in`);
-        }
-        assert.ok(keepOut === undefined || !rectsOverlap(rect, keepOut), `${where}: ${chip.id} keeps clear of the bubble`);
-        assert.ok(rect.y + rect.h <= plate, `${where}: ${chip.id} keeps clear of the caption plate`);
-      }
-    }
+  const base = headline.fontSize;
+  // The clear area of every rings scene: the safe rectangle below the kicker band (reserved with or without a kicker) and above the caption plate.
+  const top = safe.rect.y + kickerMetrics(base, "X").reserve;
+  const area = { ...safe.rect, y: top, h: canvas.height - captions.offset - captions.maxHeight - Math.round(base * 0.3) - top };
+  const plan = (extra: Record<string, unknown>, steps: unknown[]) => planRings({ area, keepOut: undefined, baseFont: base, props: NestedRingsPropsSchema.parse(propsOf(steps, extra)) });
+  const short = plan({ heading: "Is it **AI**?" }, [{ atMs: 0, focus: "all", note: "Where does each one sit?" }]);
+  const long = plan({ heading: "Where does **AI** end and **ML** begin?" }, [{ atMs: 0, focus: "ai", note: "Machine learning finds patterns in data instead of following hand-made rules" }, { atMs: 3000, focus: "ml", note: "A spam filter learns from examples" }]);
+  const bare = plan({}, [{ atMs: 0, focus: "ai", note: "One short note" }]);
+  const anchors = (found: typeof short) => ({ panel: [found.note?.panel.x, found.note?.panel.y, found.note?.panel.w], diagram: [found.diameter, found.center.x, found.center.y, found.radii[0]] });
+  assert.deepEqual([short.heading?.rect.x, short.heading?.rect.y], [area.x, area.y], "the heading starts at the safe margin, under the kicker band");
+  assert.deepEqual([long.heading?.rect.x, long.heading?.rect.y], [area.x, area.y]);
+  assert.equal(short.note?.panel.x, area.x);
+  for (const other of [long, bare]) assert.deepEqual(anchors(other), anchors(short), "the panel and the diagram do not follow the texts");
+  assert.ok(Math.abs((short.note?.panel.h ?? 0) - (long.note?.panel.h ?? 0)) > 0, "only the panel height follows the longest note of the scene");
+  const reach = short.radii[0] ?? 0;
+  const circle = { x: short.center.x - reach, y: short.center.y - reach, w: 2 * reach, h: 2 * reach };
+  for (const found of [short, long]) {
+    assert.ok(found.heading !== undefined && found.note !== undefined);
+    assert.equal(rectsOverlap(found.heading.rect, circle), false, "the heading stays clear of the diagram");
+    assert.equal(rectsOverlap(found.note.panel, circle), false, "the panel stays clear of the diagram");
   }
 });
 

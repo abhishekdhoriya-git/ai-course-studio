@@ -37,7 +37,7 @@ export function CardsRow({ heading, pill, avoidCorner, cards, tone, kicker }: Ca
     <div style={{ position: "absolute", inset: 0, color: palette.ink, fontFamily: font.heading.cssFamily }}>
       {label === undefined ? null : <Kicker metrics={label} palette={palette} avoidCorner={avoidCorner} />}
       {heading === undefined || plan.heading === undefined || headingRect === undefined ? null : (
-        <div style={{ ...crispText, position: "absolute", left: headingRect.x, top: headingRect.y, width: headingRect.w, textAlign: "center", fontSize: plan.heading.fontSize, lineHeight: `${plan.heading.lineHeight}px`, fontWeight: 700, letterSpacing: "-0.025em", textWrap: "balance", ...rise(reveal(0), headline.fontSize * 0.2) }}>
+        <div style={{ ...crispText, position: "absolute", left: headingRect.x, top: headingRect.y, width: headingRect.w, textAlign: "left", fontSize: plan.heading.fontSize, lineHeight: `${plan.heading.lineHeight}px`, fontWeight: 700, letterSpacing: "-0.025em", textWrap: "balance", ...rise(reveal(0), headline.fontSize * 0.2) }}>
           <AccentRuns text={heading} accent={palette.accent} />
           {pill === undefined || plan.pill === undefined ? null : (
             <span
@@ -105,15 +105,26 @@ export function CardsRow({ heading, pill, avoidCorner, cards, tone, kicker }: Ca
               ...(opacity === 1 ? {} : { opacity }),
             }}
           >
-            {item.index === undefined ? null : <div style={{ ...crispText, fontSize: layout.indexFont, lineHeight: 1, fontWeight: 700, letterSpacing: "-0.03em", color: palette.cardAccent }}>{item.index}</div>}
-            <div>
-              <div style={{ display: "flex", alignItems: "flex-start", gap: layout.chipGap }}>
+            {layout.stacked ? (
+              <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", marginBottom: layout.indexGap }}>
                 {item.icon === undefined || layout.chip === 0 ? null : (
                   <div style={{ flex: "none", width: layout.chip, height: layout.chip, borderRadius: Math.round(layout.chip * 0.3), background: rgba(palette.cardAccent, 0.12), display: "flex", alignItems: "center", justifyContent: "center" }}>
-                    <Icon name={item.icon} size={Math.round(layout.chip * 0.58)} color={palette.cardAccent} />
+                    <Icon name={item.icon} size={layout.glyph} color={palette.cardAccent} />
                   </div>
                 )}
-                <div style={{ ...crispText, flex: 1, minWidth: 0, paddingTop: layout.chip > 0 ? Math.max(0, (layout.chip - layout.titleFont * 1.2) / 2) : 0, fontSize: layout.titleFont, lineHeight: 1.2, fontWeight: 600, letterSpacing: "-0.01em", textWrap: "balance" }}>{item.title}</div>
+                {item.index === undefined ? null : <div style={{ ...crispText, fontSize: layout.indexFont, lineHeight: 1, fontWeight: 700, letterSpacing: "-0.03em", color: palette.cardAccent }}>{item.index}</div>}
+              </div>
+            ) : item.index === undefined ? null : (
+              <div style={{ ...crispText, fontSize: layout.indexFont, lineHeight: 1, fontWeight: 700, letterSpacing: "-0.03em", color: palette.cardAccent }}>{item.index}</div>
+            )}
+            <div>
+              <div style={{ display: "flex", alignItems: "flex-start", gap: layout.chipGap }}>
+                {layout.stacked || item.icon === undefined || layout.chip === 0 ? null : (
+                  <div style={{ flex: "none", width: layout.chip, height: layout.chip, borderRadius: Math.round(layout.chip * 0.3), background: rgba(palette.cardAccent, 0.12), display: "flex", alignItems: "center", justifyContent: "center" }}>
+                    <Icon name={item.icon} size={layout.glyph} color={palette.cardAccent} />
+                  </div>
+                )}
+                <div style={{ ...crispText, flex: 1, minWidth: 0, paddingTop: layout.chip > 0 && !layout.stacked ? Math.max(0, (layout.chip - layout.titleFont * 1.2) / 2) : 0, fontSize: layout.titleFont, lineHeight: 1.2, fontWeight: 600, letterSpacing: "-0.01em", textWrap: "balance" }}>{item.title}</div>
               </div>
               {item.body === undefined ? null : (
                 <div style={{ ...crispText, marginTop: layout.bodyGap, fontFamily: font.body.cssFamily, fontSize: layout.bodyFont, lineHeight: 1.4, fontWeight: 500, color: palette.cardMuted, textWrap: "pretty" }}>{item.body}</div>

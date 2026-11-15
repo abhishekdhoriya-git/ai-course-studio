@@ -73,11 +73,16 @@ export const CardsRowPropsSchema = z.strictObject({
     .max(6),
 });
 
+/**
+ * An illustrated flow: 2 to 7 nodes (big icon, label, optional sub) joined by arrows; `center` makes one node the hub. Like the other graphic
+ * components it takes the scene `tone` and a `kicker` (so five components share LookShape now, the node diagram included).
+ */
 export const NodeDiagramPropsSchema = z.strictObject({
   heading: AccentText.optional(),
   style: z.enum(["clean", "sketch"]).optional(),
   center: NodeId.optional(),
   avoidCorner: Corner.optional(),
+  ...LookShape,
   nodes: z
     .array(z.strictObject({ id: NodeId, label: z.string().min(1).max(32), sub: z.string().min(1).max(60).optional(), icon: IconName.optional() }))
     .min(2)

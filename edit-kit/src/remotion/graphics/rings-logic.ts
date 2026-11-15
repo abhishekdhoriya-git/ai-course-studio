@@ -468,15 +468,22 @@ export function planRings(input: RingsPlanInput): RingsPlan {
   const panelH = hasPanel ? 2 * pad + textBlock : 0;
   const widest = (entries: ReadonlyArray<string[] | undefined>, font: number, weight: number): number => Math.ceil(Math.max(0, ...entries.flatMap((entry) => entry ?? []).map((line) => measure(line, font, weight))));
   const contentW = Math.max(widest(noteLines, noteFont, 700), widest(subLines, subFont, subWeight));
-  const panelW = hasPanel ? Math.min(textMaxW, Math.max(contentW + insets, Math.round(textMaxW * 0.55))) : 0;
+  // Pinned (no bubble): the text column sits at the left safe margin and the diagram at the right edge, so the heading's top-left corner, the
+  // panel's x, y and width and the diagram's place and size never depend on the heading or the notes. The panel is as tall as the longest note
+  // (and definition) needs; the heading zone above it is two lines, whatever the heading.
+  const pinned = keepOut === undefined && hasText;
+  const panelW = hasPanel ? (pinned ? textMaxW : Math.min(textMaxW, Math.max(contentW + insets, Math.round(textMaxW * 0.55)))) : 0;
 
-  // Where things sit: the diagram and the text column are centred together; the diagram is centred in the clear height.
+  // Where things sit: unpinned, the diagram and the text column are centred together; the diagram is centred in the clear height.
   const headingH = heading === undefined ? 0 : Math.round(heading.height);
   const blockGap = headingH > 0 && hasPanel ? Math.round(baseFont * 0.5) : 0;
   const blockH = headingH + blockGap + panelH;
   const groupW = Math.max(heading === undefined ? 0 : Math.ceil(heading.width), panelW);
-  const x0 = left + Math.max(0, (right - left - diameter - (hasText ? colGap + groupW : 0)) / 2);
-  const textLeft = Math.round(x0 + diameter + colGap);
+  const twoLines = Math.round(2 * baseFont * HEADING_FONT * 1.12);
+  const headingZone = Math.max(headingH, twoLines);
+  const pinnedGap = Math.round(baseFont * 0.5);
+  const x0 = pinned ? right - diameter : left + Math.max(0, (right - left - diameter - (hasText ? colGap + groupW : 0)) / 2);
+  const textLeft = pinned ? left : Math.round(x0 + diameter + colGap);
   const cx = Math.round(x0 + diameter / 2);
   const cy = Math.round(top + (bottom - top) / 2);
   const outer = Math.floor(diameter / 2 - Math.max(3, Math.round(baseFont * 0.06)));
@@ -491,15 +498,17 @@ export function planRings(input: RingsPlanInput): RingsPlan {
     else textBottom = keepOut.y;
   }
   const regionH = textBottom - textTop;
-  if (hasText && blockH > regionH) problems.push("the heading and the note do not fit beside the diagram");
+  const stackH = pinned ? headingZone + (hasPanel ? pinnedGap + panelH : 0) : blockH;
+  if (hasText && stackH > regionH) problems.push("the heading and the note do not fit beside the diagram");
+  if (pinned && headingH > twoLines + 1) problems.push("the heading needs more than two lines");
   // A chip outside every ring needs a free row beside the column: the block moves up by that much when there is room.
   const chipNominalH = Math.round(baseFont * CHIP_FONT * 1.2) + 2 * Math.round(baseFont * CHIP_FONT * 0.38);
   const slack = Math.max(0, regionH - blockH);
   const reserve = anyOutside ? Math.min(slack, chipNominalH + 2 * margin) : 0;
-  const blockTop = Math.round(textTop + (slack - reserve) / 2);
+  const blockTop = pinned ? top : Math.round(textTop + (slack - reserve) / 2);
 
   const headingPlan = heading === undefined ? undefined : { rect: { x: textLeft, y: blockTop, w: Math.min(textMaxW, Math.ceil(heading.width) + 8), h: headingH }, fit: heading };
-  const panel: Rect = { x: textLeft, y: blockTop + headingH + blockGap, w: panelW, h: panelH };
+  const panel: Rect = { x: textLeft, y: pinned ? top + headingZone + pinnedGap : blockTop + headingH + blockGap, w: panelW, h: panelH };
   const note: NotePlan | undefined = hasPanel
     ? { panel, rect: { x: panel.x + pad + barWidth + barGap, y: panel.y + pad, w: Math.max(1, panelW - insets), h: textBlock }, font: noteFont, lineHeight: noteLineHeight, barWidth, barGap, pad, lines: noteLines, subFont, subLineHeight, subOffset, subLines }
     : undefined;
