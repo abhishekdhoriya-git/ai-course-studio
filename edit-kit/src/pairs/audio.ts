@@ -196,11 +196,19 @@ function percent(value: number | null): string {
 }
 
 /** The audio.md table: one section per window, an A column and a B column, relative times only. */
-export function renderAudioMarkdown(rows: readonly { A: AudioStats; B: AudioStats }[]): string {
+export const NOT_MEASURABLE = "not measurable from stills";
+const STILLS_SIDE = silentStats(0);
+
+/** A `null` side is made of stills (no audio to measure): its cells read "not measurable from stills". */
+export function renderAudioMarkdown(input: readonly { A: AudioStats | null; B: AudioStats | null }[]): string {
+  const stills = input.some((row) => row.A === null || row.B === null);
+  const rows = input.map((row) => ({ A: row.A ?? STILLS_SIDE, B: row.B ?? STILLS_SIDE }));
   const lines = [
     "# Audio, A vs B",
     "",
-    "Both columns are measured on the same kind of window with the same tools. Times are seconds from the start of each window.",
+    stills
+      ? `One column is measured with ffmpeg on the audio of a lesson-video window; the other is made of stills and reads "${NOT_MEASURABLE}". Times are seconds from the start of each window.`
+      : "Both columns are measured on the same kind of window with the same tools. Times are seconds from the start of each window.",
     "Loudness: ITU-R BS.1770 / EBU R128 via ffmpeg ebur128 (momentary = 400 ms, short-term = 3 s). True peak is oversampled.",
     `Pause: at least ${MIN_PAUSE_SEC * 1000} ms below (90th percentile of 50 ms frame levels - ${PAUSE_BELOW_P90_DB} dB), found with silencedetect; the same rule on both sides.`,
     "",
@@ -219,7 +227,7 @@ export function renderAudioMarkdown(rows: readonly { A: AudioStats; B: AudioStat
       ["Speech ratio (silencedetect)", (s) => percent(s.speechRatio)],
       ["Pauses", (s) => (s.pauseCount === null ? "n/a" : String(s.pauseCount))],
     ];
-    for (const [label, cell] of table) lines.push(`| ${label} | ${cell(A)} | ${cell(B)} |`);
+    for (const [label, cell] of table) lines.push(`| ${label} | ${A === STILLS_SIDE ? NOT_MEASURABLE : cell(A)} | ${B === STILLS_SIDE ? NOT_MEASURABLE : cell(B)} |`);
     const seconds = Math.max(A.series.length, B.series.length);
     const stride = Math.max(1, Math.ceil(seconds / 60));
     lines.push("", "Short-term loudness (LUFS, 3 s window ending at each second; blank until 3 s have elapsed):", "", "| t (s) | A | B |", "| --- | --- | --- |");

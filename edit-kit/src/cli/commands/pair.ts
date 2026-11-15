@@ -12,6 +12,11 @@ const USAGE = `Usage:
                            --piece <id> --round <n> --out <dir> --key-dir <dir> \\
                            [--frames 8] [--cols 4] [--mode sheet|strip] [--seed <int>] [--note "text"] [--waves] [--tile-width 480]
   npm run kit -- pair make --mode strip --ref-at <s> [--ref-at ...] --ours-at <s> [--ours-at ...] [--step 1] ... (windows optional)
+  npm run kit -- pair make --ref-stills <png> [--ref-stills <png> ...] --ours <video> (--ours-window <start-end> ... | --ours-at <s> ... once per still) \\
+                           --piece <id> --round <n> --out <dir> --key-dir <dir> [--cols 4] [--seed <int>] [--note "text"] [--tile-width 480]
+    (stills instead of a reference video: no --ref/--ref-window/--ref-at/--mode/--frames/--step/--waves; each still goes through the same
+     640x360 / 25 fps / low-bitrate pipeline as ours, ours gives as many frames, audio.md reads "not measurable from stills" for the stills side,
+     and the key, with the stills and their hashes, is a blind-pair-key.v2 in <key-dir>)
   npm run kit -- pair reveal --key <file> --pick A|B|none --gap "text" [--key-dir <dir>]
 
 make   Frames (sheet: evenly spaced per window; strip: consecutive frames around an instant) from the reference and ours,
@@ -39,6 +44,7 @@ async function make(args: string[]): Promise<number> {
     strict: true,
     options: {
       ref: { type: "string" },
+      "ref-stills": { type: "string", multiple: true },
       "ref-window": { type: "string", multiple: true },
       "ref-at": { type: "string", multiple: true },
       ours: { type: "string" },
@@ -61,6 +67,46 @@ async function make(args: string[]): Promise<number> {
   });
   if (values.help === true) {
     process.stdout.write(USAGE);
+    return 0;
+  }
+  const stills = values["ref-stills"] ?? [];
+  if (stills.length > 0) {
+    const clash = [
+      values.ref !== undefined ? "--ref" : "",
+      (values["ref-window"] ?? []).length > 0 ? "--ref-window" : "",
+      (values["ref-at"] ?? []).length > 0 ? "--ref-at" : "",
+      values.mode !== undefined ? "--mode" : "",
+      values.frames !== undefined ? "--frames" : "",
+      values.step !== undefined ? "--step" : "",
+      values.waves === true ? "--waves" : "",
+    ].filter((name) => name !== "");
+    if (clash.length > 0) throw new UsageError(`--ref-stills replaces --ref/--ref-window/--ref-at and gives one tile per still, so it cannot be combined with ${clash.join(", ")}`);
+    const { makeStillsPair } = await import("../../pairs/stills.js");
+    const result = await makeStillsPair({
+      refStills: stills,
+      ours: required(values.ours, "--ours"),
+      oursWindows: (values["ours-window"] ?? []).map(parseWindow),
+      oursAt: (values["ours-at"] ?? []).map(parseSeconds),
+      piece: required(values.piece, "--piece"),
+      round: number(required(values.round, "--round"), "--round", 0),
+      out: required(values.out, "--out"),
+      keyDir: required(values["key-dir"], "--key-dir"),
+      cols: number(values.cols, "--cols", 4),
+      tileWidth: number(values["tile-width"], "--tile-width", 480),
+      seed: values.seed === undefined ? undefined : number(values.seed, "--seed", 0),
+      note: values.note,
+    });
+    process.stdout.write(
+      [
+        "pair written (stills)",
+        `  folder: ${result.outDir}`,
+        `  files:  ${result.files.join(", ")}`,
+        `  sheets: ${result.width}x${result.height} px, one block of ${result.framesPerRow} tiles per side (${stills.length} stills against ${result.framesPerRow} frames of ours)`,
+        `  key:    ${result.keyPath}`,
+        "Hand the critic only the folder. Resolve the answer with: pair reveal --key <that key file> --pick A|B|none --gap \"...\"",
+        "",
+      ].join("\n"),
+    );
     return 0;
   }
   const mode = values.mode ?? "sheet";

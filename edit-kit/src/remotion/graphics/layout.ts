@@ -251,30 +251,52 @@ export interface CardLayout {
   /** 1 = base type sizes; lower = shrunk to fit the card. */
   scale: number;
   fits: boolean;
+  /** Height the content needs at this scale (padding included). */
+  needed: number;
 }
 
-const TITLE_LH = 1.22;
-const BODY_LH = 1.42;
+const TITLE_LH = 1.2;
+const BODY_LH = 1.4;
 
-/** Type sizes, wrapping and rhythm inside one card of w x h, shrinking (never below half) until everything fits. */
-export function layoutCard(spec: CardSpec, w: number, h: number, measure: Measure = estimateWidth): Omit<CardLayout, "rect"> {
-  const pad = Math.round(w * 0.075);
+/**
+ * Type sizes, wrapping and rhythm inside one card of w x h. Sizes are fractions of the headline size (`baseFont`: title 0.86, body 0.56,
+ * index up to 1.4), so they follow the preset; they shrink (to a quarter at most) until everything fits. At scale >= 0.8 the title is
+ * about 52 px and the body about 34 px at 1080p.
+ */
+export function layoutCard(spec: CardSpec, w: number, h: number, baseFont: number, measure: Measure = estimateWidth): Omit<CardLayout, "rect"> {
+  const pad = Math.round(Math.min(w * 0.085, baseFont * 0.6));
   const innerW = w - 2 * pad;
   const hasIndex = spec.index !== undefined;
-  for (let step = 0; ; step++) {
-    const scale = Math.max(0.5, 1 - step * 0.04);
-    const indexFont = hasIndex ? Math.round(w * 0.26 * (0.5 + 0.5 * scale)) : 0;
-    const titleFont = Math.max(9, Math.round(w * 0.1 * scale));
-    const chip = spec.icon ? Math.round(titleFont * 1.65) : 0;
-    const chipGap = spec.icon ? Math.round(titleFont * 0.5) : 0;
-    const titleLines = wrapWords(spec.title, innerW - chip - chipGap, titleFont, 600, measure);
-    const titleBlock = spec.icon ? Math.max(chip, (chip - titleFont * TITLE_LH) / 2 + titleLines.length * titleFont * TITLE_LH) : titleLines.length * titleFont * TITLE_LH;
-    const bodyFont = Math.max(9, Math.round(w * 0.064 * scale));
+  // Wide cards (two or three across) start from larger type, up to 1.4x; narrow ones from the base sizes.
+  const start = Math.min(1.4, Math.max(1, w / (baseFont * 6.2)));
+  const widest = (text: string, font: number, weight: number): number => Math.max(0, ...text.split(/\s+/).filter((word) => word !== "").map((word) => measure(word, font, weight)));
+  const attempt = (scale: number, withChip: boolean): Omit<CardLayout, "rect"> => {
+    const unit = Math.min(scale, 1);
+    const titleFont = Math.max(9, Math.round(baseFont * 0.86 * scale));
+    const bodyFont = Math.max(9, Math.round(baseFont * 0.56 * scale));
+    const indexFont = hasIndex ? Math.max(9, Math.round(Math.min(w * 0.28, baseFont * 1.4) * (0.5 + 0.5 * unit))) : 0;
+    const chip = withChip ? Math.round(titleFont * 1.3) : 0;
+    const chipGap = withChip ? Math.round(titleFont * 0.4) : 0;
+    const titleW = innerW - chip - chipGap;
+    const titleLines = wrapWords(spec.title, titleW, titleFont, 600, measure);
+    const titleBlock = withChip ? Math.max(chip, (chip - titleFont * TITLE_LH) / 2 + titleLines.length * titleFont * TITLE_LH) : titleLines.length * titleFont * TITLE_LH;
     const bodyLines = spec.body === undefined ? [] : wrapWords(spec.body, innerW, bodyFont, 500, measure);
-    const indexGap = hasIndex ? Math.round(w * 0.05) : 0;
-    const bodyGap = bodyLines.length > 0 ? Math.round(w * 0.032) : 0;
-    const total = 2 * pad + indexFont + indexGap + titleBlock + bodyGap + bodyLines.length * bodyFont * BODY_LH;
-    if (total <= h || scale <= 0.5) return { pad, indexFont, titleFont, titleLines, chip, chipGap, bodyFont, bodyLines, indexGap, bodyGap, scale, fits: total <= h };
+    const indexGap = hasIndex ? Math.round(baseFont * 0.3 * unit) : 0;
+    const bodyGap = bodyLines.length > 0 ? Math.round(baseFont * 0.22 * unit) : 0;
+    const needed = 2 * pad + indexFont + indexGap + titleBlock + bodyGap + bodyLines.length * bodyFont * BODY_LH;
+    // A word wider than its line would be split mid-word: that does not count as fitting.
+    const wordsFit = widest(spec.title, titleFont, 600) <= titleW && (spec.body === undefined || widest(spec.body, bodyFont, 500) <= innerW);
+    return { pad, indexFont, titleFont, titleLines, chip, chipGap, bodyFont, bodyLines, indexGap, bodyGap, scale, fits: needed <= h && wordsFit, needed };
+  };
+  let last = attempt(start, spec.icon);
+  for (let step = 0; ; step++) {
+    const scale = Math.max(0.25, start - step * 0.03);
+    // The icon chip is the first thing to go when the title does not fit beside it.
+    for (const withChip of spec.icon ? [true, false] : [false]) {
+      last = attempt(scale, withChip);
+      if (last.fits) return last;
+    }
+    if (scale <= 0.25) return last;
   }
 }
 
@@ -314,11 +336,14 @@ export interface CardsPlan {
 
 const splitRows = (count: number): number[] => [Math.ceil(count / 2), Math.floor(count / 2)];
 
-/** Heading + pill on top, then one row of cards (two rows from four cards up when that gives bigger cards), centred in the clear region. */
+/**
+ * Heading + pill on top, then the cards across the FULL width of the clear region (one row for 2..4 cards, two rows from five up), at least
+ * half the region's height when there is room, centred in the region. There is never a lone card: the catalogue needs two or more.
+ */
 export function planCardsRow(input: CardsPlanInput): CardsPlan {
   const measure = input.measure ?? estimateWidth;
   const { region, baseFont, gap, cards } = input;
-  const pillFont = Math.round(baseFont * 0.32);
+  const pillFont = Math.round(baseFont * 0.34);
   const pill = input.pill === undefined ? undefined : pillMetrics(input.pill, pillFont, measure);
   const heading =
     input.heading === undefined
@@ -327,28 +352,29 @@ export function planCardsRow(input: CardsPlanInput): CardsPlan {
           text: input.heading,
           maxWidth: Math.max(1, region.w - (pill === undefined ? 0 : pill.width + Math.round(pillFont * 0.7))),
           maxHeight: region.h * 0.3,
-          maxFont: baseFont * 0.84,
+          maxFont: baseFont,
           minFont: baseFont * 0.4,
           weight: 700,
-          lineHeightEm: 1.15,
+          lineHeightEm: 1.12,
           maxLines: 3,
           measure,
         });
   const headingH = heading === undefined ? 0 : Math.round(Math.max(heading.height, pill?.height ?? 0));
-  const headingGap = heading === undefined ? 0 : Math.round(baseFont * 0.62);
+  const headingGap = heading === undefined ? 0 : Math.round(baseFont * 0.5);
   const availH = region.h - headingH - headingGap;
-  const arrangements = cards.length >= 4 ? [[cards.length], splitRows(cards.length)] : [[cards.length]];
+  const arrangements = cards.length >= 5 ? [[cards.length], splitRows(cards.length)] : [[cards.length]];
 
   let best: { rows: number[]; cardW: number; cardH: number; layouts: Array<Omit<CardLayout, "rect">>; score: number } | undefined;
   for (const rows of arrangements) {
     const cols = Math.max(...rows);
-    const slotW = (region.w - (cols - 1) * gap) / cols;
-    const slotH = (availH - (rows.length - 1) * gap) / rows.length;
-    const cardW = Math.max(40, Math.floor(Math.min(slotW, slotH / 1.05, baseFont * (cards.length <= 3 ? 6.2 : 5.2))));
-    const cardH = Math.max(40, Math.floor(Math.min(slotH, cardW * 1.18)));
-    const layouts = cards.map((card) => layoutCard(card, cardW, cardH, measure));
+    const cardW = Math.max(40, Math.floor((region.w - (cols - 1) * gap) / cols));
+    const slotH = Math.max(40, Math.floor((availH - (rows.length - 1) * gap) / rows.length));
+    const layouts = cards.map((card) => layoutCard(card, cardW, slotH, baseFont, measure));
+    const need = Math.ceil(Math.max(...layouts.map((layout) => layout.needed)));
+    const floor = rows.length === 1 ? Math.round(region.h * 0.5) : slotH;
+    const cardH = Math.max(40, Math.min(slotH, Math.max(floor, need)));
     const minScale = Math.min(...layouts.map((layout) => layout.scale));
-    const score = cardW * (minScale >= 0.88 ? 1 : minScale) * (layouts.every((layout) => layout.fits) ? 1 : 0.25);
+    const score = cardW * cardH * (minScale >= 0.88 ? 1 : minScale) * (layouts.every((layout) => layout.fits) ? 1 : 0.25);
     if (best === undefined || score > best.score) best = { rows, cardW, cardH, layouts, score };
   }
   if (best === undefined) throw new Error("cards-row needs at least one card");
@@ -389,31 +415,40 @@ export interface StatementPlan {
   lineFont: number;
   lineHeight: number;
   lines: Array<{ rect: Rect; wrapped: string[] }>;
+  /** Bounding box of the heading and the lines. */
+  block: Rect;
+  /** Share of the clear region that the bounding box of the block covers. */
+  fill: number;
   fits: boolean;
   score: number;
 }
 
 const STATEMENT_LH = 1.16;
+/** Lead type may grow to this many headline sizes while the block still fits, so a scene of one or two lines is not a small block in an empty frame. */
+export const STATEMENT_MAX_SCALE = 2.2;
+const STATEMENT_MIN_SCALE = 0.35;
 
-/** Left-aligned block (heading, then the lines) centred vertically in the region; all type shrinks together until it fits. */
+/** Left-aligned block (heading, then the lines) centred vertically in the region; the type is the largest that fits (up to STATEMENT_MAX_SCALE headline sizes). */
 export function planStatement(input: StatementInput): StatementPlan {
   const measure = input.measure ?? estimateWidth;
   const { region, baseFont } = input;
   const left = Math.round(Math.max(region.x, Math.min(input.anchorX, region.x + region.w * 0.5)));
   const width = Math.max(1, Math.floor(Math.min(input.maxWidth, region.x + region.w - left)));
+  const limit = region.h * 0.96;
   for (let step = 0; ; step++) {
-    const scale = Math.max(0.4, 1 - step * 0.03);
-    const lineFont = Math.max(9, Math.round(baseFont * 0.98 * scale));
-    const headingFont = Math.max(9, Math.round(baseFont * 0.6 * scale));
+    const scale = Math.max(STATEMENT_MIN_SCALE, STATEMENT_MAX_SCALE - step * 0.03);
+    const lineFont = Math.max(9, Math.round(baseFont * scale));
+    const headingFont = Math.max(9, Math.round(lineFont * 0.55));
     const headingLines = input.heading === undefined ? [] : wrapWords(input.heading, width, headingFont, 700, measure);
     const headingH = Math.round(headingLines.length * headingFont * 1.2);
-    const headingGap = input.heading === undefined ? 0 : Math.round(headingFont * 0.9);
-    const lineGap = Math.round(lineFont * 0.32);
+    const headingGap = input.heading === undefined ? 0 : Math.round(headingFont * 0.7);
+    const lineGap = Math.round(lineFont * 0.3);
     const wrapped = input.lines.map((line) => wrapWords(line, width, lineFont, 700, measure));
     const lineHeight = lineFont * STATEMENT_LH;
     const total = headingH + headingGap + wrapped.reduce((sum, block) => sum + block.length * lineHeight, 0) + lineGap * (wrapped.length - 1);
-    if (total <= region.h * 0.96 || scale <= 0.4) {
-      let y = Math.round(region.y + (region.h - total) * 0.46);
+    if (total <= limit || scale <= STATEMENT_MIN_SCALE) {
+      const top = Math.round(region.y + (region.h - total) * 0.46);
+      let y = top;
       const headingRect = input.heading === undefined ? undefined : { x: left, y, w: width, h: headingH };
       y += headingH + headingGap;
       const lines = wrapped.map((block) => {
@@ -421,7 +456,10 @@ export function planStatement(input: StatementInput): StatementPlan {
         y += block.length * lineHeight + lineGap;
         return { rect, wrapped: block };
       });
-      return { region, headingRect, headingFont, headingLines, lineFont, lineHeight, lines, fits: total <= region.h * 0.96, score: total <= region.h * 0.96 ? lineFont + 1000 : lineFont };
+      const widest = Math.max(1, ...headingLines.map((line) => measure(line, headingFont, 700)), ...wrapped.flat().map((line) => measure(line, lineFont, 700)));
+      const block: Rect = { x: left, y: top, w: Math.min(width, Math.ceil(widest)), h: Math.round(total) };
+      const fits = total <= limit;
+      return { region, headingRect, headingFont, headingLines, lineFont, lineHeight, lines, block, fill: (block.w * block.h) / Math.max(1, region.w * region.h), fits, score: fits ? lineFont + 1000 : lineFont };
     }
   }
 }

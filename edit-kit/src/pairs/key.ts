@@ -67,7 +67,16 @@ export interface RevealResult {
 
 /** Resolves a critic's pick to ours/reference and appends one JSON line to `rounds.jsonl` in the key directory. */
 export async function revealPair(options: RevealOptions): Promise<RevealResult> {
-  const key = await readKey(options.keyPath);
+  let raw: unknown;
+  try {
+    raw = JSON.parse(await readFile(options.keyPath, "utf8"));
+  } catch {
+    throw new UsageError(`cannot read key file ${options.keyPath}`);
+  }
+  // Only the fields every key version shares, so a stills key (blind-pair-key.v2) resolves like a video key (v1).
+  const core = z.object({ schema: z.enum(["blind-pair-key.v1", "blind-pair-key.v2"]), piece: z.string(), round: z.number().int(), oursSide: Side }).safeParse(raw);
+  if (!core.success) throw new UsageError(`${options.keyPath} is not a blind-pair key file: ${core.error.issues[0]?.message ?? "invalid"}`);
+  const key = core.data;
   if (options.pick !== "none" && options.gap.trim() === "") throw new UsageError("--gap is required when a side was picked (one observable gap)");
   const A = key.oursSide === "A" ? "ours" : "reference";
   const B = key.oursSide === "B" ? "ours" : "reference";

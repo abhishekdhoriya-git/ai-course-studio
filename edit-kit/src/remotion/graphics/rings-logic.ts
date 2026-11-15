@@ -1,11 +1,11 @@
 /**
  * Pure logic of the nested-rings graphic: no React and no remotion import, so the step fold, the animation timeline and the layout
- * are unit-tested in Node (tests/rings.test.ts). The component (NestedRings.tsx) only draws what this module returns.
+ * are unit-tested in Node (tests/rings.test.ts, tests/tones.test.ts). The component (NestedRings.tsx) only draws what this module returns.
  *
  * Three layers, all pure functions of (props, time):
  *  1. `ringsStateAt(props, ms)`: the discrete state after folding every step at or before `ms`.
  *  2. `ringsLook(...)`: the same state as continuous values (reveal, emphasis, chip opacity and position, notes) with eased transitions.
- *  3. `planRings(...)`: the geometry (radii, labels, chip slots, note column, callouts) for a canvas, independent of time.
+ *  3. `planRings(...)`: the geometry (radii, labels, chip slots, heading, note panel) for a canvas, independent of time.
  */
 import type { NestedRingsProps } from "../../catalog/props.js";
 import { estimateWidth, fitText, wrapWords, type Measure, type Rect, type TextFit } from "./layout.js";
@@ -281,7 +281,7 @@ export function ringsLook(props: RingsProps, timeline: RingsTimeline, motion: Ri
 // ---- layout --------------------------------------------------------------------------------------------------
 
 export interface RingsPlanInput {
-  /** Usable rectangle: the safe rectangle without the caption band. */
+  /** Usable rectangle: the safe rectangle without the caption band (and without the kicker band, when the scene has a kicker). */
   area: Rect;
   /** The presenter bubble with the clear gap around it, when the scene has one. */
   keepOut?: Rect | undefined;
@@ -304,49 +304,55 @@ export interface ChipPlan {
   slots: Record<string, { x: number; y: number }>;
 }
 export interface NotePlan {
-  /** Text rect (without the accent bar); the block of a note is centred vertically inside it. */
+  /** The callout panel: the note of the current step, and under it the definition (`sub`) of the lit ring. */
+  panel: Rect;
+  /** Text area inside the panel (right of the accent bar). */
   rect: Rect;
   font: number;
   lineHeight: number;
   barWidth: number;
   barGap: number;
-  /** Wrapped lines per step (undefined when the step has no note). */
+  /** Padding between the panel edge and its content. */
+  pad: number;
+  /** Wrapped note lines per step (undefined when the step has no note). */
   lines: Array<string[] | undefined>;
-}
-export interface CalloutPlan {
-  anchor: { x: number; y: number };
-  rect: Rect;
-  /** The leader line runs from the anchor to here, under the text. */
-  lineEndX: number;
-  font: number;
-  lineHeight: number;
-  lines: string[];
+  subFont: number;
+  subLineHeight: number;
+  /** Top of the definition, relative to `rect.y`. */
+  subOffset: number;
+  /** Wrapped definition per ring (undefined when the ring has no `sub`). */
+  subLines: Array<string[] | undefined>;
 }
 export interface RingsPlan {
   heading: { rect: Rect; fit: TextFit } | undefined;
   center: { x: number; y: number };
   /** Outermost first. */
   radii: number[];
+  /** Diameter of the diagram (the outer outline sits a few px inside it). */
+  diameter: number;
   labels: PlacedLabel[];
   chipFont: number;
   chips: Record<string, ChipPlan>;
   note: NotePlan | undefined;
-  callouts: Array<CalloutPlan | undefined>;
-  /** Clearance kept between content and the outlines. */
+  /** Minimum clearance between chips, labels and outlines. */
   margin: number;
-  /** False when something had to give (a font below its target, a chip without a free slot, a note over three lines). */
+  /** False when something had to give (a font below its minimum, a chip without a free slot, a note over three lines). */
   fits: boolean;
   problems: string[];
 }
 
-const LABEL_FONT = 0.5;
-const CHIP_FONT = 0.4;
-const NOTE_FONT = 0.72;
-const HEADING_FONT = 0.6;
-const CALLOUT_FONT = 0.36;
+/** Type sizes as shares of the headline size (76 px at 1080p): labels 41+, chips 34+, the note 56+, the heading 72+, a definition 35. */
+const LABEL_FONT = 0.56;
+const LABEL_FLOOR = 0.95;
+const CHIP_FONT = 0.48;
+const CHIP_MIN_FONT = 0.45;
+const NOTE_FONT = 0.9;
+const NOTE_FLOOR = 0.74;
+const SUB_FONT = 0.46;
+const HEADING_FONT = 1;
+const HEADING_FLOOR = 0.95;
 /** Share of the outer radius the innermost disc keeps, by ring count (more rings = thinner bands). */
 const CORE_SHARE: Record<number, number> = { 2: 0.58, 3: 0.48, 4: 0.4 };
-const CALLOUT_ANGLE = (50 * Math.PI) / 180;
 
 const overlap = (a: Rect, b: Rect): boolean => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
 const inflate = (rect: Rect, by: number): Rect => ({ x: rect.x - by, y: rect.y - by, w: rect.w + 2 * by, h: rect.h + 2 * by });
@@ -357,8 +363,8 @@ const farthestDistance = (rect: Rect, px: number, py: number): number => Math.hy
 const contains = (outer: Rect, inner: Rect): boolean => inner.x >= outer.x && inner.y >= outer.y && inner.x + inner.w <= outer.x + outer.w && inner.y + inner.h <= outer.y + outer.h;
 
 export function chipMetrics(label: string, font: number, measure: Measure): { w: number; h: number; padX: number; padY: number; dot: number; dotGap: number } {
-  const padX = Math.round(font * 0.7);
-  const padY = Math.round(font * 0.34);
+  const padX = Math.round(font * 0.75);
+  const padY = Math.round(font * 0.38);
   const dot = Math.max(6, Math.round(font * 0.42));
   const dotGap = Math.round(font * 0.5);
   return { w: Math.ceil(measure(label, font, 600)) + dot + dotGap + 2 * padX, h: Math.round(font * 1.2) + 2 * padY, padX, padY, dot, dotGap };
@@ -382,137 +388,128 @@ function chipOccupancy(props: RingsProps): { visits: Map<string, Set<string>>; t
   return { visits, together, peak };
 }
 
+/**
+ * Geometry of the whole graphic. The diagram is a circle as tall as the clear area (so the bands are thick enough for 34 px chips and 41 px
+ * labels), on the left; the text column on its right holds the large heading and, under it, one callout panel with the note of the current
+ * step (and the definition of the lit ring). Chips and labels keep `margin` px from every outline and from each other; a chip outside every
+ * ring finds a free spot beside the column. A bubble on the left shifts everything right; a bubble on the right takes the text column's
+ * rows above or below it.
+ */
 export function planRings(input: RingsPlanInput): RingsPlan {
   const { area, keepOut, baseFont, props } = input;
   const measure = input.measure ?? estimateWidth;
   const problems: string[] = [];
   const n = props.rings.length;
-  const margin = Math.max(4, Math.round(baseFont * 0.1));
+  const margin = Math.max(6, Math.round(baseFont * 0.14));
   const keepsLeft = keepOut !== undefined && keepOut.x + keepOut.w / 2 < area.x + area.w / 2;
-
-  // Heading: the top row, left aligned, kept out of the bubble's way.
-  let top = area.y;
-  let heading: RingsPlan["heading"];
-  if (props.heading !== undefined) {
-    const row: Rect = { x: area.x, y: area.y, w: area.w, h: baseFont * 1.8 };
-    let { x, w } = row;
-    if (keepOut !== undefined && overlap(row, keepOut)) {
-      if (keepsLeft) {
-        x = keepOut.x + keepOut.w;
-        w = area.x + area.w - x;
-      } else w = Math.max(baseFont * 6, keepOut.x - area.x);
-    }
-    const fit = fitText({ text: props.heading.replace(/\*\*/g, ""), maxWidth: w, maxHeight: baseFont * 1.6, maxFont: baseFont * HEADING_FONT, minFont: baseFont * 0.4, weight: 700, lineHeightEm: 1.15, maxLines: 2, measure });
-    heading = { rect: { x, y: area.y, w, h: Math.round(fit.height) }, fit };
-    top = area.y + Math.round(fit.height) + Math.round(baseFont * 0.35);
-    if (!fit.fits) problems.push("the heading does not fit in two lines");
-  }
-  const bottom = area.y + area.h;
-  const contentH = Math.max(1, bottom - top);
-  const left = keepsLeft && keepOut !== undefined ? keepOut.x + keepOut.w : area.x;
+  const left = keepsLeft && keepOut !== undefined ? Math.max(area.x, keepOut.x + keepOut.w) : area.x;
   const right = area.x + area.w;
+  const top = area.y;
+  const bottom = area.y + area.h;
 
-  // Diagram size against the note column: the note keeps a large size and at most three lines; the diagram gives up a little room before the note shrinks.
   const noteSteps = props.steps.map((step) => step.note);
+  const subTexts = props.rings.map((ring) => ring.sub);
   const hasNotes = noteSteps.some((note) => note !== undefined);
-  const hasColumn = hasNotes || props.rings.some((ring) => ring.sub !== undefined);
-  const colGap = Math.round(baseFont * 0.7);
+  const hasSubs = subTexts.some((sub) => sub !== undefined);
+  const hasPanel = hasNotes || hasSubs;
+  const hasText = props.heading !== undefined || hasPanel;
+  const colGap = Math.round(baseFont * 0.8);
+  const minTextW = Math.round(baseFont * 7);
+  let diameter = Math.max(1, Math.min(bottom - top, right - left));
+  if (hasText) diameter = Math.max(1, Math.min(diameter, right - left - colGap - minTextW));
+  const textMaxW = Math.max(1, right - (left + diameter + colGap));
+
+  // Heading: the large title of the text column.
+  const heading =
+    props.heading === undefined
+      ? undefined
+      : fitText({ text: props.heading.replace(/\*\*/g, ""), maxWidth: textMaxW, maxHeight: Number.POSITIVE_INFINITY, maxFont: baseFont * HEADING_FONT, minFont: baseFont * HEADING_FLOOR, weight: 700, lineHeightEm: 1.12, maxLines: 3, measure });
+  if (heading !== undefined && !heading.fits) problems.push("the heading does not fit in three lines");
+
+  // Callout panel: the note (largest size in its range that keeps every note within three lines), the definitions under it.
+  const pad = Math.round(baseFont * 0.45);
   const barWidth = Math.max(4, Math.round(baseFont * 0.07));
   const barGap = Math.round(baseFont * 0.28);
-  const maxD = Math.max(1, Math.min(contentH, right - left));
-  const textWidth = (d: number): number => right - (left + d + colGap) - barWidth - barGap;
-  const wrapNotes = (font: number, width: number): Array<string[] | undefined> => noteSteps.map((note) => (note === undefined ? undefined : wrapWords(note, width, font, 700, measure)));
-  const tallest = (lines: Array<string[] | undefined>): number => Math.max(0, ...lines.map((entry) => entry?.length ?? 0));
-  let diameter = maxD;
+  const insets = 2 * pad + barWidth + barGap;
+  const innerW = Math.max(1, textMaxW - insets);
+  const wrapAll = (texts: ReadonlyArray<string | undefined>, font: number, weight: number): Array<string[] | undefined> => texts.map((text) => (text === undefined ? undefined : wrapWords(text, innerW, font, weight, measure)));
+  const rowsOf = (lines: ReadonlyArray<string[] | undefined>): number => Math.max(0, ...lines.map((entry) => entry?.length ?? 0));
+  const primary = hasNotes ? noteSteps : subTexts;
   let noteFont = Math.round(baseFont * NOTE_FONT);
-  let noteLines = wrapNotes(noteFont, textWidth(diameter));
-  if (hasNotes) {
+  let primaryLines = wrapAll(primary, noteFont, 700);
+  if (hasPanel) {
     let settled = false;
-    const tries: Array<[number, number]> = [[1, 0.86], [0.9, 0.86], [0.82, 0.86], [0.82, 0.6]];
-    for (const [scale, floor] of tries) {
+    for (let scale = 1; scale >= NOTE_FLOOR / NOTE_FONT - 1e-9 && !settled; scale -= 0.02) {
       const font = Math.round(baseFont * NOTE_FONT * scale);
-      for (let d = maxD; d >= Math.round(maxD * floor) && !settled; d -= Math.max(2, Math.round(maxD * 0.02))) {
-        const lines = wrapNotes(font, textWidth(d));
-        if (tallest(lines) <= 3) {
-          settled = true;
-          diameter = d;
-          noteFont = font;
-          noteLines = lines;
-        }
+      const lines = wrapAll(primary, font, 700);
+      if (rowsOf(lines) <= 3) {
+        settled = true;
+        noteFont = font;
+        primaryLines = lines;
       }
-      if (settled) break;
     }
     if (!settled) {
-      diameter = Math.round(maxD * 0.6);
-      noteFont = Math.round(baseFont * NOTE_FONT * 0.82);
-      noteLines = wrapNotes(noteFont, textWidth(diameter));
-      problems.push("a note needs more than three lines");
+      noteFont = Math.round(baseFont * NOTE_FLOOR);
+      primaryLines = wrapAll(primary, noteFont, 700);
+      problems.push(hasNotes ? "a note needs more than three lines" : "a ring definition needs more than three lines");
     }
   }
-  // The diagram and its column are centred together; a bubble on the right only limits a diagram that has no column.
-  const calloutFont = Math.round(baseFont * CALLOUT_FONT);
-  const noteUsed = Math.ceil(Math.max(0, ...noteLines.flatMap((entry) => entry ?? []).map((line) => measure(line, noteFont, 700))));
-  const subUsed = Math.min(calloutFont * 24, Math.max(0, ...props.rings.map((ring) => (ring.sub === undefined ? 0 : Math.ceil(measure(ring.sub, calloutFont, 500))))));
-  const columnW = Math.max(hasNotes ? barWidth + barGap + noteUsed : 0, subUsed);
-  const availRight = keepOut !== undefined && !keepsLeft && keepOut.y < bottom && keepOut.y + keepOut.h > top ? Math.min(right, keepOut.x) : right;
-  const x0 = left + Math.max(0, ((hasColumn ? right : availRight) - left - diameter - (hasColumn ? colGap + columnW : 0)) / 2);
-  const columnX = Math.round(x0 + diameter + colGap);
-  const y0 = top + (contentH - diameter) / 2;
+  const noteLines: Array<string[] | undefined> = hasNotes ? primaryLines : noteSteps.map(() => undefined);
+  const subFont = hasNotes ? Math.round(baseFont * SUB_FONT) : noteFont;
+  const subWeight = hasNotes ? 500 : 700;
+  const subLines = hasNotes ? wrapAll(subTexts, subFont, subWeight) : primaryLines;
+  if (hasNotes && rowsOf(subLines) > 3) problems.push("a ring definition needs more than three lines");
+  const noteLineHeight = Math.round(noteFont * 1.2);
+  const subLineHeight = Math.round(subFont * (hasNotes ? 1.3 : 1.2));
+  const noteBlock = hasNotes ? rowsOf(noteLines) * noteLineHeight : 0;
+  const subBlock = hasSubs ? rowsOf(subLines) * subLineHeight : 0;
+  const subOffset = hasNotes && hasSubs ? noteBlock + Math.round(baseFont * 0.2) : 0;
+  const textBlock = hasNotes && hasSubs ? subOffset + subBlock : Math.max(noteBlock, subBlock);
+  const panelH = hasPanel ? 2 * pad + textBlock : 0;
+  const widest = (entries: ReadonlyArray<string[] | undefined>, font: number, weight: number): number => Math.ceil(Math.max(0, ...entries.flatMap((entry) => entry ?? []).map((line) => measure(line, font, weight))));
+  const contentW = Math.max(widest(noteLines, noteFont, 700), widest(subLines, subFont, subWeight));
+  const panelW = hasPanel ? Math.min(textMaxW, Math.max(contentW + insets, Math.round(textMaxW * 0.55))) : 0;
+
+  // Where things sit: the diagram and the text column are centred together; the diagram is centred in the clear height.
+  const headingH = heading === undefined ? 0 : Math.round(heading.height);
+  const blockGap = headingH > 0 && hasPanel ? Math.round(baseFont * 0.5) : 0;
+  const blockH = headingH + blockGap + panelH;
+  const groupW = Math.max(heading === undefined ? 0 : Math.ceil(heading.width), panelW);
+  const x0 = left + Math.max(0, (right - left - diameter - (hasText ? colGap + groupW : 0)) / 2);
+  const textLeft = Math.round(x0 + diameter + colGap);
   const cx = Math.round(x0 + diameter / 2);
-  const cy = Math.round(y0 + diameter / 2);
-  const outer = Math.floor(diameter / 2 - Math.max(2, Math.round(baseFont * 0.05)));
+  const cy = Math.round(top + (bottom - top) / 2);
+  const outer = Math.floor(diameter / 2 - Math.max(3, Math.round(baseFont * 0.06)));
 
-  // Note slot: centred beside the diagram, moved under (or over) the bubble when it would touch it.
-  const lineHeight = Math.round(noteFont * 1.2);
-  let note: NotePlan | undefined;
-  if (hasNotes) {
-    const rows = tallest(noteLines);
-    const slotH = rows * lineHeight;
-    const rect: Rect = { x: columnX + barWidth + barGap, y: Math.round(cy - slotH / 2), w: Math.max(1, Math.min(right - (columnX + barWidth + barGap), Math.ceil(noteUsed * 1.04) + 2)), h: slotH };
-    const bar = (r: Rect): Rect => ({ x: r.x - barWidth - barGap, y: r.y, w: r.w + barWidth + barGap, h: r.h });
-    if (keepOut !== undefined && overlap(bar(rect), keepOut)) {
-      const under = keepOut.y + keepOut.h / 2 < cy;
-      rect.y = Math.round(clamp(under ? keepOut.y + keepOut.h : keepOut.y - slotH, top, bottom - slotH));
-      if (overlap(bar(rect), keepOut)) problems.push("the note column cannot keep clear of the bubble");
-    }
-    note = { rect, font: noteFont, lineHeight, barWidth, barGap, lines: noteLines };
-  }
-
-  // Callouts for a ring's `sub`: a dot on the ring, a leader line to the right and the text on it, in the same column as the note.
-  const calloutLine = Math.round(calloutFont * 1.3);
-  const textX = columnX;
-  const calloutRects: Rect[] = [];
-  const buildCallouts = (radii: number[]): Array<CalloutPlan | undefined> =>
-    props.rings.map((ring, k) => {
-      if (ring.sub === undefined) return undefined;
-      const radius = radii[k] as number;
-      const anchor = { x: cx + radius * Math.sin(CALLOUT_ANGLE), y: cy - radius * Math.cos(CALLOUT_ANGLE) };
-      let width = Math.min(right - textX, calloutFont * 24);
-      const place = (w: number): { lines: string[]; rect: Rect } => {
-        const lines = wrapWords(ring.sub as string, w, calloutFont, 500, measure).slice(0, 2);
-        const h = lines.length * calloutLine;
-        return { lines, rect: { x: textX, y: Math.round(anchor.y - 6 - h), w, h } };
-      };
-      let placed = place(width);
-      if (keepOut !== undefined && overlap(placed.rect, keepOut) && keepOut.x > textX) {
-        width = Math.max(calloutFont * 6, keepOut.x - textX);
-        placed = place(width);
-      }
-      const used = Math.max(...placed.lines.map((line) => measure(line, calloutFont, 500)));
-      calloutRects.push(placed.rect);
-      return { anchor, rect: placed.rect, lineEndX: Math.round(textX + Math.min(width, used)), font: calloutFont, lineHeight: calloutLine, lines: placed.lines };
-    });
-
-  // Radii, labels and chip slots, retried with smaller chips (and, a little, labels) until every chip finds a free place in its band.
   const { visits, together, peak } = chipOccupancy(props);
   const chipList = props.chips ?? [];
-  const labelFloor = 0.8;
-  const scales = [1, 0.94, 0.88, 0.82, 0.78];
-  let result: { radii: number[]; labels: PlacedLabel[]; chipFont: number; chips: Record<string, ChipPlan>; callouts: Array<CalloutPlan | undefined>; ok: boolean } | undefined;
+  const anyOutside = chipList.some((chip) => visits.get(chip.id)?.has("outside") === true);
+  let textTop = top;
+  let textBottom = bottom;
+  if (keepOut !== undefined && !keepsLeft && keepOut.x < right && keepOut.x + keepOut.w > textLeft && keepOut.y < bottom && keepOut.y + keepOut.h > top) {
+    if (bottom - (keepOut.y + keepOut.h) >= keepOut.y - top) textTop = keepOut.y + keepOut.h;
+    else textBottom = keepOut.y;
+  }
+  const regionH = textBottom - textTop;
+  if (hasText && blockH > regionH) problems.push("the heading and the note do not fit beside the diagram");
+  // A chip outside every ring needs a free row beside the column: the block moves up by that much when there is room.
+  const chipNominalH = Math.round(baseFont * CHIP_FONT * 1.2) + 2 * Math.round(baseFont * CHIP_FONT * 0.38);
+  const slack = Math.max(0, regionH - blockH);
+  const reserve = anyOutside ? Math.min(slack, chipNominalH + 2 * margin) : 0;
+  const blockTop = Math.round(textTop + (slack - reserve) / 2);
+
+  const headingPlan = heading === undefined ? undefined : { rect: { x: textLeft, y: blockTop, w: Math.min(textMaxW, Math.ceil(heading.width) + 8), h: headingH }, fit: heading };
+  const panel: Rect = { x: textLeft, y: blockTop + headingH + blockGap, w: panelW, h: panelH };
+  const note: NotePlan | undefined = hasPanel
+    ? { panel, rect: { x: panel.x + pad + barWidth + barGap, y: panel.y + pad, w: Math.max(1, panelW - insets), h: textBlock }, font: noteFont, lineHeight: noteLineHeight, barWidth, barGap, pad, lines: noteLines, subFont, subLineHeight, subOffset, subLines }
+    : undefined;
+
+  // Radii, labels and chip slots, retried with smaller chips (and, a little, labels) until every chip finds a free place in its band.
+  const scales = [1, 0.96, 0.93, 0.88, 0.82];
+  let result: { radii: number[]; labels: PlacedLabel[]; chipFont: number; chips: Record<string, ChipPlan>; ok: boolean } | undefined;
   const coreShare = CORE_SHARE[n] ?? 0.45;
   for (const scale of scales) {
-    calloutRects.length = 0;
-    const labelFont = Math.round(baseFont * LABEL_FONT * Math.max(scale, labelFloor));
+    const labelFont = Math.round(baseFont * LABEL_FONT * Math.max(scale, LABEL_FLOOR));
     const chipFont = Math.round(baseFont * CHIP_FONT * scale);
     const labelH = Math.round(labelFont * 1.2) + 2 * Math.round(labelFont * 0.12);
     const labelW = props.rings.map((ring) => Math.ceil(measure(ring.label, labelFont, 700)) + 2 * Math.round(labelFont * 0.4));
@@ -551,8 +548,7 @@ export function planRings(input: RingsPlanInput): RingsPlan {
       return { rect: { x: Math.round(cx - width / 2), y: Math.round(cy - rk + Math.max(pocket, centred, margin)), w: width, h: labelH }, font: labelFont };
     });
 
-    // Chip slots: a grid search for the free spot nearest the band's anchor that keeps the whole pill inside the band.
-    const callouts = buildCallouts(radii);
+    // Chip slots: a grid search for the free spot nearest the band's anchor that keeps the whole pill inside the band, `margin` px from every outline.
     const step = Math.max(3, Math.round(baseFont * 0.08));
     const chips: Record<string, ChipPlan> = {};
     const placed = new Map<string, Array<{ chip: string; rect: Rect }>>();
@@ -562,16 +558,15 @@ export function planRings(input: RingsPlanInput): RingsPlan {
       const plan: ChipPlan = { w: size.w, h: size.h, padX: size.padX, dot: size.dot, dotGap: size.dotGap, slots: {} };
       for (const band of visits.get(chip.id) ?? []) {
         const k = props.rings.findIndex((ring) => ring.id === band);
-        const taken = (placed.get(band) ?? []).filter((other) => together(chip.id, other.chip, band)).map((other) => inflate(other.rect, Math.round(margin * 0.8)));
+        const taken = (placed.get(band) ?? []).filter((other) => together(chip.id, other.chip, band)).map((other) => inflate(other.rect, margin));
         const inBand = (rect: Rect): boolean => k >= 0 && farthestDistance(rect, cx, cy) <= (radii[k] as number) - margin && (k === n - 1 || nearestDistance(rect, cx, cy) >= (radii[k + 1] as number) + margin);
         const clearOfOutside = (rect: Rect): boolean =>
-          nearestDistance(rect, cx, cy) >= outer + margin + Math.round(baseFont * 0.06) &&
+          nearestDistance(rect, cx, cy) >= outer + 2 * margin &&
           contains(area, rect) &&
           (keepOut === undefined || !overlap(rect, keepOut)) &&
-          (note === undefined || !overlap(rect, inflate({ ...note.rect, x: note.rect.x - barWidth - barGap, w: note.rect.w + barWidth + barGap }, margin))) &&
-          !calloutRects.some((box) => overlap(rect, inflate(box, margin))) &&
-          (heading === undefined || !overlap(rect, inflate(heading.rect, margin)));
-        const avoid = k >= 0 ? [inflate((labels[k] as PlacedLabel).rect, Math.round(margin * 0.6))] : [];
+          (note === undefined || !overlap(rect, inflate(note.panel, margin))) &&
+          (headingPlan === undefined || !overlap(rect, inflate(headingPlan.rect, margin)));
+        const avoid = k >= 0 ? [inflate((labels[k] as PlacedLabel).rect, margin)] : [];
         const anchorX = k >= 0 ? cx : cx + outer * 0.72 + size.w / 2 + Math.round(baseFont * 0.15);
         const anchorY = k < 0 ? cy + outer * 0.7 : k === n - 1 ? ((labels[k] as PlacedLabel).rect.y + (labels[k] as PlacedLabel).rect.h + cy + (radii[k] as number)) / 2 : cy + (radii[k] as number);
         const [x1, x2, y1, y2] = k >= 0 ? [cx - (radii[k] as number), cx + (radii[k] as number), cy - (radii[k] as number), cy + (radii[k] as number)] : [area.x, area.x + area.w, top, bottom];
@@ -594,10 +589,11 @@ export function planRings(input: RingsPlanInput): RingsPlan {
       }
       chips[chip.id] = plan;
     }
-    result = { radii, labels, chipFont, chips, callouts, ok: ok && sane };
+    result = { radii, labels, chipFont, chips, ok: ok && sane };
     if (result.ok) break;
   }
   if (result === undefined) throw new Error("planRings could not lay out the rings");
   if (!result.ok) problems.push("a chip or label does not fit its band; shorten the text or use fewer chips per band");
-  return { heading, center: { x: cx, y: cy }, radii: result.radii, labels: result.labels, chipFont: result.chipFont, chips: result.chips, note, callouts: result.callouts, margin, fits: problems.length === 0, problems };
+  if (chipList.length > 0 && result.chipFont < Math.round(baseFont * CHIP_MIN_FONT)) problems.push("the chip text had to shrink below its minimum size");
+  return { heading: headingPlan, center: { x: cx, y: cy }, radii: result.radii, diameter, labels: result.labels, chipFont: result.chipFont, chips: result.chips, note, margin, fits: problems.length === 0, problems };
 }

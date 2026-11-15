@@ -41,6 +41,9 @@ const BeatSchema = z.strictObject({
   holdMs: z.int().min(0).max(10000).optional(),
   /** edit-input.v2, graphic roles: "none" draws no presenter bubble on this beat's scene(s). */
   bubble: z.enum(["auto", "none"]).optional(),
+  /** edit-input.v2, graphic roles except "diagram": the scene tone ("light" when omitted) and a short section label (drawn in capitals). */
+  tone: CardsRowPropsSchema.shape.tone,
+  kicker: CardsRowPropsSchema.shape.kicker,
   /** Only on the first beat; shown on the very first scene. */
   lowerThird: LowerThirdPropsSchema.optional(),
 });
@@ -96,6 +99,12 @@ export const EditInputSchema = z
         if (beat.role === "rings") ctx.addIssue({ code: "custom", message: `role "rings" needs schema "${EDIT_INPUT_SCHEMA_V2}"`, path: [...path, "role"] });
       }
       if (beat.bubble !== undefined && !GRAPHIC_ROLES.includes(beat.role)) ctx.addIssue({ code: "custom", message: `"bubble" only applies to graphic roles, not "${beat.role}"`, path: [...path, "bubble"] });
+      for (const field of ["tone", "kicker"] as const) {
+        if (beat[field] === undefined) continue;
+        if (input.schema === EDIT_INPUT_SCHEMA) ctx.addIssue({ code: "custom", message: `"${field}" needs schema "${EDIT_INPUT_SCHEMA_V2}"`, path: [...path, field] });
+        else if (!GRAPHIC_ROLES.includes(beat.role)) ctx.addIssue({ code: "custom", message: `"${field}" only applies to graphic roles, not "${beat.role}"`, path: [...path, field] });
+        else if (beat.role === "diagram") ctx.addIssue({ code: "custom", message: `"${field}" is not supported on role "diagram" yet (the node diagram has no ${field})`, path: [...path, field] });
+      }
     });
     if (input.presenter.mode === "clip" && input.presenter.clipPath === undefined) {
       ctx.addIssue({ code: "custom", message: 'presenter.mode "clip" needs presenter.clipPath', path: ["presenter", "clipPath"] });

@@ -36,6 +36,7 @@ npm run kit -- check  --render <dir>\render --preset presets\ref-agents-course\s
 | `statement` | `statement-lines` | `lines[]`, optional `headline` |
 | `list`, `recap` | `cards-row` (recap adds a "Recap" pill) | `cards[]` (2-6: `title`, optional `index`, `body`, `icon` = lucide name) |
 | `diagram` | `node-diagram` | `diagram {nodes, edges}` (currently renders as a fallback card: not built yet) |
+| any graphic role (v2) | its scene | optional `tone` (`light` default, `dark`, `blue`, `green`, `sand`: the scene's own background and colours) and `kicker` (<= 32 characters, drawn in capitals at the top-left); not on `hook`, `explain` or `diagram` |
 | `rings` (v2) | `nested-rings` | `rings {heading?, rings[2-4, outermost first], chips[<=6]?, steps[1-12: cue?, focus?, show?, hide?, move?, note?]}`; a `cue` is a word or phrase of the beat's narration, the planner turns it into `atMs`; a rings beat is never split and consecutive rings scenes cut. Details: `edit-kit/docs/notes/nested-rings.md` |
 
 Any beat (`edit-input.v2` only) may also set `holdMs` (0-10000 ms of silence after its last word; put the same value in the `kit tts` beats file `[{beatId,text,holdMs}]`, the planner then cuts 300 ms before the next beat's first word) and, on graphic roles, `bubble: "none"` (no presenter bubble on that beat's scenes). `edit-input.v1` documents are unchanged and refuse these fields.

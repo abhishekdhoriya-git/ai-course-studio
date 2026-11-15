@@ -1,5 +1,5 @@
-import { existsSync, mkdirSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { join, resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { parseRenderJob, type RenderJob } from "../../core/job.js";
 import { framesToMs } from "../../core/timeline-map.js";
@@ -13,10 +13,11 @@ import { renderKitStill } from "../../render/still.js";
 
 export const summary = "Write a demo job that exercises the explainer graphics (scratch/demo); --sheet also renders a contact sheet";
 
-const USAGE = `Usage: npm run kit -- demo [--sheet] [--scale 0.5] [--canvas 1920x1080@30]
+const USAGE = `Usage: npm run kit -- demo [--sheet] [--scale 0.5] [--canvas 1920x1080@30] [--only <id-prefix>[,<id-prefix>...]] [--columns 3] [--tile-width 640] [--out <sheet.png>]
 
 Writes scratch/demo/job.json (+ narration.wav, a lavfi tone) with one scene per graphics prop set and bubble corner.
-With --sheet it renders one held frame per scene (default scale 0.5) and tiles them into scratch/demo/contact-sheet.png.
+With --sheet it renders stills (default scale 0.5) and tiles them into scratch/demo/contact-sheet.png (or --out): one held frame per scene,
+or the fractions of the scene length a scene lists in its "stills" (some during a reveal). --only keeps the scenes whose id starts with one of the prefixes.
 `;
 
 function parseCanvas(value: string): Canvas {
@@ -33,6 +34,8 @@ export interface DemoJob {
   starts: number[];
   durations: number[];
 }
+
+const DEFAULT_STILLS: readonly number[] = [0.85];
 
 export async function buildDemoJob(canvas: Canvas): Promise<DemoJob> {
   const { fps } = canvas;
@@ -67,7 +70,13 @@ export async function buildDemoJob(canvas: Canvas): Promise<DemoJob> {
   await ffmpeg(["-y", "-f", "lavfi", "-i", `sine=frequency=150:sample_rate=24000:duration=${seconds.toFixed(2)}`, "-af", "tremolo=f=3.4:d=0.9,volume=0.5", "-ac", "1", "-c:a", "pcm_s16le", narration]);
   if (!existsSync(narration)) throw new Error("ffmpeg did not write the demo narration");
 
-  const pages = DEMO_CAPTIONS.map((page) => ({ startFrame: Math.round(page.start * fps), endFrame: Math.round(page.end * fps), lines: page.lines }));
+  const sceneCaptions = DEMO_SCENES.flatMap((scene, index) => {
+    if (scene.caption === undefined) return [];
+    const start = starts[index] ?? 0;
+    const d = durations[index] ?? 0;
+    return [{ startFrame: start + Math.round(d * 0.06), endFrame: start + Math.round(d * 0.97), lines: [...scene.caption] }];
+  });
+  const pages = [...DEMO_CAPTIONS.map((page) => ({ startFrame: Math.round(page.start * fps), endFrame: Math.round(page.end * fps), lines: page.lines })), ...sceneCaptions];
   const jobFile = join(jobDir, "job.json");
   const job = parseRenderJob({
     schema: "render-job.v1",
@@ -83,30 +92,49 @@ export async function buildDemoJob(canvas: Canvas): Promise<DemoJob> {
   return { job, jobDir, jobFile, starts, durations };
 }
 
+function positive(value: string | undefined, fallback: number, name: string): number {
+  const number = Number(value ?? fallback);
+  if (!Number.isInteger(number) || number < 1 || number > 12) throw new UsageError(`${name} must be a whole number from 1 to 12`);
+  return number;
+}
+
 export async function run(args: string[]): Promise<number> {
   try {
-    const { values } = parseArgs({ args, strict: true, options: { sheet: { type: "boolean" }, scale: { type: "string" }, canvas: { type: "string" }, help: { type: "boolean", short: "h" } } });
+    const { values } = parseArgs({
+      args,
+      strict: true,
+      options: { sheet: { type: "boolean" }, scale: { type: "string" }, canvas: { type: "string" }, only: { type: "string" }, columns: { type: "string" }, "tile-width": { type: "string" }, out: { type: "string" }, help: { type: "boolean", short: "h" } },
+    });
     if (values.help === true) {
       process.stdout.write(USAGE);
       return 0;
     }
     const scale = Number(values.scale ?? "0.5");
     if (!Number.isFinite(scale) || scale <= 0 || scale > 4) throw new UsageError("--scale must be a number above 0 and at most 4");
+    const columns = positive(values.columns, 3, "--columns");
+    const tileWidth = Number(values["tile-width"] ?? "640");
+    if (!Number.isInteger(tileWidth) || tileWidth < 160 || tileWidth > 1920) throw new UsageError("--tile-width must be a whole number from 160 to 1920");
+    const prefixes = (values.only ?? "").split(",").map((part) => part.trim()).filter((part) => part !== "");
     const demo = await buildDemoJob(values.canvas === undefined ? { width: 1920, height: 1080, fps: 30 } : parseCanvas(values.canvas));
     process.stdout.write(`${demo.jobFile}\n  ${DEMO_SCENES.length} scenes, ${demo.durations.reduce((sum, value) => sum + value, 0)} frames\n`);
     if (values.sheet !== true) return 0;
 
+    const picked = DEMO_SCENES.flatMap((scene, index) => (prefixes.length === 0 || prefixes.some((prefix) => scene.sceneId.startsWith(prefix)) ? [{ scene, index }] : []));
+    if (picked.length === 0) throw new UsageError(`--only "${values.only ?? ""}" matches no demo scene`);
     const stills = join(demo.jobDir, "stills");
     mkdirSync(stills, { recursive: true });
-    for (const [index, scene] of DEMO_SCENES.entries()) {
-      const frame = (demo.starts[index] ?? 0) + Math.round((demo.durations[index] ?? 1) * 0.85);
-      const out = join(stills, `s${String(index + 1).padStart(2, "0")}.png`);
-      await renderKitStill({ job: demo.job, jobDir: demo.jobDir, frame, out, scale, captions: true });
-      process.stdout.write(`  ${scene.sceneId}: frame ${frame}\n`);
+    for (const file of readdirSync(stills)) if (file.endsWith(".png")) rmSync(join(stills, file));
+    let count = 0;
+    for (const { scene, index } of picked) {
+      for (const fraction of scene.stills ?? DEFAULT_STILLS) {
+        const frame = (demo.starts[index] ?? 0) + Math.round((demo.durations[index] ?? 1) * fraction);
+        count += 1;
+        await renderKitStill({ job: demo.job, jobDir: demo.jobDir, frame, out: join(stills, `still-${String(count).padStart(3, "0")}.png`), scale, captions: true });
+        process.stdout.write(`  ${String(count).padStart(2, "0")} ${scene.sceneId} @${fraction}: frame ${frame}\n`);
+      }
     }
-    const sheet = join(demo.jobDir, "contact-sheet.png");
-    const columns = 3;
-    await ffmpeg(["-y", "-framerate", "1", "-i", join(stills, "s%02d.png"), "-vf", `scale=640:-1,tile=${columns}x${Math.ceil(DEMO_SCENES.length / columns)}`, "-frames:v", "1", sheet]);
+    const sheet = values.out === undefined ? join(demo.jobDir, "contact-sheet.png") : resolve(values.out);
+    await ffmpeg(["-y", "-framerate", "1", "-i", join(stills, "still-%03d.png"), "-vf", `scale=${tileWidth}:-1,tile=${columns}x${Math.ceil(count / columns)}`, "-frames:v", "1", sheet]);
     process.stdout.write(`${sheet}\n`);
     return 0;
   } catch (error) {

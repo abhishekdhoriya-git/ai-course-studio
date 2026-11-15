@@ -74,7 +74,7 @@ function SceneView({ scene }: { scene: MappedScene }) {
   return (
     <AbsoluteFill>
       <LayerProvider value={info}>
-        <Background />
+        <Background tone={scene.layers.map((layer) => (layer.source.type === "component" ? (layer.source.props as { tone?: unknown }).tone : undefined)).find((tone): tone is string => typeof tone === "string")} />
       </LayerProvider>
       {layers.map((layer) => (
         <LayerView key={layer.layerId} layer={layer} sceneId={scene.sceneId} />

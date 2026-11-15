@@ -22,7 +22,7 @@ Disk note: `node_modules` is about 650 MB. On a machine where the repository liv
 | `analyze <video> --out <dir> [--start s --end e]` | Reference/render measurements (shots, transitions, classes, loudness, speech, music, palette, layout, motion, captions). |
 | `preset check <file>` / `preset tokens <file> --canvas WxH@fps` | Validate a preset and its traceability; show resolved pixel/frame tokens. |
 | `tts`, `music` | Placeholder narration (local Windows SAPI voice, with word timings) and a procedural music bed. |
-| `pair make|reveal` | Blind A/B contact sheets of a reference moment against our render, key kept apart (gauntlet tooling). |
+| `pair make|reveal` | Blind A/B contact sheets of a reference moment against our render, key kept apart (gauntlet tooling). `pair make --ref-stills <png>...` (instead of `--ref`/`--ref-window`) pairs N reference stills with N frames of ours (spread over `--ours-window`s or taken at `--ours-at` instants) through the same 640x360 low-bitrate pipeline; audio.md reads "not measurable from stills" for the stills side, and the key (`blind-pair-key.v2`, in `--key-dir` only) records the stills and their hashes. |
 | `demo` | Demo job exercising every graphic component. |
 
 The editing skill that tells an agent how to use all of this is `../.github/skills/studio-edit/SKILL.md`. Build notes per component are in `docs/notes/`, the reference measurements in `docs/reference-measurements.md`, licences in `ASSETS.md`.
@@ -40,7 +40,7 @@ The editing skill that tells an agent how to use all of this is `../.github/skil
 | `diagram` | `node-diagram` (fallback card) | `diagram` |
 | `rings` (v2) | `nested-rings` | `rings` (heading, rings, chips, cue-timed steps); see `docs/notes/nested-rings.md` |
 
-`edit-input.v2` is v1 plus the role `rings` and two beat fields: `holdMs` (silence after the beat, requested from `kit tts`) and `bubble: "none"` (no presenter bubble on a graphic beat). v1 documents parse and plan as before.
+`edit-input.v2` is v1 plus the role `rings`, two look fields for graphic beats (`tone`: `light` default, `dark`, `blue`, `green` or `sand`, the scene's own background and colours; `kicker`: a short section label of up to 32 characters, drawn in capitals; see `docs/notes/tones-and-scale.md`) and two more beat fields: `holdMs` (silence after the beat, requested from `kit tts`) and `bubble: "none"` (no presenter bubble on a graphic beat). v1 documents parse and plan as before.
 
 ## Status and limits
 Built: explainer scenes (title, statement lines, numbered cards, nested rings, lower third), placeholder presenter and picture-in-picture bubble, captions, music ducking, planner, checks. Nested rings were checked on stills only (three rings with four chips, with and without a bubble, long note); text-heavy cases (long labels, several chips in one band) can still look cramped, see the notes. Not built: node diagram (renders a fallback card), screen-demo and chart/stat scenes, real presenter footage (the clip path exists but has only been exercised with synthetic input), short-form (the contracts still reject portrait canvases on purpose).

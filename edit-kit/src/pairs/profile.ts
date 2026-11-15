@@ -140,7 +140,11 @@ export async function transcodeToProfile(input: string, source: SourceInfo, star
     "setsar=1",
     "format=yuv420p",
   ].join(",");
-  const args = ["-y", "-ss", startSec.toFixed(3), "-t", durationSec.toFixed(3), "-i", input, "-map", "0:v:0"];
+  // A still image is looped for `durationSec` at the profile frame rate, then encoded exactly like video.
+  const looped = /\.(png|jpe?g)$/i.test(input);
+  const args = looped
+    ? ["-y", "-loop", "1", "-framerate", profile.fps, "-t", durationSec.toFixed(3), "-i", input, "-map", "0:v:0"]
+    : ["-y", "-ss", startSec.toFixed(3), "-t", durationSec.toFixed(3), "-i", input, "-map", "0:v:0"];
   if (source.audio !== null) args.push("-map", "0:a:0");
   args.push(
     "-vf", filters,

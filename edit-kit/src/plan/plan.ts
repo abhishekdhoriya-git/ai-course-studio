@@ -328,7 +328,10 @@ export function planEdit(inputs: PlanInputs): PlanResult {
     const pickedType = String(picked?.type ?? "cut");
     if (pickedType === "cut" || (previous.template === "presenter" && current.template === "presenter")) return undefined;
     if (previous.template === "nested-rings" && current.template === "nested-rings") return undefined; // the diagram keeps its place
-    const type = pickedType === "slide" ? "slide" : "crossfade";
+    // A change of tone between two graphic scenes is a crossfade or a cut, never a slide (two different backgrounds would slide past each other); same-tone neighbours keep the preset's pick.
+    const toneOf = (segment: Segment): string | undefined => (segment.template === "presenter" ? undefined : ((input.beats[segment.beatIndex] as Beat).tone ?? "light"));
+    const toneChange = toneOf(previous) !== undefined && toneOf(current) !== undefined && toneOf(previous) !== toneOf(current);
+    const type = pickedType === "slide" && !toneChange ? "slide" : "crossfade";
     const entry = tokens.transitions.find((candidate) => String(candidate.type) === type) ?? picked;
     const frames = Math.min(entry?.frames ?? toFrames(240), Math.floor(Math.min(narrationFrames(index - 1), narrationFrames(index)) / 3));
     return frames >= 1 ? { type, durationInFrames: frames } : undefined;
@@ -383,7 +386,9 @@ export function planEdit(inputs: PlanInputs): PlanResult {
       const props = rings
         ? { ...need(beat.rings, beat, "rings"), steps: ringsSteps(beat, wordList.slice(firstWord[segment.beatIndex] as number, (lastWord[segment.beatIndex] as number) + 1), offsetMs), ...(bubbleCorner === undefined ? {} : { avoidCorner: bubbleCorner }) }
         : graphicProps(beat, segment.template as GraphicTemplate, bubbleCorner);
-      layers.push(layer(`${sceneId}-graphic`, "graphic", segment.template, props, 0, duration, 1));
+      // The scene look (tone, kicker) rides along in the props of the four graphic components; the planner adds nothing else for it.
+      const look = { ...(beat.tone === undefined ? {} : { tone: beat.tone }), ...(beat.kicker === undefined ? {} : { kicker: beat.kicker }) };
+      layers.push(layer(`${sceneId}-graphic`, "graphic", segment.template, { ...props, ...look }, 0, duration, 1));
       if (bubbleCorner !== undefined) layers.push(layer(`${sceneId}-presenter`, "presenter", "presenter", presenterProps("bubble", offsetMs, bubbleCorner), 0, duration, 10));
     }
     if (index === 0 && lowerThird !== undefined) {

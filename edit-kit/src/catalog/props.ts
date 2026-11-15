@@ -16,6 +16,16 @@ const NodeId = z.string().regex(/^[a-z0-9][a-z0-9._-]{0,31}$/);
 const IconName = z.string().regex(/^[a-z0-9-]{1,40}$/); // a lucide icon name such as "brain" or "file-text"
 const Corner = z.enum(["top-right", "bottom-right", "bottom-left", "top-left"]);
 
+/** Scene tones: each repaints its scene's own background and switches ink, card and accent colours (derived in graphics/tones.ts). */
+export const TONE_NAMES = ["light", "dark", "blue", "green", "sand"] as const;
+export type ToneName = (typeof TONE_NAMES)[number];
+export const isToneName = (value: unknown): value is ToneName => typeof value === "string" && (TONE_NAMES as readonly string[]).includes(value);
+const ToneSchema = z.enum(TONE_NAMES);
+/** A short section label, drawn in capitals with an accent bar at the top-left safe margin. */
+const KickerSchema = z.string().min(1).max(32);
+/** The scene look the four graphic components share (title-kinetic, statement-lines, cards-row, nested-rings). */
+const LookShape = { tone: ToneSchema.optional(), kicker: KickerSchema.optional() };
+
 export const PresenterPropsSchema = z.strictObject({
   mode: z.enum(["placeholder", "clip"]),
   /** "full" fills the canvas; "bubble" draws the preset's picture-in-picture rectangle in `bubbleCorner`. */
@@ -33,20 +43,23 @@ export const TitleKineticPropsSchema = z.strictObject({
   align: z.enum(["center", "left"]).optional(),
   /** Corner occupied by the presenter bubble in the same scene; the layout keeps that region clear. */
   avoidCorner: Corner.optional(),
+  ...LookShape,
 });
 
-/** Lines appear one after another; the current line is ink, earlier lines settle to a muted tone. */
+/** Lines are all on the page from the first frame (the upcoming ones faint); the current line is ink, earlier lines settle to a muted tone. */
 export const StatementLinesPropsSchema = z.strictObject({
   heading: AccentText.optional(),
   lines: z.array(z.string().min(1).max(120)).min(1).max(6),
   focus: z.enum(["sequential", "all"]).optional(),
   avoidCorner: Corner.optional(),
+  ...LookShape,
 });
 
 export const CardsRowPropsSchema = z.strictObject({
   heading: AccentText.optional(),
   pill: z.string().min(1).max(24).optional(),
   avoidCorner: Corner.optional(),
+  ...LookShape,
   cards: z
     .array(
       z.strictObject({
@@ -141,6 +154,7 @@ export const NestedRingsPropsSchema = z
     ...RingsShape,
     steps: z.array(z.strictObject({ atMs: z.int().min(0), ...RingsStepShape })).min(1).max(12),
     avoidCorner: Corner.optional(),
+    ...LookShape,
   })
   .superRefine((value, ctx) => {
     checkRingsRefs(value, ctx);
