@@ -25,6 +25,6 @@ kit check  --render <dir> --preset <style-spec.json>                            
 - Everything is aspect-ratio aware: sizes come from tokens derived from width/height. Never hard-code 1920x1080. Portrait short-form is NOT built now, and the root contracts still reject portrait timelines; do not change that.
 - Determinism: planner uses a seeded PRNG (seed = hash of inputId + styleId); no Date.now()/Math.random() in planner or components; Remotion `random(seed)` only.
 - Fonts come from @fontsource packages (Inter, Caveat, JetBrains Mono; SIL OFL 1.1), icons from `lucide-react` (ISC). Add each to ASSETS.md. No network at render time.
-- No paid service, no copyrighted media. Sample narration = Windows SAPI voice via `kit tts` (placeholder), music = `kit music` (procedural). Frames/renders/caches live under `scratchPath(...)` (C:\Users\abdhoriy\AppData\Local\ai-course-studio\loop1\), never in the repo.
+- No paid service, no copyrighted media. Sample narration = Windows SAPI voice via `kit tts` (placeholder), music = `kit music` (procedural). Frames/renders/caches live under `scratchPath(...)` (%LOCALAPPDATA%\ai-course-studio\loop1\), never in the repo.
 - Remotion 4.0.539, React 19.2.0, Chrome Headless Shell already downloaded. For Remotion's webpack bundle you may need `webpackOverride` with `resolve.extensionAlias {".js": [".ts", ".tsx", ".js"]}` because sources import with `.js` extensions.
 - Each builder writes `docs/notes/<id>.md` (<= 40 lines): what exists, signatures, gotchas. Next builders read it instead of re-exploring.

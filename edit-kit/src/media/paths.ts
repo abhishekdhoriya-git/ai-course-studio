@@ -21,5 +21,5 @@ export function scratchPath(...parts: string[]): string {
 }
 
 /** The owner's reference video: analysed in place, never copied into the repository or the ledger. */
-export const REFERENCE_VIDEO_PATH = "C:\\Users\\abdhoriy\\Downloads\\vidssave.com AI Agents Full Course_ Build, Deploy & Sell in 1 Hour! 360P.mp4";
+export const REFERENCE_VIDEO_PATH = process.env["STUDIO_REFERENCE_VIDEO"] ?? "";
 export const REFERENCE_VIDEO_SHA256 = "db1e6f3a2cfe36d10e74f3b38a8ec4f943c57915013ad7c651411ffb72d18ecd";
