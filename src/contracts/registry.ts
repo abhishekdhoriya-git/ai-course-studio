@@ -8,6 +8,7 @@ import { EVIDENCE_BUNDLE_VERSION, EvidenceBundleSchema } from "./evidence.js";
 import { INTAKE_ASSESSMENT_VERSION, IntakeAssessmentSchema } from "./intake.js";
 import { LESSON_PACKAGE_VERSION, LessonPackageSchema } from "./lesson.js";
 import { MEDIA_CONSENT_VERSION, MediaConsentSchema } from "./media-consent.js";
+import { MEDIA_CONSENT_V2_VERSION, MediaConsentV2Schema } from "./media-consent-v2.js";
 import { PRESENTER_PROFILE_VERSION, PresenterProfileSchema } from "./presenter.js";
 import { RENDER_PLAN_VERSION, RENDER_RESULT_VERSION, RenderPlanSchema, RenderResultSchema } from "./render.js";
 import { SCENE_TIMELINE_VERSION, SceneTimelineSchema } from "./scene.js";
@@ -26,6 +27,7 @@ export const CONTRACTS = {
   "evidence-bundle": { version: EVIDENCE_BUNDLE_VERSION, schema: EvidenceBundleSchema },
   "lesson-package": { version: LESSON_PACKAGE_VERSION, schema: LessonPackageSchema },
   "media-consent": { version: MEDIA_CONSENT_VERSION, schema: MediaConsentSchema },
+  "media-consent-v2": { version: MEDIA_CONSENT_V2_VERSION, schema: MediaConsentV2Schema },
   "presenter-profile": { version: PRESENTER_PROFILE_VERSION, schema: PresenterProfileSchema },
   "style-spec": { version: STYLE_SPEC_VERSION, schema: StyleSpecSchema },
   "style-spec-v2": { version: STYLE_SPEC_V2_VERSION, schema: StyleSpecV2Schema },

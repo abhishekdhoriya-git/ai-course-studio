@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "media-consent.v2",
+  "consentId": "owner-local-voice-consent-1",
+  "owner": { "name": "YOUR FULL NAME" },
+  "confirmedAt": "2026-01-01T00:00:00.000Z",
+  "voice": {
+    "provider": "voicebox",
+    "voiceId": "YOUR VOICEBOX PROFILE ID (the value of VOICEBOX_PROFILE_ID)",
+    "relationship": "own"
+  },
+  "confirmations": {
+    "voiceIsOwnOrLicensed": false,
+    "consentToCloneLikeness": false,
+    "consentToPublishAiGeneratedContent": false
+  },
+  "aiDisclosure": { "label": "AI-generated voice" }
+}

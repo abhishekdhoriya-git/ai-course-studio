@@ -656,7 +656,7 @@ export function checkStep(deps: LessonRenderDependencies, media = false): StepDe
         note: !media
           ? "Placeholder presenter and local placeholder voice from a draft script. Every artifact below is an illustrative sample."
           : real
-            ? `AI-generated presenter and ElevenLabs voice, labelled on screen "${presenter?.label ?? ""}". Held for the owner; nothing is released.`
+            ? `AI-generated presenter and ${narration.provider === "voicebox" ? "locally cloned (Voicebox)" : narration.provider === "elevenlabs" ? "ElevenLabs" : (narration.provider ?? "")} voice, labelled on screen "${presenter?.label ?? ""}". Held for the owner; nothing is released.`
             : `Not fully real: ${fallbacks.join("; ")}. Parts that fell back are labelled placeholders and every artifact below is an illustrative sample.`,
         ...(presenter === undefined ? {} : { voice: narration.provider ?? "placeholder", presenter: presenter.mode, aiDisclosure: presenter.mode === "clip" ? presenter.label : null }),
         artifacts: [

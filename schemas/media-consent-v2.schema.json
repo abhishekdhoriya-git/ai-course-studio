@@ -1,0 +1,135 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "media-consent.v2",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "const": "media-consent.v2"
+    },
+    "consentId": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]{0,63}$"
+    },
+    "owner": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "additionalProperties": false
+    },
+    "confirmedAt": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+    },
+    "voice": {
+      "type": "object",
+      "properties": {
+        "provider": {
+          "type": "string",
+          "enum": [
+            "voicebox",
+            "elevenlabs"
+          ]
+        },
+        "voiceId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "relationship": {
+          "type": "string",
+          "enum": [
+            "own",
+            "licensed"
+          ]
+        },
+        "licenceNote": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        }
+      },
+      "required": [
+        "provider",
+        "voiceId",
+        "relationship"
+      ],
+      "additionalProperties": false
+    },
+    "confirmations": {
+      "type": "object",
+      "properties": {
+        "voiceIsOwnOrLicensed": {
+          "type": "boolean",
+          "const": true
+        },
+        "consentToCloneLikeness": {
+          "type": "boolean",
+          "const": true
+        },
+        "consentToPublishAiGeneratedContent": {
+          "type": "boolean",
+          "const": true
+        }
+      },
+      "required": [
+        "voiceIsOwnOrLicensed",
+        "consentToCloneLikeness",
+        "consentToPublishAiGeneratedContent"
+      ],
+      "additionalProperties": false
+    },
+    "aiDisclosure": {
+      "type": "object",
+      "properties": {
+        "label": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 80
+        }
+      },
+      "required": [
+        "label"
+      ],
+      "additionalProperties": false
+    },
+    "budget": {
+      "type": "object",
+      "properties": {
+        "currency": {
+          "type": "string",
+          "const": "USD"
+        },
+        "ceilingCents": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10000000
+        }
+      },
+      "required": [
+        "currency",
+        "ceilingCents"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "consentId",
+    "owner",
+    "confirmedAt",
+    "voice",
+    "confirmations",
+    "aiDisclosure"
+  ],
+  "additionalProperties": false
+}

@@ -69,6 +69,10 @@ const OPTIONS = {
   "eleven-cents-per-1k": { type: "string" },
   "heygen-cents-per-second": { type: "string" },
   "heygen-engine": { type: "string" },
+  narration: { type: "string" },
+  "voicebox-url": { type: "string" },
+  "voicebox-profile": { type: "string" },
+  "voicebox-align": { type: "boolean" },
 } as const;
 
 type Flag = keyof typeof OPTIONS;
@@ -298,10 +302,10 @@ const COMMANDS: Record<string, Command> = {
   },
 
   "job create-lesson-render-media": {
-    usage: "job create-lesson-render-media --lesson <dir> --consent <file> --profile <file> [--id <id>] [--kit <dir>] [--work <dir>] [--require-real] [--spend-file <file>] [--eleven-cents-per-1k <n>] [--heygen-cents-per-second <n>] [--heygen-engine <name>]",
+    usage: "job create-lesson-render-media --lesson <dir> --consent <file> [--narration voicebox|elevenlabs|placeholder] [--voicebox-url <url>] [--voicebox-profile <id>] [--voicebox-align] [--profile <file>] [--id <id>] [--kit <dir>] [--work <dir>] [--require-real] [--spend-file <file>] [--eleven-cents-per-1k <n>] [--heygen-cents-per-second <n>] [--heygen-engine <name>]",
     summary:
-      "Create a new lesson render job that uses the owner's ElevenLabs voice and HeyGen presenter when everything is ready, and a labelled placeholder otherwise. Nothing paid happens until `media dry-run` and then `job run`; the result is a new revision for the review gate.",
-    flags: ["lesson", "id", "kit", "work", "voice", "rate", "consent", "profile", "spend-file", "require-real", "eleven-cents-per-1k", "heygen-cents-per-second", "heygen-engine", "home", "json"],
+      "Create a new lesson render job narrated by the owner's cloned voice running locally in Voicebox (default; free, no key; VOICEBOX_URL and VOICEBOX_PROFILE_ID), by ElevenLabs, or by the placeholder voice, with a HeyGen presenter when --profile and everything it needs are ready and a labelled placeholder otherwise. Nothing paid happens until `media dry-run` and then `job run`; the result is a new revision for the review gate.",
+    flags: ["lesson", "id", "kit", "work", "voice", "rate", "consent", "profile", "spend-file", "require-real", "eleven-cents-per-1k", "heygen-cents-per-second", "heygen-engine", "narration", "voicebox-url", "voicebox-profile", "voicebox-align", "home", "json"],
     args: { min: 0, max: 0 },
     run: (context) =>
       withStudio(context, (studio) => {
@@ -314,15 +318,24 @@ const COMMANDS: Record<string, Command> = {
         const eleven = text(values, "eleven-cents-per-1k");
         const heygen = text(values, "heygen-cents-per-second");
         const engine = text(values, "heygen-engine");
+        const profile = text(values, "profile");
+        const narration = text(values, "narration") ?? "voicebox";
+        if (narration !== "voicebox" && narration !== "elevenlabs" && narration !== "placeholder") throw new UsageError(`--narration must be voicebox, elevenlabs or placeholder, not "${narration}".`);
+        const voiceboxUrl = text(values, "voicebox-url") ?? (io.env["VOICEBOX_URL"] ?? "").trim();
+        const voiceboxProfile = text(values, "voicebox-profile") ?? (io.env["VOICEBOX_PROFILE_ID"] ?? "").trim();
         const job = createLessonRenderMediaJob(studio, {
           lessonDir: path.resolve(io.cwd, required(values, "lesson", "job create-lesson-render-media")),
           kitDir: path.resolve(io.cwd, text(values, "kit") ?? path.join(packageRoot(), "edit-kit")),
           workDir: path.resolve(io.cwd, text(values, "work") ?? path.join(home, "work", jobId)),
           consentFile: path.resolve(io.cwd, required(values, "consent", "job create-lesson-render-media")),
-          presenterProfileFile: path.resolve(io.cwd, required(values, "profile", "job create-lesson-render-media")),
           homeDir: home,
           requireReal: on(values, "require-real"),
           jobId,
+          narrationProvider: narration,
+          voiceboxAlignment: on(values, "voicebox-align") ? "transcribe" : "weighted",
+          ...(voiceboxUrl === "" ? {} : { voiceboxUrl }),
+          ...(voiceboxProfile === "" ? {} : { voiceboxProfileId: voiceboxProfile }),
+          ...(profile === undefined ? {} : { presenterProfileFile: path.resolve(io.cwd, profile) }),
           ...(spend === undefined ? {} : { spendFile: path.resolve(io.cwd, spend) }),
           ...(voice === undefined ? {} : { voice }),
           ...(rate === undefined ? {} : { rate: Number(rate) }),
@@ -348,12 +361,18 @@ const COMMANDS: Record<string, Command> = {
         const dollars = (cents: number): string => `$${(cents / 100).toFixed(2)}`;
         const lines = [
           `Dry run for ${report.jobId}: nothing was sent to any provider and nothing was spent.`,
-          `Narration: ${report.characters} characters in ${report.beats} beats, voice ${report.voiceId}; estimated ${dollars(report.narrationCents)}.`,
-          `Presenter: about ${report.presenterSecondsEstimate} s of video; estimated ${dollars(report.presenterCents)}.`,
-          `Estimated total ${dollars(report.totalCents)}${report.ceilingCents === null ? " (no valid consent file, so no budget ceiling yet)" : `; ceiling ${dollars(report.ceilingCents)}, already spent ${dollars(report.spentCents)}, ${report.withinBudget === true ? "within budget" : "OVER BUDGET: a paid step would stop"}`}.`,
+          report.narrationProvider === "voicebox"
+            ? `Narration: ${report.characters} characters in ${report.beats} beats, in your cloned voice on local Voicebox at ${report.voicebox?.url ?? ""} (profile ${report.voiceId}); cost ${dollars(0)} (local, no key, no budget). Word times: ${report.voicebox?.alignment === "transcribe" ? "from Voicebox's local Whisper" : "estimated from the audio length"}.`
+            : report.narrationProvider === "placeholder"
+              ? `Narration: ${report.characters} characters in ${report.beats} beats, placeholder voice; cost ${dollars(0)}.`
+              : `Narration: ${report.characters} characters in ${report.beats} beats, voice ${report.voiceId}; estimated ${dollars(report.narrationCents)}.`,
+          `Presenter: ${report.presenterCents === 0 ? "labelled placeholder (no HeyGen clip is paid for)" : `about ${report.presenterSecondsEstimate} s of video; estimated ${dollars(report.presenterCents)}`}.`,
+          `Estimated total ${dollars(report.totalCents)}${report.totalCents === 0 ? " (nothing paid is involved)" : report.ceilingCents === null ? " (no budget ceiling in the consent record, so a paid step would stop)" : `; ceiling ${dollars(report.ceilingCents)}, already spent ${dollars(report.spentCents)}, ${report.withinBudget === true ? "within budget" : "OVER BUDGET: a paid step would stop"}`}.`,
           `Consent file: ${report.consent}`,
           `Presenter profile: ${report.presenterProfile}`,
-          `Keys in the environment: ELEVENLABS_API_KEY ${report.keys.ELEVENLABS_API_KEY ? "set" : "NOT set"}, HEYGEN_API_KEY ${report.keys.HEYGEN_API_KEY ? "set" : "NOT set"}.`,
+          report.narrationProvider === "elevenlabs"
+            ? `Keys in the environment: ELEVENLABS_API_KEY ${report.keys.ELEVENLABS_API_KEY ? "set" : "NOT set"}, HEYGEN_API_KEY ${report.keys.HEYGEN_API_KEY ? "set" : "NOT set"}.`
+            : `Keys in the environment: ELEVENLABS_API_KEY is not needed; HEYGEN_API_KEY ${report.keys.HEYGEN_API_KEY ? "set" : "NOT set"} (only used for a HeyGen presenter).`,
           `Receipt written: ${report.receipt}`,
           `Estimates are planning figures from public price lists, not a quote.`,
         ];

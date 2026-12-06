@@ -3,6 +3,7 @@ import path from "node:path";
 import { z } from "zod";
 import { parseContract } from "../contracts/registry.js";
 import type { MediaConsent } from "../contracts/media-consent.js";
+import { MEDIA_CONSENT_V2_VERSION, type MediaConsentV2 } from "../contracts/media-consent-v2.js";
 import { ContractValidationError } from "../core/errors.js";
 import { errorMessage } from "../core/redact.js";
 
@@ -34,10 +35,17 @@ export function reserveSpend(file: string, entry: { provider: MediaProvider; cen
 
 export type Loaded<T> = { ok: true; value: T } | { ok: false; problem: string };
 
-export function loadConsent(file: string): Loaded<MediaConsent> {
+/** Either version of the owner's consent record; both carry the voice, the confirmations and the AI-disclosure label. */
+export type AnyMediaConsent = MediaConsent | MediaConsentV2;
+
+/** The paid-media ceiling in US cents, or null when the record carries no budget (a local-voice-only v2 record). */
+export const ceilingOf = (consent: AnyMediaConsent): number | null => consent.budget?.ceilingCents ?? null;
+
+export function loadConsent(file: string): Loaded<AnyMediaConsent> {
   if (!existsSync(file)) return { ok: false, problem: `There is no consent file at ${file}.` };
   try {
-    return { ok: true, value: parseContract("media-consent", JSON.parse(readFileSync(file, "utf8").replace(/^\uFEFF/, ""))) };
+    const json = JSON.parse(readFileSync(file, "utf8").replace(/^\uFEFF/, "")) as { schemaVersion?: unknown };
+    return { ok: true, value: json.schemaVersion === MEDIA_CONSENT_V2_VERSION ? parseContract("media-consent-v2", json) : parseContract("media-consent", json) };
   } catch (error) {
     if (error instanceof ContractValidationError) return { ok: false, problem: `The consent file ${file} is not valid: ${error.issues.map((issue) => `${issue.path}: ${issue.message}`).join("; ")}` };
     return { ok: false, problem: `The consent file ${file} cannot be read: ${errorMessage(error)}` };
@@ -53,7 +61,7 @@ export interface GateInput {
 }
 
 export type GateResult =
-  | { ok: true; consent: MediaConsent; apiKey: string; remainingCents: number; ceilingCents: number }
+  | { ok: true; consent: AnyMediaConsent; apiKey: string; remainingCents: number; ceilingCents: number }
   | { ok: false; code: "consent-missing" | "key-missing" | "budget-exceeded"; message: string; remedy: string };
 
 /**
@@ -66,7 +74,10 @@ export function checkPaidCall(input: GateInput): GateResult {
   const variable = KEY_VARIABLE[input.provider];
   const apiKey = (input.env[variable] ?? "").trim();
   if (apiKey === "") return { ok: false, code: "key-missing", message: `${variable} is not set in the environment.`, remedy: `Set ${variable} in your user environment (outside the repository) and open a new terminal.` };
-  const ceilingCents = consent.value.budget.ceilingCents;
+  const ceilingCents = ceilingOf(consent.value);
+  if (ceilingCents === null) {
+    return { ok: false, code: "budget-exceeded", message: `The consent record has no media budget, so no paid ${input.provider} call can run.`, remedy: "Add a budget (budget.ceilingCents) to the consent record if you accept paid calls; the local Voicebox voice never needs one." };
+  }
   const remainingCents = ceilingCents - readSpend(input.spendFile).totalCents;
   if (input.estimateCents > remainingCents) {
     return {
@@ -77,4 +88,20 @@ export function checkPaidCall(input: GateInput): GateResult {
     };
   }
   return { ok: true, consent: consent.value, apiKey, remainingCents, ceilingCents };
+}
+
+export type LocalVoiceGate = { ok: true; consent: MediaConsentV2 } | { ok: false; message: string; remedy: string };
+
+/**
+ * The local voice costs nothing and needs no key or budget, but it clones a person's voice, so it still fails closed without the
+ * owner's media-consent.v2 record: confirmations all true, the AI-disclosure label, and a record that names this very profile.
+ */
+export function checkLocalVoice(input: { consentFile: string; profileId: string }): LocalVoiceGate {
+  const remedy = "Fill in a media-consent.v2 record for the local voice (examples/media-consent-v2.local-voice.template.json) with every confirmation set to true and the Voicebox profile id.";
+  const consent = loadConsent(input.consentFile);
+  if (!consent.ok) return { ok: false, message: consent.problem, remedy };
+  if (consent.value.schemaVersion !== MEDIA_CONSENT_V2_VERSION) return { ok: false, message: "The consent file is media-consent.v1, which covers only the paid ElevenLabs voice, not a local cloned voice.", remedy };
+  if (consent.value.voice.provider !== "voicebox") return { ok: false, message: `The consent file covers the ${consent.value.voice.provider} voice, not a local Voicebox voice.`, remedy };
+  if (consent.value.voice.voiceId !== input.profileId) return { ok: false, message: "The consent file names a different Voicebox profile id than the one in use.", remedy: "Set voice.voiceId in the consent file to the profile id in VOICEBOX_PROFILE_ID, or fix VOICEBOX_PROFILE_ID." };
+  return { ok: true, consent: consent.value };
 }

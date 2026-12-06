@@ -6,6 +6,7 @@ export * from "./evidence.js";
 export * from "./intake.js";
 export * from "./lesson.js";
 export * from "./media-consent.js";
+export * from "./media-consent-v2.js";
 export * from "./presenter.js";
 export * from "./registry.js";
 export * from "./render.js";

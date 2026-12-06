@@ -7,7 +7,7 @@ the owner's approval.
 
 **There is no media pipeline in `src/`.** The foundation generates no video, audio, images, avatars or voices; nothing is
 uploaded or published; no paid media provider is called. Local rendering lives in the separate `edit-kit/` package, which
-so far uses a labelled placeholder presenter and a local placeholder voice. The cloned presenter and the owner's ElevenLabs voice are built but need the owner's inputs (see "Real voice and presenter").
+so far uses a labelled placeholder presenter and a local placeholder voice. The owner's cloned voice can run locally in Voicebox with no paid service (see "Local voice with Voicebox"); the cloned HeyGen presenter and the ElevenLabs voice are built but need the owner's inputs (see "Real voice and presenter").
 
 ## Integrated layout
 
@@ -51,7 +51,7 @@ resolution. Keep renders and other media in a local folder (`STUDIO_LOOP1_SCRATC
 
 | Area | Where | What it does |
 | --- | --- | --- |
-| Contracts | `src/contracts`, `schemas/` | Versioned Zod contracts (`course-brief.v1`, `curriculum.v1`, `evidence-bundle.v1`, `lesson-package.v1`, `media-consent.v1`, `presenter-profile.v1`, `style-spec.v1`, `style-spec.v2`, `scene-timeline.v1`, `artifact-record.v1`, `render-plan.v1`, `render-result.v1`, plus the tool's own `intake-assessment.v1` and `capability-report.v1`) and generated JSON Schemas. |
+| Contracts | `src/contracts`, `schemas/` | Versioned Zod contracts (`course-brief.v1`, `curriculum.v1`, `evidence-bundle.v1`, `lesson-package.v1`, `media-consent.v1`, `media-consent.v2`, `presenter-profile.v1`, `style-spec.v1`, `style-spec.v2`, `scene-timeline.v1`, `artifact-record.v1`, `render-plan.v1`, `render-result.v1`, plus the tool's own `intake-assessment.v1` and `capability-report.v1`) and generated JSON Schemas. |
 | Intake | `src/intake` | Classifies a brief as `invalid`, `incomplete` (owner values missing), `illustrative` or `ready`, and lists inputs the owner still has to supply. |
 | Copilot probe | `src/providers/copilot` | Asks the supported `@github/copilot-sdk` what this account can really do: auth, models and their policy, quota. Optionally makes one tiny tool-free call per named model. |
 | Ledger | `src/ledger` | SQLite job ledger plus content-addressed private artifact store, with leases, resume, reuse and an audit trail. |
@@ -119,7 +119,42 @@ The kit's working files live in the job's work folder (`source/`, `render/`). `c
 recorded, and a kit preset that changed since the job was created fails the step instead of slipping in unreviewed. After changing the kit
 itself, re-run with `--refresh render`.
 
+## Local voice with Voicebox (owner runbook)
+
+The narration can be your own cloned voice, made on this machine by [Voicebox](https://github.com/jamiepine/voicebox) (open-source local voice-cloning studio). It costs
+nothing and **`ELEVENLABS_API_KEY` is no longer required for the voice**. No media budget and no provider key are involved; only `localhost` is ever contacted.
+It still needs your written consent, because it clones a voice. The result is a **new job and a new revision for the review gate**; automation never runs `review decide`.
+
+1. **Install and run Voicebox** (see its README). Its local server listens on `http://localhost:17493` (start the app, or `python -m backend.main --host 127.0.0.1 --port 17493`).
+2. **Create the cloned voice profile** in Voicebox from your own voice samples, then copy its id (`curl http://localhost:17493/profiles` lists them; the id is the `id` field).
+3. **Set the two settings** in your user environment (not in the repository; they are not secrets, but never commit your real id):
+   `[Environment]::SetEnvironmentVariable("VOICEBOX_PROFILE_ID", "<profile id>", "User")` and, only if Voicebox is not on the default port, `[Environment]::SetEnvironmentVariable("VOICEBOX_URL", "http://localhost:17493", "User")`; open a new terminal. Flags `--voicebox-profile` and `--voicebox-url` override them. A non-local URL is refused.
+4. **Consent record.** Copy `examples/media-consent-v2.local-voice.template.json` to a folder outside the repository and fill it: your name, `confirmedAt`, `voice.voiceId` = your Voicebox profile id, and set the three confirmations to `true` only if the voice is your own or licensed to you, you consent to your likeness being cloned, and you consent to publishing AI-generated content. `aiDisclosure.label` is the AI label. This is `media-consent.v2`; it has no budget because the local voice is free (a paid provider still needs `media-consent.v1`, or a v2 record with a `budget`, and fails closed without it).
+5. **Dry-run, run, review.**
+
+```powershell
+npm run studio -- job create-lesson-render-media --lesson courses\applied-ai-for-business\lessons\01-ai-ml-genai-in-plain-language --id lesson-01-voicebox --consent C:\media\media-consent-v2.json
+npm run studio -- media dry-run lesson-01-voicebox   # free: characters, $0.00, consent status; contacts nothing
+npm run studio -- job run lesson-01-voicebox         # voices each beat in Voicebox, then renders and checks
+npm run studio -- review show lesson-01-voicebox     # then the owner decides; never automated
+```
+
+`--narration voicebox` is the default of `job create-lesson-render-media`; `--narration elevenlabs` or `placeholder` choose the others. The presenter is unchanged: with no `--profile` (or no HeyGen key and
+budget) it is the labelled placeholder, so the lesson is still marked an illustrative sample; pass `--profile` plus a budgeted `media-consent.v1`/`v2` to use HeyGen as before.
+
+How it behaves. Each beat's frozen spoken text is sent unchanged (`POST /generate {text, profile_id, language: "en"}`, then `GET /generate/{id}/status` until `completed`, then `GET /audio/{id}`), and each beat's audio is cached in
+the job's work folder by profile, language and text, so a repeat run makes no request. If Voicebox is not running, the profile does not exist or the consent record is missing or does not name this profile, the job stops
+**`needs-setup`** with the reason and the fix; it never silently turns into the placeholder voice. Voicebox returns audio but no word alignment, so the caption word times are **estimated**: by default each beat's exact audio
+length, minus the silence at its start and end, is split across its words by character weight (longer words and the pause after a comma or full stop take longer). Expect word boundaries within a few hundred milliseconds
+of the speech, with errors growing on long sentences with uneven pacing; the caption checks (the cues are the next spoken words, in order, and cover every word; holds; runtime) still pass because they test order, coverage and
+total length, not exact word onsets. For tighter timing add `--voicebox-align`: it asks Voicebox's own local Whisper (`POST /transcribe`, `timestamps=words`) for word times and uses them when it hears the same number of words, otherwise
+the span it heard; it needs Whisper to be downloaded in Voicebox and falls back to the default if not. The artifact label says the times are estimated. The adapter is tested only against an in-memory fake of the endpoints above, never against a real Voicebox;
+the audio is expected as WAV (16/24-bit PCM or 32-bit float), and an interrupted `narrate` step waits for `--allow-repeat` like the other external steps (a repeat is free, from the cache).
+
 ## Real voice and presenter (owner runbook)
+
+This section is the paid path (ElevenLabs voice, HeyGen presenter), chosen with `--narration elevenlabs`. For the voice, the free local route above replaces it and `ELEVENLABS_API_KEY` is not needed.
+
 
 `job create-lesson-render-media` makes a **new job, and so a new revision for the review gate**, that narrates with the owner's ElevenLabs
 voice (`S4lLEDjdjDjW4y1oeJKy`) and shows a HeyGen presenter, and falls back to the labelled placeholder for whichever part is not ready.
@@ -143,7 +178,7 @@ provider's key and enough of the budget are present. The result is held for the 
 5. **Create, dry-run, run.**
 
 ```powershell
-npm run studio -- job create-lesson-render-media --lesson courses\applied-ai-for-business\lessons\01-ai-ml-genai-in-plain-language --id lesson-01-real --consent C:\media\media-consent.json --profile C:\media\presenter-profile.json
+npm run studio -- job create-lesson-render-media --lesson courses\applied-ai-for-business\lessons\01-ai-ml-genai-in-plain-language --id lesson-01-real --narration elevenlabs --consent C:\media\media-consent.json --profile C:\media\presenter-profile.json
 npm run studio -- media dry-run lesson-01-real     # free: characters, estimated cost vs the budget, what is missing; writes the receipt
 npm run studio -- job run lesson-01-real           # paid: needs the receipt, consent, both keys and budget
 npm run studio -- review show lesson-01-real       # then the owner decides; never automated

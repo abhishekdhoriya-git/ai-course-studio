@@ -21,7 +21,7 @@ Text-only reports from the build loops so the work can be continued on another c
 - **Loop 2 (course design):** outline 3 of 3 and details 2 of 2.
 - **Loop 3 (lesson content):** 38 of 38 reads. The bar was probably too easy, so treat this as a weak win.
 - **Loop 4 (finished lesson):** not won overall. Ours 4 against the bar's 7 over 11 stills-only reads. Captions and opening won, swap-confirmed; the scenario flows and the rings lost. One more round (about 800 to 1,000 credits) was costed but not authorised.
-- **Integration:** the edit kit and pipeline are merged on one branch; the real voice and presenter adapters (ElevenLabs, HeyGen) are built, budget-gated and consent-gated, and have not been run against the live providers.
+- **Integration:** the edit kit and pipeline are merged on one branch; the owner's cloned voice can be made locally with Voicebox (free, consent-gated, tested only against a fake local server, not a real Voicebox); the paid voice and presenter adapters (ElevenLabs, HeyGen) are built, budget-gated and consent-gated, and have not been run against the live providers.
 
 ## Open owner decisions
 
@@ -36,13 +36,12 @@ Text-only reports from the build loops so the work can be continued on another c
 
 ## Inputs still needed
 
-- `ELEVENLABS_API_KEY` and `HEYGEN_API_KEY` as **user environment variables outside the repository**; never in chat or in files.
-- About 2 minutes of owner video for a HeyGen digital twin, with the owner's consent.
-- A filled `media-consent.json` (from `examples/media-consent.template.json`) and `presenter-profile.json` (from `examples/presenter-profile.template.json`).
+- Voice: Voicebox running locally with the owner's cloned voice profile; set `VOICEBOX_PROFILE_ID` (and `VOICEBOX_URL` if not `http://localhost:17493`) as user environment variables. **`ELEVENLABS_API_KEY` is no longer needed.** A filled `media-consent.json` for the local voice, from `examples/media-consent-v2.local-voice.template.json` (see "Local voice with Voicebox" in the main README).
+- Presenter, only if a HeyGen presenter is wanted: `HEYGEN_API_KEY` as a **user environment variable outside the repository** (never in chat or in files), about 2 minutes of owner video for a HeyGen digital twin with the owner's consent, a `presenter-profile.json` (from `examples/presenter-profile.template.json`) and a consent record with a budget. Without these the presenter is the labelled placeholder.
 - `YOUTUBE_API_KEY` (YouTube Data API v3) for the trend research, also as a user environment variable.
 - Optional: Instagram or Facebook sample links for the trend research.
 
-The ElevenLabs voice id `S4lLEDjdjDjW4y1oeJKy` appears in code, the README and the consent template. It is an identifier, not a secret.
+The ElevenLabs voice id `S4lLEDjdjDjW4y1oeJKy` appears in code, the README and the consent template. It is an identifier, not a secret. The Voicebox profile id is also not a secret but is never committed; it lives in the user environment and the studio's job store.
 
 ## Clone and continue on another computer
 
